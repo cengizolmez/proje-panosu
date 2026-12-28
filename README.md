@@ -4,6 +4,7 @@ Akademisyenler için ücretsiz proje takip uygulaması. Tez, araştırma, derlem
 
 - Sunucu ve üyelik yoktur. Kayıtlar yalnızca kullanıcının cihazında saklanır.
 - Yayın ve atıflar [OpenAlex](https://openalex.org) üzerinden, ORCID numarasıyla alınır.
+- SCI-E, SSCI ve AHCI bilgisi TÜBİTAK ULAKBİM [UBYT 2026 dergi listesinden](https://cabim.ulakbim.gov.tr/ubyt/), TR Dizin bilgisi OpenAlex’ten alınır.
 - Çevrimdışı çalışır, telefonun ana ekranına eklenebilir.
 
 Kullanılan açık kaynaklar: jsPDF (MIT), Schibsted Grotesk yazı tipi (SIL Open Font License 1.1).
