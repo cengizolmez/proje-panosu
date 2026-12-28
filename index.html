@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Proje panosu</title>
-<meta name="claude:search" content="Akademisyenler için ücretsiz proje takip uygulaması. Tez, araştırma, derleme, destekli proje, ürün ve kitap çalışmalarının aşaması, görevleri ve tarihleri izlenir; ORCID ile yayın ve atıflar alınır, PDF durum ve yıllık performans raporu üretilir. Veriler kullanıcının cihazında kalır. Siyah üst bant, taş rengi zemin, tuğla kırmızısı aşama çubukları. Proje takip, research project tracker.">
+<meta name="claude:search" content="Akademisyenler için ücretsiz proje takip uygulaması. Tez, araştırma, derleme, destekli proje, ürün ve kitap çalışmalarının aşaması, görevleri ve tarihleri izlenir; ORCID ile yayın ve atıflar alınır, akademik teşvik puanı hesaplanır, PDF durum ve yıllık performans raporu üretilir. Veriler kullanıcının cihazında kalır. Siyah üst bant, taş rengi zemin, tuğla kırmızısı aşama çubukları. Proje takip, research project tracker.">
 <meta name="description" content="Akademisyenler için ücretsiz proje takip uygulaması. Verileriniz cihazınızda kalır.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f0e0d">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Proje Panosu">
@@ -37,7 +37,7 @@ nav [aria-current=page]{color:#fff;border-color:#f0694f}
 main{padding-block:18px 96px;display:grid;gap:16px}
 .card{background:var(--panel);border-radius:8px;padding:16px;display:grid;gap:12px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px 14px}
-.figs b{display:block;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.figs span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+.figs b{display:block;font-size:34px;line-height:1}.figs span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
 .pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end}
 .pipe>div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:120px}
 .pipe i{height:16px;background:var(--hot);border-radius:2px}.pipe b{font-size:22px;line-height:1.1}.pipe small{border-top:2px solid var(--ink);padding-top:4px;line-height:1.25;font-size:13px}
@@ -56,7 +56,9 @@ main{padding-block:18px 96px;display:grid;gap:16px}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;border:1.5px solid var(--line);margin:6px 6px 0 0}
 .tag.gec{background:var(--hot);color:var(--onhot);border-color:var(--hot)}.tag.risk{color:var(--hot);border-color:var(--hot)}
 .sub{display:flex;gap:6px 18px;flex-wrap:wrap}.sub button{padding:0 0 4px;text-align:left;color:var(--soft);border-bottom:3px solid transparent}.sub b{font-size:26px;line-height:1.05;display:block}.sub [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts{display:flex;flex-wrap:wrap;gap:8px}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.tv b{text-align:right}.tv i{grid-column:1/-1;height:6px;background:var(--line);border-radius:1px;margin:3px 0 10px}.tv i>u{display:block;height:100%;background:var(--hot);border-radius:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg [aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:700}
+.pt{grid-template-columns:minmax(0,1fr) auto!important}.pt>b{font-size:20px;line-height:1.3;text-align:right}.card .list:not(:last-child){margin-bottom:0}@media(max-width:430px){nav .in{padding-inline:2px}nav button{padding-inline:4px;font-size:14px}}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts{display:flex;flex-wrap:wrap;gap:8px}
 .tog{display:flex;gap:12px;align-items:center;min-height:44px}.tog span{flex:1}
 #msg{padding:28px 4px;color:var(--soft);max-width:46ch}
 </style>
@@ -89,11 +91,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const low=s=>String(s??'').toLocaleLowerCase('tr');
 const TABS=[['fikir','Fikir'],['devam','Devam'],['basarili','Başarılı'],['basarisiz','Başarısız']];
 const MOVE={fikir:'Fikir aşamasına al',devam:'Devam edenlere al',basarili:'Başarıyla bitti',basarisiz:'Başarısız oldu'};
-const SECS=[['ozet','Özet'],['projeler','Projeler'],['takvim','Takvim'],['yayinlar','Yayınlar'],['rapor','Rapor']];
+const SECS=[['ozet','Özet'],['projeler','Projeler'],['takvim','Takvim'],['yayinlar','Yayınlar'],['tesvik','Teşvik'],['rapor','Rapor']];
 const HEALTH={iyi:'Yolunda',risk:'Riskli',gec:'Gecikti',bekle:'Beklemede'};
 const PRI={3:'Yüksek',2:'Normal',1:'Düşük'};
 const KINDS={arastirma:['Araştırma veya tez',['Hazırlık','Etik kurul ve izin','Veri toplama','Analiz','Yazım','Dergi veya savunma süreci']],derleme:['Derleme veya meta-analiz',['Protokol','Literatür arama','Tarama','Veri çıkarma ve analiz','Yazım','Dergi süreci']],destek:['Destekli proje (BAP, TÜBİTAK)',['Çağrı ve fikir','Başvuru yazımı','Değerlendirme','Yürütme','Sonuç raporu','Kapanış']],urun:['Ürün veya uygulama',['Tasarım','Prototip','Geliştirme','Deneme','Son düzeltmeler','Yayın veya başvuru']],kitap:['Kitap',['Plan','Taslak','Yazım','Revizyon','Baskı hazırlığı','Yayınevi süreci']]};
-const PK={article:'makale',book:'kitap','book-chapter':'kitap','conference-paper':'bildiri','conference-abstract':'bildiri'};
+const PK={article:'makale',review:'makale',letter:'makale',book:'kitap','book-chapter':'kitap','conference-paper':'bildiri','conference-abstract':'bildiri'};
 const PKN={makale:'Makale',kitap:'Kitap ve bölüm',bildiri:'Bildiri',diger:'Diğer kayıt'};
 const pk=p=>PK[p.k]||'diger';
 const two=n=>String(n).padStart(2,'0');
@@ -124,7 +126,7 @@ const store=(()=>{const K='proje-panosu',cb={};let D={projects:{},pubs:{},meta:{
  return{raw:()=>cp(D),put:n=>write(cp(n)),works:()=>{try{localStorage.setItem(K+'-t','1');localStorage.removeItem(K+'-t');return ok}catch(e){return false}},
  collection:c=>({get:async()=>snap(c),onSnapshot:f=>{cb[c]=f;tell(c)}}),doc:p=>({set:async d=>one(p,(o,i)=>{o[i]=cp(d)}),update:async d=>one(p,(o,i)=>{if(!o[i])throw 0;o[i]={...o[i],...cp(d)}}),delete:async()=>one(p,(o,i)=>{delete o[i]})})}})();
 let db=null,ready=false,all=new Map(),pend=new Map(),meta={},pubs={},sec='ozet',tab='devam',open=null,mode='view',draft=null,sure=false,undo=null,timer,chain=Promise.resolve(),q='',sort='asama',kind='',pq='',pf='',year=new Date().getFullYear(),busy=false,moreP=false,wipe=false;
-const DEF={tabs:{fikir:true,devam:true,basarili:true,basarisiz:true},secs:{ozet:true,takvim:true,yayinlar:true,rapor:true},owner:'',inst:'',cite:'scholar'};
+const DEF={tabs:{fikir:true,devam:true,basarili:true,basarisiz:true},secs:{ozet:true,takvim:true,yayinlar:true,tesvik:true,rapor:true},owner:'',inst:'',cite:'scholar'};
 const S=()=>{const s=meta.settings||{};return{...DEF,...s,tabs:{...DEF.tabs,...s.tabs},secs:{...DEF.secs,...s.secs}}};
 const secOn=k=>k==='projeler'||k==='ayarlar'||S().secs[k];
 const by=s=>[...all.values()].filter(p=>p.status===s);
@@ -179,6 +181,7 @@ yayinlar(){const o=pubs.openalex||{},g=meta.scholar||{},P=pubList(),n=k=>P.filte
  ${g.auto?'':`<form id="gs"><div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>Atıf<input id="g-cites" inputmode="numeric" value="${esc(g.cites??'')}"></label><label>h-indeksi<input id="g-h" inputmode="numeric" value="${esc(g.h??'')}"></label><label>i10<input id="g-i10" inputmode="numeric" value="${esc(g.i10??'')}"></label></div><div><button class="btn">Değerleri kaydet</button></div></form>`}</div></details></section>
  <input id="pq" type="search" placeholder="Yayınlarda ara" aria-label="Yayınlarda ara" value="${esc(pq)}">
  <select id="pf" aria-label="Yayın türü"><option value="">Tüm yayınlar</option>${Object.entries(PKN).map(([k,v])=>`<option value="${k}"${k===pf?' selected':''}>${v}</option>`).join('')}</select><div id="publ">${publ()}</div>`},
+tesvik(){return tvView()},
 rapor(){const s=stats(year),b=stats(year-1),Y=years(),mp=Math.max(1,...Y.map(y=>pYear(y).length)),mc=Math.max(1,...Y.map(cYear)),now=year===new Date().getFullYear();
  const cmp=(a,c)=>` (${year-1}: ${c})`;
  const chart=(f,m)=>`<div class="cols">${Y.map(y=>`<button data-y="${y}" class="${y===year?'on':''}" aria-label="${y}: ${f(y)}">${f(y)}<i style="height:${Math.round(f(y)/m*82)}px"></i>’${two(y%100)}</button>`).join('')}</div>`;
@@ -193,7 +196,7 @@ ayarlar(){const s=S(),t=(g,k,n,x)=>`<label class="tog"><input type="checkbox" id
  <section class="card"><h3>Bölümler</h3><div>${SECS.filter(x=>x[0]!=='projeler').map(([k,n])=>t('secs',k,n)).join('')}</div></section>
  <section class="card"><h3>Raporda görünecek bilgiler</h3><form id="own"><label>Ad ve unvan<input id="o-owner" maxlength="120" value="${esc(s.owner)}"></label><label>Kurum<input id="o-inst" maxlength="160" value="${esc(s.inst)}"></label><div><button class="btn">Kaydet</button></div></form></section>
  <section class="card"><h3>Yedek</h3><p class="soft">${s.backup?`Son yedek: ${fmt(s.backup)}.`:'Henüz yedek alınmadı.'} Yedek dosyasıyla kayıtlarınızı başka bir cihaza taşıyabilirsiniz.</p><div class="acts"><button class="btn" id="bak">Yedeği indir</button><button class="line" id="csv">Excel için CSV indir</button></div><label class="soft">Yedekten geri yükle<input id="rest" type="file" accept=".json,application/json"></label><small>Geri yükleme bu cihazdaki kayıtların yerine geçer.</small></section>
- <section class="card"><h3>Gizlilik</h3><p>Projeleriniz, notlarınız ve görevleriniz yalnızca bu cihazda saklanır. Uygulamanın sunucusu, üyeliği, reklamı ve izleme aracı yoktur.</p><p>İki durumda dışarıyla bağlantı kurulur: Yayınlarınızı istediğinizde ORCID numaranız OpenAlex’e gönderilir. Google Takvim’e ekle bağlantısına dokunduğunuzda o tarihin adı ve günü Google’a gider.</p></section>
+ <section class="card"><h3>Gizlilik</h3><p>Projeleriniz, notlarınız ve görevleriniz yalnızca bu cihazda saklanır. Uygulamanın sunucusu, üyeliği, reklamı ve izleme aracı yoktur.</p><p>İki durumda dışarıyla bağlantı kurulur: Yayınlarınızı veya atıflarınızı istediğinizde ORCID numaranız ve yayınlarınızın kayıt numaraları OpenAlex’e gönderilir. Google Takvim’e ekle bağlantısına dokunduğunuzda o tarihin adı ve günü Google’a gider.</p></section>
  <section class="card"><h3>Kayıtları sil</h3><p class="soft">Bu cihazdaki bütün projeleri, yayınları ve ayarları siler.</p><div class="acts">${wipe?'<button class="btn" id="wipe2">Evet, hepsini sil</button><button class="line" id="wipe0">Vazgeç</button>':'<button class="line del" id="wipe">Bütün kayıtları sil</button>'}</div></section>`}};
 const welcome=()=>`<section class="card"><h2>Bütün çalışmalarınız tek yerde</h2><p>Tezlerinizi, araştırmalarınızı, projelerinizi ve makalelerinizi aşama aşama izleyin, yıl sonunda raporunuzu PDF olarak alın.</p><div class="acts"><button class="btn" data-w="new">İlk projemi ekle</button><button class="line" data-w="demo">Örnek projelerle dene</button></div></section>
  ${installed()?'':`<section class="card"><h3>Önce ana ekrana ekleyin</h3><p>${IOS?'Safari’de Paylaş menüsünden Ana Ekrana Ekle’yi seçin ve uygulamayı oradan açın. Safari, yedi gün açılmayan sitelerin kayıtlarını silebilir. Ana ekrandaki uygulamada bu sınır yoktur, ama kayıtları Safari’dekinden ayrıdır. Bu yüzden projelerinizi oradan girin.':'Tarayıcı menüsünden Uygulamayı yükle veya Ana ekrana ekle’yi seçin. Uygulama böylece kendi penceresinde açılır.'}</p></section>`}
@@ -204,7 +207,7 @@ function plist(){const z=low(q.trim());
  const R=by(tab).filter(p=>(!kind||p.kind===kind)&&(!z||low([p.name,p.aim,p.note,p.people].join(' ')).includes(z))).sort((a,b)=>cmp(a,b)||String(a.name).localeCompare(String(b.name),'tr'));
  return R.length?`<ul class="list">${R.map(p=>item(p)).join('')}</ul>`:`<p class="soft">${z||kind?'Bu sekmede aramanıza uyan proje yok.':'Bu sekmede proje yok.'}</p>`}
 function publ(){const z=low(pq.trim()),R=pubList().filter(p=>(!pf||pk(p)===pf)&&(!z||low(p.t+' '+p.j+' '+p.y).includes(z))),M=moreP||z?R:R.slice(0,25);
- return R.length?`<ul class="list">${M.map(p=>`<li style="padding:12px 14px"><strong style="font-weight:500;overflow-wrap:anywhere">${/^10\.\S+$/.test(p.d||'')?`<a href="https://doi.org/${esc(encodeURI(p.d))}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</strong><br><small>${esc(p.y)} · ${esc(p.j||PKN[pk(p)])}${p.c?` · ${esc(p.c)} atıf`:''}</small></li>`).join('')}</ul>${M.length<R.length?`<p style="margin-top:12px"><button class="line" id="more">Kalan ${R.length-M.length} kaydı göster</button></p>`:''}`:'<p class="soft">Uyan yayın yok.</p>'}
+ return R.length?`<ul class="list">${M.map(p=>`<li style="padding:12px 14px"><strong style="font-weight:500;overflow-wrap:anywhere">${/^10\.\S+$/.test(p.d||'')?`<a href="https://doi.org/${esc(encodeURI(p.d))}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</strong><br><small>${esc(p.y)} · ${esc(p.j||PKN[pk(p)])}${p.c?` · ${esc(p.c)} atıf`:''}</small>${secOn('tesvik')&&pk(p)!=='diger'&&p.y>=new Date().getFullYear()-1?`<div style="margin-top:8px">${tvBtn(p)}</div>`:''}</li>`).join('')}</ul>${M.length<R.length?`<p style="margin-top:12px"><button class="line" id="more">Kalan ${R.length-M.length} kaydı göster</button></p>`:''}`:'<p class="soft">Uyan yayın yok.</p>'}
 const gcal=x=>{const a=x.d.replace(/-/g,''),e=toD(x.d);e.setDate(e.getDate()+1);return'https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text='+encodeURIComponent(x.p.name+': '+x.t).replace(/'/g,'%27')+'&amp;dates='+a+'/'+iso(e).replace(/-/g,'')};
 function draw(){
  if(!ready)return;if(!secOn(sec))sec='projeler';
@@ -214,13 +217,14 @@ function draw(){
  $('main').innerHTML=V[sec]();
  if(op&&$('main').querySelector('details'))$('main').querySelector('details').open=true;
  for(const[i,v,d]of keep)if($(i)&&v!==d)$(i).value=v;
+ for(const x of $('main').querySelectorAll('details[data-o]'))x.open=opened.has(x.dataset.o);
  if(id&&!$('dlg').open&&$(id)&&f!==$(id)){$(id).focus({preventScroll:true});try{if(st!=null)$(id).setSelectionRange(st,st)}catch(e){}}
 }
-function go(s){sec=s;history.replaceState(null,'','#'+s);draw();scrollTo(0,0)}
+function go(s){sec=s;history.replaceState(null,'','#'+s);draw();scrollTo(0,0);auto()}
 const hash=()=>{const h=location.hash.slice(1);if(known(h)){sec='projeler';tab=h}else if(V[h])sec=h};
 
 /* proje sayfası */
-function sheet(){const p=open&&all.get(open);
+function sheet(){if(mode==='tv')return tvSheet();const p=open&&all.get(open);
  if(mode==='edit'){const d=draft,o=(a,v)=>a.map(([k,n])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${n}</option>`).join('');
   $('sheet').innerHTML=`<div class="head"><h2>${open?'Projeyi düzenle':'Yeni proje'}</h2><button data-a="close">Kapat</button></div><form id="f">
   <label>Kısa adı<input id="f-name" required maxlength="120" value="${esc(d.name)}"></label><label>Amacı<textarea id="f-aim" rows="3" maxlength="1500">${esc(d.aim)}</textarea></label>
@@ -243,7 +247,7 @@ function sheet(){const p=open&&all.get(open);
  <div><p class="lab">Başka sekmeye taşı</p><div class="acts">${TABS.filter(t=>t[0]!==p.status).map(t=>`<button class="line" data-m="${t[0]}">${MOVE[t[0]]}</button>`).join('')}</div></div>
  ${G.length?`<details><summary>Geçmiş (${G.length})</summary>${[...G].reverse().map(e=>`<p style="margin-bottom:8px"><small>${fmt(atD(e.at))}</small><br>${esc(e.t)}</p>`).join('')}</details>`:''}
  <div class="foot acts">${sure?'<button class="btn" data-a="del2">Evet, sil</button><button class="line" data-a="nodel">Vazgeç</button>':'<button class="line" data-a="edit">Düzenle</button><button class="line del" data-a="del">Projeyi sil</button>'}</div>`}
-function show(id,m){open=id;mode=m||'view';sure=false;sheet();if((open||mode==='edit')&&!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function show(id,m){open=id;mode=m||'view';sure=false;sheet();if((open||mode!=='view')&&!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function shut(){open=null;mode='view';draft=null;sure=false;if($('dlg').open)$('dlg').close()}
 function toast(t,u,l){undo=u||null;$('undo').textContent=l||'Geri al';$('toast').firstElementChild.textContent=t;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,u?8000:5000)}
 const FAIL='Kaydedilemedi. Bağlantınızı kontrol edip yeniden deneyin.';
@@ -260,16 +264,133 @@ function take(s){const m=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));
  if($('dlg').open&&mode==='view'&&open){const a=document.activeElement?.id;if($('n-task')?.value||$('n-date')?.value||/^n-/.test(a||''))return;const y=$('dlg').scrollTop,o=$('sheet').querySelector('details')?.open;sheet();if(o&&$('sheet').querySelector('details'))$('sheet').querySelector('details').open=true;$('dlg').scrollTop=y;if(a&&$(a))$(a).focus({preventScroll:true})}}
 const re=id=>{const y=$('dlg').scrollTop;sheet();$('dlg').scrollTop=y;$(id)?.focus({preventScroll:true})};
 
+/* akademik teşvik: Yönetmelik (RG 27/6/2018-30461; değişiklik 17/1/2020-31011), Tablo 1-4. Oran sırası A1, A2, A3, A4 */
+const GRP=[['Eğitim Bilimleri',0],['Fen Bilimleri ve Matematik',0],['Filoloji',1],['Güzel Sanatlar',3],['Hukuk',1],['İlahiyat',1],['Mimarlık, Planlama ve Tasarım',2],['Mühendislik',0],['Sağlık Bilimleri',0],['Sosyal, Beşerî ve İdari Bilimler',1],['Spor Bilimleri',1],['Ziraat, Orman ve Su Ürünleri',0]];
+const TYP={yayin:['Yayın',30],atif:['Atıf',30],teblig:['Tebliğ',20],proje:['Proje',20],arastirma:['Araştırma',15],patent:['Patent',30],odul:['Ödül',20],tasarim:['Tasarım',15],sergi:['Sergi',15]};
+const h4=a=>[a,a,a,a],o4=a=>[null,null,null,a];
+const RL={
+sci:['yayin','SCI-E, SSCI veya AHCI dergisinde araştırma makalesi',[60,80,60,80],'kp'],scid:['yayin','SCI-E, SSCI veya AHCI dergisinde derleme, editöre mektup, vaka takdimi veya kısa makale',[30,40,30,40],'kp'],
+alan:['yayin','Alan endeksindeki dergide makale',[20,25,20,25],'k','Alanınız için ÜAK’ın doçentlik ölçütlerinde sayılan endeksler geçerlidir. Alan endeksi tanımlanmamış temel alanlar bu satırı kullanamaz.'],ulus:['yayin','Diğer uluslararası hakemli dergide makale',[15,20,15,20],'k','Dergi en az beş yıldır yılda en az bir sayı çıkarıyor olmalı.'],tr:['yayin','TR Dizin dergisinde makale',[15,20,15,20],'k'],
+kint:['yayin','Tanınmış uluslararası yayınevinde özgün bilimsel kitap',h4(100),'k'],kintb:['yayin','Tanınmış uluslararası yayınevinde kitap bölümü',h4(25),'k','Aynı kitapta en çok iki bölüm sayılır.'],kinte:['yayin','Tanınmış uluslararası yayınevinde kitap editörlüğü',h4(60),'k'],kul:['yayin','Ulusal yayınevinde özgün bilimsel kitap',h4(50),'k'],kulb:['yayin','Ulusal yayınevinde kitap bölümü',h4(15),'k','Aynı kitapta en çok iki bölüm sayılır.'],
+esci:['yayin','Dergi editörlüğü: SCI-E, SSCI veya AHCI',h4(25),'e'],ealan:['yayin','Dergi editörlüğü: alan endeksi',h4(15),'e'],eulus:['yayin','Dergi editörlüğü: diğer uluslararası',h4(10),'e'],etr:['yayin','Dergi editörlüğü: TR Dizin',h4(10),'e'],
+s1:['yayin','Uluslararası, performansa dayalı kişisel ses veya görüntü kaydı',o4(20),''],s2:['yayin','Uluslararası, performansa dayalı karma ses veya görüntü kaydı',o4(10),''],s3:['yayin','Ulusal, performansa dayalı kişisel ses veya görüntü kaydı',o4(10),''],
+csci:['atif','SCI-E, SSCI veya AHCI dergisindeki makalede atıf',[4,6,4,6],'c'],calan:['atif','Alan endeksindeki dergide atıf',[1.5,3,1.5,3],'c'],culus:['atif','Diğer uluslararası hakemli dergide atıf',[1,2,1,2],'c'],ctr:['atif','TR Dizin dergisinde atıf',[1,2,1,2],'c'],ckint:['atif','Tanınmış uluslararası yayınevinin kitabında atıf',[4,8,4,8],'c'],ckul:['atif','Ulusal yayınevinin kitabında atıf',[2,4,2,4],'c'],cs1:['atif','Güzel sanat eserine uluslararası atıf',o4(8),'c'],cs2:['atif','Güzel sanat eserine ulusal atıf',o4(4),'c'],
+teblig:['teblig','Uluslararası hakemli kongrede sözlü sunulan, tam metni yayımlanan tebliğ',h4(15),'k','Özet bildiri sayılmaz. Kongrede Türkiye dışından en az beş ülkeden konuşmacı bulunmalı ve tebliğlerin yarısından fazlası yurt dışından olmalı.'],
+p1:['proje','TÜBİTAK 1001, 1003, 1004, 1007, 1505, 2244, 3501, SAYEM, COST, ikili iş birliği',h4(80),'r'],p2:['proje','TÜBİTAK 1005, 3001',h4(70),'r'],p3:['proje','H2020 projesi',h4(100),'r'],p4:['proje','Diğer uluslararası destekli Ar-Ge projesi (en az 9 ay)',h4(40),'r'],p5:['proje','Diğer ulusal destekli Ar-Ge projesi (en az 9 ay)',h4(20),'r','Üniversite destekli projeler (BAP) sayılmaz. TÜBİTAK 1002 yönetmelikte adıyla geçmez; kararı komisyon verir.'],
+a1:['arastirma','Yurt dışında araştırma',h4(15),'m'],a2:['arastirma','Yurt içinde, kurum dışında araştırma',h4(10),'m'],
+pt1:['patent','Uluslararası patent',h4(100),'k'],pt2:['patent','Ulusal patent (incelemeli)',h4(60),'k','İncelemesiz verilen patent sayılmaz. Faydalı model yönetmelikte yer almaz.'],
+o1:['odul','YÖK Yılın Doktora Tezi Ödülü',h4(100),'d'],o2:['odul','TÜBİTAK Bilim Ödülü',h4(100),'d'],o3:['odul','TÜBA Akademi Ödülü',h4(100),'d'],o4:['odul','Yurt dışında sürekli verilen bilim ödülü',h4(40),'d'],o5:['odul','Yurt içinde sürekli verilen bilim ödülü',h4(20),'d','Bildiri, hakemlik ve kendi üniversitenizin verdiği ödüller sayılmaz.'],o6:['odul','Uluslararası jürili güzel sanat derece ödülü',o4(40),'d'],o7:['odul','Ulusal jürili güzel sanat derece ödülü',o4(20),'d'],o8:['odul','Planlama, mimarlık veya tasarım yarışması derece ödülü',[null,null,20,null],'d'],
+t1:['tasarim','Uygulanmış veya ticarileşmiş tasarım (endüstriyel, çevresel, grafik, sahne, moda, çalgı)',h4(15),'d'],
+g1:['sergi','Yurt dışında kişisel etkinlik',o4(30),''],g2:['sergi','Yurt içinde kişisel etkinlik',o4(15),''],g3:['sergi','Yurt dışında karma etkinlik',o4(15),''],g4:['sergi','Yurt içinde karma etkinlik',o4(8),'']};
+const QS={1:['Q1',1],2:['Q2',.8],3:['Q3',.5],4:['Q4',.25],A:['AHCI dergisi',.5],0:['Q değeri belirlenmemiş',.25]};
+const IX=[['sci','SCI-E, SSCI, AHCI'],['alan','Alan endeksi'],['ulus','Diğer uluslararası hakemli'],['tr','TR Dizin'],['kint','Uluslararası yayınevi kitabı'],['kul','Ulusal yayınevi kitabı'],['yok','Hiçbiri, puana katma']];
+const opened=new Set(['cit']),wid=u=>String(u||'').split('/').pop();
+let tm='own',cbusy=false,ty=(d=>d.getMonth()<2?d.getFullYear()-1:d.getFullYear())(new Date());
+const TV=()=>meta.tesvik||{},setT=x=>saveMeta('tesvik',{...TV(),...x});
+const fi=b=>(b==='calc'?TV().cg??TV().g:TV().g)??-1,gi=b=>GRP[fi(b)]?.[1]??-1;
+const nf=(x,d=2)=>x.toLocaleString('tr-TR',{minimumFractionDigits:d===2?2:0,maximumFractionDigits:d});
+const kf=n=>[0,1,.8,.6,.45][n]??1/n,int=(v,a,b)=>{const n=Math.floor(+v);return n>=a&&n<=b?n:0};
+/* bir faaliyetin oranı (%) ve puanı; eksik bilgi varsa miss */
+function score(x,g){const R=RL[x.r];if(!R)return{miss:'Faaliyet türünü seçin'};if(g<0)return{miss:'Önce bilim alanınızı seçin'};let o=R[2][g];if(o==null)return{miss:'Bu satır alanınızda geçerli değil'};
+ const f=R[3],h=['%'+nf(o,2).replace(/,00$/,'')],n=int(x.n,1,9999);
+ if(f.includes('k')||f==='d'){if(!n)return{miss:'Kişi sayısını yazın'};const k=f==='d'?1/n:kf(n);if(n>1){o*=k;h.push(`${nf(k,3)} (${n} kişi)`)}}
+ if(f.includes('p')){const q=QS[x.q];if(!q)return{miss:'Q değerini seçin'};o*=q[1];h.push(`${nf(q[1],2)} (${q[0]})`)}
+ if(f==='r'){const v=x.rol==='a'?.5:1;o*=v;h.push(v===1?'1 (yürütücü)':'0,5 (araştırmacı)')}
+ if(f==='m'){const m=int(x.ay,4,12);if(!m)return{miss:'Süreyi yazın (en az 4 ay)'};o*=m;h.push(m+' ay')}
+ if(f==='c'){const c=int(x.c,1,9999);if(!c)return{miss:'Atıf sayısını yazın'};o*=c;h.push(c+' atıf')}
+ const M=TYP[R[0]][1];return{ty:R[0],o,pt:o*M/100,how:`${h.join(' × ')} × ${M} puan`}}
+/* tür tavanları ve tek editörlük kuralıyla toplam */
+function total(L,g){const T={};let wait=0,ed=0,dup=0;for(const x of L){const s=score(x,g);if(s.miss){wait++;continue}if(RL[x.r][3]==='e'){if(ed)dup++;ed=Math.max(ed,s.pt);continue}T[s.ty]=(T[s.ty]||0)+s.pt}
+ if(ed)T.yayin=(T.yayin||0)+ed;const R=Object.keys(TYP).filter(k=>T[k]).map(k=>[k,T[k],Math.min(T[k],TYP[k][1])]);return{R,sum:Math.min(100,R.reduce((a,r)=>a+r[2],0)),wait,dup}}
+const jk=j=>nk(j).slice(0,120),JR=j=>obj(TV().jr)&&TV().jr[jk(j)]||null;
+const pkey=p=>p.d?low(p.d):nk(p.t).slice(0,160);
+const items=()=>arr(TV().items),calcL=()=>arr(TV().calc);
+const citOf=y=>arr(TV().cit?.[y]?.list);
+const citOn=c=>TV().cx?.[c.i]??(!c.s&&!!c.m&&/^(article|review|letter|book|book-chapter)$/.test(c.k)&&c.st!=='repository');
+const jkey=c=>c.j?jk(c.j):'i'+c.i;
+const citIx=c=>TV().jr?.[jkey(c)]?.x||'';
+const citItems=y=>citOf(y).filter(c=>citOn(c)&&citIx(c)!=='yok').map(c=>({r:citIx(c)?'c'+citIx(c):'',c:c.m||c.n||1}));
+const mine=y=>[...items().filter(x=>+x.y===y),...citItems(y)];
+const inT=p=>items().find(x=>x.key===pkey(p));
+const tvBtn=p=>inT(p)?`<button class="line" id="tb-${esc(pkey(p))}" data-v="edit" data-x="${esc(inT(p).id)}">✓ Teşvikte (${esc(inT(p).y)})</button>`:`<button class="line" id="tb-${esc(pkey(p))}" data-v="pub" data-x="${esc(pkey(p))}">Teşvike ekle</button>`;
+const grpSel=b=>`<label class="soft">Bilim alanı<select id="tv-g" data-v="grp"><option value="">Seçin</option>${GRP.map((x,i)=>`<option value="${i}"${i===fi(b)?' selected':''}>${x[0]}</option>`).join('')}</select></label>`;
+const board=(T,g)=>`${figs([[nf(T.sum),'puan (en çok 100)']])}<p>${g<0?'Hesap için bilim alanınızı seçin.':T.sum>=30?'Ödeme için gereken 30 puan sınırının üzerinde.':`Ödeme için en az 30 puan gerekir, ${nf(30-T.sum)} puan eksik.`}</p>
+ ${T.R.length?`<div class="tv">${T.R.map(([k,a,c])=>`<span>${TYP[k][0]}</span><b>${nf(c)} / ${TYP[k][1]}</b><i><u style="width:${c/TYP[k][1]*100}%"></u></i>${a>c+.005?`<small style="grid-column:1/-1;margin:-6px 0 8px">Toplam ${nf(a)} puan, tavan ${TYP[k][1]}.</small>`:''}`).join('')}</div>`:''}${T.dup?'<small>Dergi editörlüğünden yalnızca en yükseği sayıldı.</small>':''}`;
+const tvItem=(x,g)=>{const s=score(x,g);return`<li><button class="row pt" data-v="edit" data-x="${esc(x.id)}"><span><strong>${esc(x.t||RL[x.r]?.[1]||'Faaliyet')}</strong><small>${esc([x.t&&RL[x.r]?.[1],x.j].filter(Boolean).join(' · '))}</small>${s.miss?`<span class="tag risk">${s.miss}</span>`:`<small>${s.how}</small>`}</span><b>${s.miss?'–':nf(s.pt)}</b></button></li>`};
+const tvList=(L,g)=>Object.keys(TYP).concat('').map(k=>{const M=L.filter(x=>(RL[x.r]?.[0]||'')===k);return M.length?`<h3>${k?TYP[k][0]:'Türü seçilmeyenler'}</h3><ul class="list">${M.map(x=>tvItem(x,g)).join('')}</ul>`:''}).join('');
+const RULES=`<section class="card"><details data-o="rul"><summary>Hesap hangi kurallara dayanıyor?</summary><div style="display:grid;gap:10px">
+<p>Akademik Teşvik Ödeneği Yönetmeliği, Tablo 1–4 (Resmî Gazete 27.06.2018, sayı 30461; değişiklik 17.01.2020, sayı 31011). Kurallar en son 28 Aralık 2026’da kontrol edildi.</p>
+<p>Faaliyetin oranı kişi sayısı, Q değeri veya proje rolüyle çarpılır, sonra türün puanına uygulanır. Hiçbir tür kendi tavanını, toplam da 100’ü geçemez.</p>
+<p>Q değeri: Makalenin yayımlandığı yıl için Web of Science’ın en son açıkladığı çeyreklik kullanılır.</p>
+<p>Atıf: Öz atıflar sayılmaz. Bir yayın aynı eserinize birkaç kez atıf yapsa da tek atıf sayılır. Yalnızca Devlet üniversitesinde ürettiğiniz eserlere yapılan atıflar geçerlidir.</p>
+<p>Dergi indeksleri: <a href="https://mjl.clarivate.com/search-results" target="_blank" rel="noopener">Web of Science dergi listesi</a>, <a href="https://search.trdizin.gov.tr/" target="_blank" rel="noopener">TR Dizin</a>.</p>
+<p class="soft">Bu bir ön hesaptır. Kesin puanı YÖKSİS kayıtlarınız ve belgelerinizle üniversitenizin komisyonu belirler.</p></div></details></section>`;
+function tvView(){const seg=`<div class="seg" role="group" aria-label="Hesap türü"><button class="line" id="tm-own" data-v="mode" data-x="own" aria-pressed="${tm==='own'}">Benim puanım</button><button class="line" id="tm-calc" data-v="mode" data-x="calc" aria-pressed="${tm==='calc'}">Genel hesaplama</button></div>`,g=gi(tm);
+ if(tm==='calc'){const L=calcL(),T=total(L,g);return`${seg}<section class="card"><h2>Genel hesaplama</h2><p class="soft">İstediğiniz faaliyetleri ekleyip puanı deneyin. Buradakiler kendi puanınıza karışmaz.</p>${grpSel('calc')}${board(T,g)}<div class="acts"><button class="btn" data-v="new">Faaliyet ekle</button>${L.length?'<button class="line" data-v="clear">Temizle</button>':''}</div></section>${L.length?`<section class="card">${tvList(L,g)}</section>`:''}${RULES}`}
+ const N=new Date().getFullYear(),I=items().filter(x=>+x.y===ty),C=citOf(ty),T=total(mine(ty),g),cd=pubList().filter(p=>p.y===ty&&!inT(p)),A=cd.filter(p=>pk(p)!=='diger'),pj=by('basarili').filter(p=>p.kind==='destek'&&closedOf(p).startsWith(String(ty))&&!items().some(x=>x.key==='proje:'+p.id));
+ const J=new Map();for(const c of C.filter(c=>!c.s)){const k=jkey(c);J.has(k)||J.set(k,[]);J.get(k).push(c)}const G=[...J].sort((a,b)=>b[1].length-a[1].length||String(a[1][0].j).localeCompare(String(b[1][0].j),'tr')),sel=C.filter(c=>!c.s&&citOn(c)),open=sel.filter(c=>!citIx(c)).length,self=C.filter(c=>c.s).length,o=pubs.openalex;
+ return`${seg}<section class="card"><h2>${ty} faaliyetleri</h2><p class="soft">${ty+1} yılı başvurusunda kullanılır.</p><div class="two"><label class="soft">Faaliyet yılı<select id="tv-y" data-v="year">${[N,N-1,N-2,N-3].map(y=>`<option${y===ty?' selected':''}>${y}</option>`).join('')}</select></label></div>${grpSel('own')}${board(T,g)}${T.wait&&g>=0?`<p class="soft">${T.wait} kaydın bilgisi eksik olduğu için puana katılmadı.</p>`:''}<div class="acts"><button class="btn" data-v="new">Elle ekle</button></div></section>
+ ${I.length?`<section class="card"><h2>Puana katılanlar</h2>${tvList(I,g)}</section>`:''}
+ <section class="card"><h2>Eklenebilecekler</h2>${A.length||pj.length?`<ul class="list" style="margin-inline:-16px">${A.map(p=>`<li style="padding:12px 16px"><strong style="font-weight:500">${esc(p.t)}</strong><br><small>${esc([p.j||PKN[pk(p)],p.n?p.n+' yazar':''].filter(Boolean).join(' · '))}</small><div style="margin-top:8px">${tvBtn(p)}</div></li>`).join('')}${pj.map(p=>`<li style="padding:12px 16px"><strong style="font-weight:500">${esc(p.name)}</strong><br><small>Biten destekli proje</small><div style="margin-top:8px"><button class="line" data-v="proj" data-x="${esc(p.id)}">Teşvike ekle</button></div></li>`).join('')}</ul>`:`<p class="soft">${o?.at?`${ty} yılına ait, henüz eklenmemiş yayın yok.`:'Yayınlar sekmesinde ORCID numaranızı girerseniz yayınlarınız burada görünür.'}</p>`}<small>Listede olmayan bildiri, yayın veya projeleri Elle ekle ile girebilirsiniz.</small></section>
+ <section class="card"><h2>${ty} yılında aldığınız atıflar</h2>${TV().cit?.[ty]?`<p>${sel.length} atıf seçili${self?`, ${self} öz atıf çıkarıldı`:''}. ${open?`${open} atıf için dergi indeksi seçilmedi.`:sel.length?'Bütün indeksler seçildi.':''}</p><small>OpenAlex, ${fmt(TV().cit[ty].at)}. Her derginin indeksini bir kez seçmeniz yeterli, uygulama hatırlar. Listede olmayan atıfları Elle ekle ile sayı olarak girin.</small>`:`<p class="soft">${o?.aid?'Eserlerinize bu yıl atıf yapan yayınlar OpenAlex’ten tek tek alınır, öz atıflar ayıklanır.':'Önce Yayınlar sekmesinde ORCID numaranızla yayınlarınızı alın.'}</p>`}
+ <div class="acts">${o?.aid?`<button class="${TV().cit?.[ty]?'line':'btn'}" data-v="cit"${cbusy?' disabled':''}>${cbusy?'Alınıyor…':TV().cit?.[ty]?'Atıfları yenile':'Atıfları al'}</button>`:''}<button class="line" data-v="newc">Atıf ekle</button></div>
+ ${G.length?`<details data-o="cit"><summary>Dergi dergi göster (${G.length})</summary><ul class="list" style="margin-inline:-16px">${G.map(([k,L])=>`<li style="padding:14px 16px;display:grid;gap:8px"><strong>${esc(L[0].j||'Dergi adı yok')}</strong><select id="tj-${esc(k)}" data-v="ix" data-x="${esc(k)}" aria-label="İndeks: ${esc(L[0].j||L[0].t)}"><option value="">İndeksi seçin</option>${IX.map(([v,n])=>`<option value="${v}"${citIx(L[0])===v?' selected':''}>${n}</option>`).join('')}</select>${L.map(c=>`<label class="tog"><input type="checkbox" id="tc-${esc(c.i)}" data-v="cx" data-x="${esc(c.i)}"${citOn(c)?' checked':''}><span style="overflow-wrap:anywhere">${esc(c.t)}<br><small>${c.m>1?`${c.m} eserinize atıf`:'1 atıf'}${/^(article|review|letter)$/.test(c.k)&&c.st!=='repository'?'':` · ${{preprint:'ön baskı',dissertation:'tez',dataset:'veri',book:'kitap','book-chapter':'kitap bölümü'}[c.k]||'arşiv kaydı'}`}${c.m?'':' · makale veya kitap olmayan kaydınıza atıf'}${/^10\.\S+$/.test(c.d||'')?` · <a href="https://doi.org/${esc(encodeURI(c.d))}" target="_blank" rel="noopener">aç</a>`:''}</small></span></label>`).join('')}</li>`).join('')}</ul></details>`:''}</section>${RULES}`}
+/* faaliyet formu */
+const KAT={makale:['sci','scid','alan','ulus','tr'],kitap:['kint','kintb','kinte','kul','kulb'],bildiri:['teblig'],proje:['p1','p2','p3','p4','p5'],atif:['csci','calan','culus','ctr','ckint','ckul']};
+function tvOut(d){const s=score(d,gi(d.b));return s.miss?`<p class="soft">${s.miss}.</p>`:`<p><b style="font-size:26px">${nf(s.pt)} puan</b></p><small>${s.how}</small>`}
+function tvSheet(){const d=draft,g=gi(d.b),R=RL[d.r],f=R?.[3]||'',opt=k=>`<option value="${k}"${k===d.r?' selected':''}>${esc(RL[k][1])}</option>`,ok=k=>g<0||RL[k][2][g]!=null,pre=arr(KAT[d.cat]);
+ const fld=(k,l,v,x='')=>`<label>${l}<input id="tv-${k}" value="${esc(v??'')}" ${x}></label>`,num='type="number" inputmode="numeric" min="1"',isNew=!d.id;
+ $('sheet').innerHTML=`<div class="head"><h2>${isNew?(d.key?'Teşvike ekle':'Faaliyet ekle'):'Faaliyeti düzenle'}</h2><button data-a="close">Kapat</button></div>${d.key?`<p>${esc(d.t)}<br><small>${esc(d.j)}</small></p>`:''}<form id="tvf">
+ <label>Faaliyet<select id="tv-r" required><option value="">Seçin</option>${pre.length?`<optgroup label="Önerilen">${pre.filter(ok).map(opt).join('')}</optgroup>`:''}${Object.keys(TYP).map(t=>{const L=Object.keys(RL).filter(k=>RL[k][0]===t&&ok(k)&&!pre.includes(k));return L.length?`<optgroup label="${TYP[t][0]}">${L.map(opt).join('')}</optgroup>`:''}).join('')}</select>${R?.[4]?`<small>${R[4]}</small>`:''}</label>
+ ${d.key?'':fld('t',d.b==='calc'?'Açıklama (isteğe bağlı)':f==='c'?'Açıklama (hangi yayında, hangi esere)':'Adı',d.t,'maxlength="300"')}
+ ${d.key||d.b==='calc'||f==='c'?'':fld('j',/^[pt]/.test(d.r||'')?'Kurum veya kongre':'Dergi, yayınevi veya kurum',d.j,'maxlength="200"')}
+ ${f.includes('k')||f==='d'?fld('n',R[0]==='yayin'||R[0]==='teblig'?'Yazar sayısı':'Kişi sayısı',d.n,num+' max="9999"'):''}
+ ${f.includes('p')?`<label>Derginin Q değeri<select id="tv-q"><option value="">Seçin</option>${['1','2','3','4','A','0'].map(k=>`<option value="${k}"${String(d.q)===k?' selected':''}>${QS[k][0]}</option>`).join('')}</select></label>`:''}
+ ${f==='r'?`<label>Projedeki rolünüz<select id="tv-rol"><option value="y">Yürütücü</option><option value="a"${d.rol==='a'?' selected':''}>Araştırmacı veya bursiyer</option></select></label>`:''}
+ ${f==='m'?fld('ay','Süre (ay)',d.ay,'type="number" inputmode="numeric" min="4" max="12"'):''}${f==='c'?fld('c','Atıf sayısı',d.c,num+' max="9999"'):''}
+ <div id="tv-out" role="status">${tvOut(d)}</div><div class="acts"><button class="btn">${isNew?'Ekle':'Kaydet'}</button>${isNew?'':'<button type="button" class="line del" data-a="tvdel">Puandan çıkar</button>'}</div></form>`}
+const tvPull=()=>{for(const k of['r','t','j','n','q','rol','ay','c'])if($('tv-'+k))draft[k]=$('tv-'+k).value};
+const tvOpen=d=>{draft={r:'',t:'',j:'',n:'',q:'',rol:'y',ay:'',c:1,...d};show(null,'tv')};
+function tvPut(d){const{b,cat,...x}=d,k=b==='calc'?'calc':'items',L=arr(TV()[k]),n={...x,id:x.id||'t'+uid(),t:String(x.t||'').trim(),j:String(x.j||'').trim()},pt={[k]:x.id?L.map(i=>i.id===x.id?n:i):[...L,n]};
+ const ix={sci:'sci',scid:'sci',alan:'alan',ulus:'ulus',tr:'tr'}[n.r];if(b!=='calc'&&ix&&n.j)pt.jr={...TV().jr,[jk(n.j)]:{...JR(n.j),x:ix,...(ix==='sci'?{q:n.q}:{})}};
+ setT(pt);return n}
+function tvSave(){tvPull();const d=draft;if(!RL[d.r])return toast('Faaliyet türünü seçin.');const s=score(d,Math.max(0,gi(d.b)));if(s.miss)return toast(s.miss+'.');const b=d.b,isNew=!d.id;tvPut(d);shut();const g=gi(b);toast(`${isNew?`${b==='calc'?'Hesaba':d.y+' teşvik puanına'} eklendi`:'Kaydedildi'}${g<0?'. Puan için Teşvik sekmesinde bilim alanınızı seçin.':`: ${nf(score(d,g).pt)} puan.`}`)}
+function tvDel(d){const k=d.b==='calc'?'calc':'items',L=arr(TV()[k]);shut();setT({[k]:L.filter(x=>x.id!==d.id)});toast('Puandan çıkarıldı.',()=>setT({[k]:L}))}
+function tvPub(p){const c=pk(p),j=JR(p.j),dr=/review|letter/.test(p.k),r=c==='makale'&&j&&IX.slice(0,4).some(x=>x[0]===j.x)?(j.x==='sci'&&dr?'scid':j.x):'',d={b:'own',cat:c,key:pkey(p),y:p.y,t:p.t,j:p.j||'',n:p.n||'',q:j?.q||'',r};
+ if(r&&!score({...d},0).miss){const n=tvPut(d),g=gi('own');return toast(`${p.y} teşvik puanına eklendi${g<0?'':`: ${nf(score(n,g).pt)} puan`}.`,()=>setT({items:items().filter(x=>x.id!==n.id)}))}
+ tvOpen(d)}
+function tvClick(v,x){
+ if(v==='mode'){tm=x;draw()}else if(v==='new')tvOpen({b:tm,y:ty});else if(v==='newc')tvOpen({b:'own',y:ty,cat:'atif'});
+ else if(v==='clear'){const L=calcL();setT({calc:[]});toast('Hesap temizlendi.',()=>setT({calc:L}))}
+ else if(v==='edit'){const own=items().find(i=>i.id===x),i=own||calcL().find(i=>i.id===x);if(i)tvOpen({...i,b:own?'own':'calc'})}
+ else if(v==='pub'){const p=pubList().find(p=>pkey(p)===x);if(p)tvPub(p)}
+ else if(v==='proj'){const p=all.get(x);if(p)tvOpen({b:'own',y:ty,cat:'proje',key:'proje:'+x,t:p.name})}
+ else if(v==='cit')cites(ty)}
+function tvChange(t){const v=t.dataset.v,x=t.dataset.x;
+ if(v==='grp')setT({[tm==='calc'?'cg':'g']:t.value===''?null:+t.value});else if(v==='year'){ty=+t.value;draw();auto()}
+ else if(v==='ix')setT({jr:{...TV().jr,[x]:{...TV().jr?.[x],x:t.value}}});else if(v==='cx')setT({cx:{...TV().cx,[x]:t.checked}})}
+/* yıl içinde gelen atıflar: OpenAlex */
+async function cites(y,quiet){const o=pubs.openalex;if(cbusy||!o?.aid)return;const own=new Map();for(const p of arr(o.list))for(const w of arr(p.w))own.set(w,{k:nk(p.t),s:/^(makale|kitap)$/.test(pk(p))});
+ const ids=arr(o.list).filter(p=>p.c).flatMap(p=>arr(p.w)),me=S().orcid||'-';cbusy=true;draw();let msg='';
+ try{const W=new Map();for(let i=0;i<ids.length;i+=50)for(let p=1;p<=20;p++){const r=await get(`works?filter=cites:${ids.slice(i,i+50).join('|')},publication_year:${y}&per-page=100&page=${p}&select=id,title,doi,type,primary_location,authorships,referenced_works`);for(const w of r.results)W.set(w.id,w);if(p*100>=r.meta.count||!r.results.length)break}
+  const seen=new Set(),L=[];for(const w of W.values()){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(),h=arr(w.referenced_works).map(u=>own.get(wid(u))).filter(Boolean),k=nk(t)+(w.type==='preprint'?'p':'');if(!t||seen.has(k)||own.has(wid(w.id))&&!arr(w.authorships).length)continue;seen.add(k);const sr=w.primary_location?.source,e={i:wid(w.id),t:t.slice(0,300),j:String(sr?.display_name||'').replace(/ \(CERN.*$/,''),k:String(w.type||''),st:sr?.type||'',n:new Set(h.map(x=>x.k)).size||1,m:new Set(h.filter(x=>x.s).map(x=>x.k)).size};
+   if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');if(arr(w.authorships).some(a=>String(a.author?.orcid||'').endsWith(me)||wid(a.author?.id)===o.aid))e.s=1;L.push(e)}
+  cbusy=false;await setT({cit:{...TV().cit,[y]:{at:today(),list:L}}});const n=L.filter(c=>!c.s).length;msg=`${y} yılında ${n} atıf bulundu.`}
+ catch(e){msg=e===429?'OpenAlex günlük sınırına ulaşıldı. Yarın yeniden deneyin.':'Atıflar alınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.'}
+ cbusy=false;draw();if(!quiet)toast(msg)}
+function auto(){if(sec==='tesvik'&&tm==='own'&&navigator.onLine!==false&&!busy&&pubs.openalex?.aid&&!TV().cit?.[ty])cites(ty,true)}
+
 /* olaylar */
 $('nav').onclick=e=>{const b=e.target.closest('[data-n]');if(b)go(b.dataset.n)};
 $('gear').onclick=()=>go('ayarlar');
 addEventListener('hashchange',()=>{hash();draw()});
-$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+$('main').addEventListener('toggle',e=>{const o=e.target.dataset?.o;if(o)opened[e.target.open?'add':'delete'](o)},true);
+$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v)return tvClick(d.v,d.x);
  if(d.id)show(d.id);else if(d.t){tab=d.t;q='';draw()}else if(d.y){year=+d.y;draw()}else if(d.pdf)pdf(d.pdf);else if(b.id==='more'){moreP=true;$('publ').innerHTML=publ()}else if(b.id==='csv')csv();else if(b.id==='bak')backup();else if(d.w==='new')$('add').click();else if(d.w==='demo')demo();
  else if(b.id==='wipe'||b.id==='wipe0'){wipe=b.id==='wipe';draw();$(wipe?'wipe0':'wipe').focus()}
  else if(b.id==='wipe2'){wipe=false;const old=store.raw();store.put({projects:{},pubs:{},meta:{}});reload();go('ozet');toast('Bütün kayıtlar silindi.',()=>{store.put(old);reload()})}};
 $('main').oninput=e=>{const i=e.target.id;if(i==='q'){q=e.target.value;$('plist').innerHTML=plist()}else if(i==='pq'){pq=e.target.value;$('publ').innerHTML=publ()}};
-$('main').onchange=e=>{const t=e.target,i=t.id;
+$('main').onchange=e=>{const t=e.target,i=t.id;if(t.dataset.v)return tvChange(t);
  if(i==='sort'){sort=t.value;$('plist').innerHTML=plist()}else if(i==='kind'){kind=t.value;$('plist').innerHTML=plist()}else if(i==='pf'){pf=t.value;$('publ').innerHTML=publ()}else if(i==='year'){year=+t.value;draw()}
  else if(i==='gsf'&&t.files[0])importFile(t.files[0]);else if(i==='rest'&&t.files[0])restore(t.files[0]);
  else if(t.dataset.g){const s=S(),g=t.dataset.g,n={...s[g],[t.dataset.k]:t.checked};if(g==='tabs'&&!Object.values(n).some(Boolean)){t.checked=true;return toast('En az bir proje sekmesi açık kalmalı.')}saveMeta('settings',{...s,[g]:n})}};
@@ -279,7 +400,7 @@ $('main').onsubmit=e=>{e.preventDefault();
  if(e.target.id==='gs'){const v={};for(const k of['cites','h','i10']){const x=$('g-'+k).value.trim();if(x&&!/^\d{1,7}$/.test(x))return toast('Yalnızca sayı girin.');v[k]=x===''?'':+x}v.at=today();saveMeta('scholar',v).then(()=>toast('Google Akademik değerleri kaydedildi.'))}};
 $('add').onclick=()=>{if(!ready)return toast('Projeler henüz yüklenmedi.');draft={name:'',aim:'',note:'',people:'',start:today(),due:'',pri:2,kind:'arastirma',status:sec==='projeler'?tab:'devam'};show(null,'edit');$('f-name').focus()};
 $('dlg').onclick=e=>{if(e.target===$('dlg')){if(mode==='view')shut();return}
- const b=e.target.closest('button');if(!b)return;const id=open,p=all.get(id),d=b.dataset;
+ const b=e.target.closest('button');if(!b)return;const id=open,p=all.get(id),d=b.dataset;if(d.a==='tvdel')return tvDel(draft);
  if(d.s){const n=+d.s,o=stageOf(p);if(n!==o){change(id,{stage:n},'',{k:n>o?'s':'g',t:`${n}. aşama: ${kindOf(p)[1][n-1]}`});re('s-'+n)}}
  else if(d.h){const v=p.health===d.h?'':d.h;change(id,{health:v},'',{k:'h',t:v?`Gidişat: ${HEALTH[v]}`:'Gidişat bilgisi kaldırıldı'});re('h-'+d.h)}
  else if(d.kx){change(id,{tasks:arr(p.tasks).filter(t=>t.id!==d.kx)},'Görev silindi.');re('n-task')}
@@ -288,12 +409,12 @@ $('dlg').onclick=e=>{if(e.target===$('dlg')){if(mode==='view')shut();return}
   case'edit':draft={name:p.name,aim:p.aim||'',note:p.note||'',people:p.people||'',start:p.start||'',due:p.due||'',pri:+p.pri||2,kind:KINDS[p.kind]?p.kind:'arastirma'};if(p.status[0]==='b')draft.closed=closedOf(p);show(id,'edit');break;
   case'del':sure=true;re();$('sheet').querySelector('[data-a=nodel]').focus();break;case'nodel':sure=false;re();break;
   case'del2':shut();all.delete(id);draw();save(id,()=>db.doc('projects/'+id).delete());toast(`${p.name} silindi.`,()=>{all.set(id,p);draw();const{id:_,...x}=p;save(id,()=>db.doc('projects/'+id).set(x))})}};
-$('dlg').onchange=e=>{const k=e.target.dataset.k;if(!k)return;const p=all.get(open),t=arr(p.tasks).find(t=>t.id===k),ok=e.target.checked;
+$('dlg').onchange=e=>{if(mode==='tv'){tvPull();if(e.target.id==='tv-r'){tvSheet();$('tv-r').focus({preventScroll:true})}else $('tv-out').innerHTML=tvOut(draft);return}const k=e.target.dataset.k;if(!k)return;const p=all.get(open),t=arr(p.tasks).find(t=>t.id===k),ok=e.target.checked;
  change(open,{tasks:arr(p.tasks).map(x=>x.id===k?{...x,ok,okAt:ok?today():''}:x)},'',{k:'t',t:`${ok?'Görev tamamlandı':'Görev yeniden açıldı'}: ${t.t}`});re('k-'+k)};
 $('dlg').addEventListener('close',()=>{open=null;mode='view';draft=null});
 const pull=()=>{for(const k of['name','aim','note','people','start','due','pri','kind','status','closed'])if($('f-'+k))draft[k]=k==='pri'?+$('f-pri').value:$('f-'+k).value};
-$('sheet').oninput=()=>{if(mode==='edit')pull()};
-$('sheet').onsubmit=e=>{e.preventDefault();
+$('sheet').oninput=()=>{if(mode==='edit')pull();if(mode==='tv'){tvPull();$('tv-out').innerHTML=tvOut(draft)}};
+$('sheet').onsubmit=e=>{e.preventDefault();if(e.target.id==='tvf')return tvSave();
  if(e.target.id==='tf'){const p=all.get(open),t=$('n-task').value.trim();if(!t)return;const d=$('n-date').value;$('n-task').value='';change(open,{tasks:[...arr(p.tasks),{id:uid(),t,d,ok:false,okAt:''}]},'',{k:'n',t:'Görev eklendi: '+t});return re('n-task')}
  pull();const d={...draft};for(const k of['name','aim','note','people'])d[k]=(d[k]||'').trim();if(!d.name)return;
  if(isD(d.start)&&isD(d.due)&&d.due<d.start)return toast('Bitiş hedefi başlangıçtan önce olamaz.');
@@ -323,9 +444,9 @@ async function get(u){const r=await fetch('https://api.openalex.org/'+u);if(!r.o
 async function orcid(v,quiet){const c=String(v).toUpperCase().replace(/^.*ORCID\.ORG\//,'').replace(/[^\dX]/g,'');if(!okOrcid(c))return quiet||toast('ORCID numarası geçerli değil. 16 haneyi kontrol edin.');
  const o=c.replace(/(.{4})(?=.)/g,'$1-');if(busy)return;busy=true;if(!quiet){draw();toast('Yayınlar alınıyor…')}let msg='';
  try{const a=await get('authors/orcid:'+o+'?select=id,display_name,works_count,cited_by_count,summary_stats,counts_by_year'),W=[];
-  for(let p=1;p<=20;p++){const w=await get(`works?filter=author.orcid:${o}&per-page=100&page=${p}&sort=publication_year:desc&select=title,doi,publication_year,type,cited_by_count,primary_location`);W.push(...w.results);if(W.length>=w.meta.count||!w.results.length)break}
-  const m=new Map();for(const w of W){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();if(!t)continue;const j=String(w.primary_location?.source?.display_name||'').replace(/ \(CERN.*$/,''),e={t,y:+w.publication_year||0,k:String(w.type||'other'),j:/AVESIS/.test(j)?'':j,c:+w.cited_by_count||0};if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');const k=nk(t)+pk(e),q=m.get(k);if(!q||(e.d&&!q.d)||e.c>q.c)m.set(k,{...e,c:Math.max(e.c,q?.c||0)})}
-  const old=pubs.openalex,same=S().orcid===o,v={at:today(),name:a.display_name||'',cites:a.cited_by_count||0,h:a.summary_stats?.h_index??0,i10:a.summary_stats?.i10_index??0,years:arr(a.counts_by_year).map(r=>({y:r.year,c:r.cited_by_count})).sort((x,y)=>x.y-y.y),list:[...m.values()]};
+  for(let p=1;p<=20;p++){const w=await get(`works?filter=author.orcid:${o}&per-page=100&page=${p}&sort=publication_year:desc&select=id,title,doi,publication_year,type,cited_by_count,primary_location,authorships`);W.push(...w.results);if(W.length>=w.meta.count||!w.results.length)break}
+  const m=new Map();for(const w of W){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();if(!t)continue;const j=String(w.primary_location?.source?.display_name||'').replace(/ \(CERN.*$/,''),e={t,y:+w.publication_year||0,k:String(w.type||'other'),j:/AVESIS/.test(j)?'':j,c:+w.cited_by_count||0,n:arr(w.authorships).length,w:[wid(w.id)]};if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');const k=nk(t)+pk(e),q=m.get(k);if(!q||(e.d&&!q.d)||e.c>q.c)m.set(k,{...e,c:Math.max(e.c,q?.c||0),w:[...e.w,...arr(q?.w)]});else q.w.push(...e.w)}
+  const old=pubs.openalex,same=S().orcid===o,v={at:today(),aid:wid(a.id),name:a.display_name||'',cites:a.cited_by_count||0,h:a.summary_stats?.h_index??0,i10:a.summary_stats?.i10_index??0,years:arr(a.counts_by_year).map(r=>({y:r.year,c:r.cited_by_count})).sort((x,y)=>x.y-y.y),list:[...m.values()]};
   if(same&&old?.at)v.prev=old.at===v.at?old.prev||null:{cites:old.cites,at:old.at};
   await db.doc('pubs/openalex').set(v);pubs={...pubs,openalex:v};busy=false;await saveMeta('settings',{...S(),orcid:o,owner:S().owner||v.name});msg=`${v.name}: ${v.list.length} yayın ve kayıt, ${v.cites} atıf.`}
  catch(e){msg=e===404?'OpenAlex’te bu ORCID ile kayıt bulunamadı.':e===429?'OpenAlex günlük sınırına ulaşıldı. Yarın yeniden deneyin.':'Yayınlar alınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.'}
@@ -334,9 +455,9 @@ function csv(){const c=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;ret
  const R=[...all.values()].map(p=>[p.name,TABS.find(t=>t[0]===p.status)[1],kindOf(p)[0],stageOf(p),kindOf(p)[1][stageOf(p)-1],HEALTH[healthOf(p)]||'',PRI[+p.pri||2],p.people,p.start,p.due,p.closed,p.aim,p.note,arr(p.tasks).filter(t=>!t.ok).map(t=>t.t).join('; ')]);
  put('projeler-'+today()+'.csv','\ufeff'+[H,...R].map(r=>r.map(c).join(';')).join('\r\n'))}
 function parseCsv(s){const R=[];let r=[],f='',Q=false;for(let i=0;i<s.length;i++){const c=s[i];if(Q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else Q=false}else f+=c}else if(c==='"')Q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);R.push(r)}return R}
-function parseBib(s){return s.split(/^\s*@/m).slice(1).map(e=>{const g=k=>{const m=e.match(new RegExp('\\b'+k+'\\s*=\\s*(?:\\{((?:[^{}]|\\{[^{}]*\\})*)\\}|"([^"]*)"|(\\d+))','i'));return m?(m[1]??m[2]??m[3]).replace(/[{}]/g,'').replace(/\s+/g,' ').trim():''};const k=(e.match(/^\w+/)||[''])[0].toLowerCase();return{t:g('title'),y:+g('year')||0,j:g('journal')||g('booktitle')||g('publisher'),k:/^inproc|^conf/.test(k)?'conference-paper':k==='book'?'book':/^inb|^inc/.test(k)?'book-chapter':/thesis/.test(k)?'dissertation':'article',c:0}})}
+function parseBib(s){return s.split(/^\s*@/m).slice(1).map(e=>{const g=k=>{const m=e.match(new RegExp('\\b'+k+'\\s*=\\s*(?:\\{((?:[^{}]|\\{[^{}]*\\})*)\\}|"([^"]*)"|(\\d+))','i'));return m?(m[1]??m[2]??m[3]).replace(/[{}]/g,'').replace(/\s+/g,' ').trim():''};const k=(e.match(/^\w+/)||[''])[0].toLowerCase();return{t:g('title'),y:+g('year')||0,j:g('journal')||g('booktitle')||g('publisher'),k:/^inproc|^conf/.test(k)?'conference-paper':k==='book'?'book':/^inb|^inc/.test(k)?'book-chapter':/thesis/.test(k)?'dissertation':'article',c:0,n:g('author')?g('author').split(/\s+and\s+/i).length:0}})}
 async function importFile(f){try{const s=(await f.text()).replace(/^\ufeff/,'');let L;
- if(/^\s*@\w+\s*\{/m.test(s))L=parseBib(s);else{const R=parseCsv(s),H=R[0].map(h=>h.trim().toLowerCase()),i=k=>H.indexOf(k);if(i('title')<0)throw 0;L=R.slice(1).map(r=>({t:(r[i('title')]||'').trim(),y:+r[i('year')]||0,j:(r[i('publication')]||r[i('publisher')]||'').trim(),k:/kongre|congress|conference|sempozyum|symposium/i.test(r[i('publication')]||'')?'conference-paper':'article',c:0}))}
+ if(/^\s*@\w+\s*\{/m.test(s))L=parseBib(s);else{const R=parseCsv(s),H=R[0].map(h=>h.trim().toLowerCase()),i=k=>H.indexOf(k);if(i('title')<0)throw 0;L=R.slice(1).map(r=>({t:(r[i('title')]||'').trim(),y:+r[i('year')]||0,j:(r[i('publication')]||r[i('publisher')]||'').trim(),k:/kongre|congress|conference|sempozyum|symposium/i.test(r[i('publication')]||'')?'conference-paper':'article',c:0,n:(r[i('authors')]||'').split(';').filter(x=>x.trim()).length}))}
  L=L.filter(p=>p.t&&p.y>1900).slice(0,1000);if(!L.length)throw 0;const h=new Set(arr(pubs.openalex?.list).map(p=>nk(p.t))),n=L.filter(p=>!h.has(nk(p.t))).length;
  await db.doc('pubs/scholar').set({at:today(),list:L});pubs={...pubs,scholar:{at:today(),list:L}};draw();toast(`${L.length} yayın okundu, ${n} tanesi listeye eklendi.`)}catch(e){toast('Dosya okunamadı. Google Akademik’ten alınan CSV veya BibTeX dosyasını seçin.')}}
 
@@ -381,7 +502,7 @@ function reload(){const r=store.raw();meta=r.meta;pubs=r.pubs;if(!meta.settings?
 function start(){hash();if(!store.works()){$('msg').textContent='Bu tarayıcı kayıt tutmaya izin vermiyor. Gizli sekmedeyseniz normal sekmede açın.';return}
  db=store;reload();db.collection('meta').onSnapshot(s=>{meta=map(s);draw()});db.collection('pubs').onSnapshot(s=>{pubs=map(s);draw()});db.collection('projects').onSnapshot(take);
  navigator.storage?.persist?.().catch(()=>{});
- const o=S().orcid,at=pubs.openalex?.at;if(o&&navigator.onLine!==false&&(!isD(at)||-days(at)>=7))orcid(o,true);
+ const o=S().orcid,at=pubs.openalex?.at;if(o&&navigator.onLine!==false&&(!isD(at)||-days(at)>=7||!pubs.openalex.aid))orcid(o,true).then(auto);else auto();
  if(!window.claude&&isSecureContext)navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 start();
 }
