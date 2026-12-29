@@ -3,12 +3,13 @@
 <script>try{const s=(JSON.parse(localStorage.getItem('proje-panosu')||'{}').meta||{}).settings||{},l=s.lang||(s.since?'tr':/^tr\b/i.test(navigator.language||'')?'tr':'en');if(s.lang==='tr'&&!window.claude)location.replace('index.html'+location.hash);if(s.tema!=='sistem')document.documentElement.dataset.theme=s.tema==='koyu'?'dark':'light'}catch(e){}</script>
 <title>Argamak PYS</title>
 <meta name="description" content="Argamak PYS, free project management for researchers. Your data stays on your device.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Argamak PYS">
 <link rel="manifest" href="manifest-en.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>@font-face{font-family:SG;src:url(r.ttf);font-weight:400;font-display:swap}@font-face{font-family:SG;src:url(m.ttf);font-weight:500;font-display:swap}@font-face{font-family:SG;src:url(b.ttf);font-weight:700;font-display:swap}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eff8f7,#0f1f1e);--panel:light-dark(#fff,#172b29);--ink:light-dark(#1d3634,#e6f3f1);--soft:light-dark(#54706d,#9dbab6);--line:light-dark(#d5e7e5,#2c4643);--hot:light-dark(#00756b,#62d9cd);--fill:light-dark(#2fcfc0,#2fbfb1);--onfill:#05302c;--tint:light-dark(#dff5f2,#1d3b38);--warn:light-dark(#a3481d,#ffb893);--onwarn:light-dark(#8f3d16,#ffc7a8);--warnbg:light-dark(#fdeadf,#472a1c)}
+:root{--ust:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--alt:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 SG,system-ui,sans-serif;overflow-x:clip}
@@ -25,18 +26,18 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--hot);flex:none;ma
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--panel);color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--ust);background:var(--panel);z-index:3}header{background:var(--panel);color:var(--ink);padding-top:var(--ust)}
 h1 span,.mk span{font-size:.62em;font-weight:500;letter-spacing:.04em;color:var(--hot)}.mk{font-weight:700;font-size:17px;color:var(--ink);line-height:1.3}.mk span{font-size:.78em}
 header .in{display:flex;align-items:center;gap:8px;padding-block:18px 8px}
 h1{font-size:clamp(21px,6.4vw,30px);line-height:1.05;letter-spacing:-.02em;flex:1;white-space:nowrap}
 .ico{position:relative;flex:none;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}.ico[aria-current=page]{color:var(--hot)}.ico b{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding-inline:5px;border-radius:10px;background:var(--fill);color:var(--onfill);font-weight:700;font-size:12px;line-height:19px;text-align:center}
 @media(max-width:430px){header .in{gap:2px;padding-inline:14px}h1{font-size:21px}header .btn{padding-inline:11px;margin-left:4px;font-size:15px}}
 @media(max-width:360px){h1{font-size:18px}.ico{width:40px}header .btn{padding-inline:9px;font-size:14px}}
-nav{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:var(--ust);z-index:2}
 nav .in{display:flex;padding-inline:8px;overflow-x:auto;scrollbar-width:none}
 nav button{flex:1 0 auto;padding:8px;color:var(--soft);border-bottom:3px solid transparent;font-weight:500;font-size:15px}
 nav [aria-current=page]{color:var(--hot);border-color:var(--fill)}
-main{padding-block:18px 96px;display:grid;gap:16px}
+main{padding-block:18px calc(96px + var(--alt));display:grid;gap:16px}
 .card{background:var(--panel);border-radius:12px;padding:16px;display:grid;gap:12px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px 14px}
 .figs b{display:block;font-size:34px;line-height:1}.figs span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
@@ -71,7 +72,7 @@ main{padding-block:18px 96px;display:grid;gap:16px}
 <style>
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92%;background:var(--panel);color:var(--ink);border-radius:14px 14px 0 0;overflow:auto}
 dialog::backdrop{background:#12302d73}@media(min-width:660px){dialog{margin:auto;border-radius:12px}}
-#sheet{padding:18px 18px 28px;display:grid;gap:18px}
+#sheet{padding:18px 18px calc(28px + var(--alt));display:grid;gap:18px}
 .head{display:flex;justify-content:space-between;gap:12px;align-items:start}.head h2{overflow-wrap:anywhere}
 .head button{flex:none;margin:-8px -6px 0 0;padding:8px 10px;color:var(--soft);font-weight:500}
 .lab{font-size:14px;color:var(--soft);margin-bottom:4px}.txt{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -82,12 +83,12 @@ dialog::backdrop{background:#12302d73}@media(min-width:660px){dialog{margin:auto
 .foot{border-top:1px solid var(--line);padding-top:16px}.del{color:var(--warn)}
 form{display:grid;gap:14px}form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}form input,form textarea,form select{color:var(--ink)}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}summary::before{content:"+";width:1.2em;font-weight:700;color:var(--hot)}details[open]>summary::before{content:"–"}
-#toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:460px;background:#1d3f3c;color:#fff;border:1px solid #35605b;border-radius:8px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;z-index:9}
+#toast{position:fixed;inset:auto 16px calc(20px + var(--alt));margin:auto;max-width:460px;background:#1d3f3c;color:#fff;border:1px solid #35605b;border-radius:8px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;z-index:9}
 #toast button{color:#8ff0e5;font-weight:700;padding:8px 12px}
 </style>
 <style>
 #tn{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--bg);overflow:auto}
-#tn>div{min-height:100%;max-width:480px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+#tn>div{min-height:100%;max-width:480px;margin:auto;padding:calc(14px + var(--ust)) 20px calc(22px + var(--alt));display:flex;flex-direction:column;gap:16px}
 .tb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}.tb i{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.tb u{display:block;height:100%;width:0;background:var(--fill)}.tb .g u{width:100%}.tb .o u{animation:tb var(--t) linear forwards}#tn.dur *{animation-play-state:paused!important}
 @keyframes tb{to{width:100%}}
 .tu{display:flex;justify-content:space-between;align-items:center}.tu button{padding:0 4px;color:var(--hot);font-weight:500}
@@ -143,7 +144,7 @@ const installed=()=>!!window.Capacitor||matchMedia('(display-mode: standalone)')
 const store=(()=>{const K='proje-panosu',cb={};let D={projects:{},pubs:{},meta:{}},ok=true;
  const read=()=>{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x)D={projects:x.projects||{},pubs:x.pubs||{},meta:x.meta||{}}}catch(e){ok=false}};read();
  const cp=x=>JSON.parse(JSON.stringify(x)),snap=c=>({metadata:{},docs:Object.entries(D[c]).map(([id,d])=>({id,data:()=>cp(d)}))}),tell=c=>cb[c]&&setTimeout(()=>cb[c](snap(c)));
- const write=n=>{localStorage.setItem(K,JSON.stringify(n));D=n;for(const c in cb)tell(c)};
+ const write=n=>{localStorage.setItem(K,JSON.stringify(n));D=n;window.Yerel?.sakla(JSON.stringify(n));for(const c in cb)tell(c)};
  addEventListener('storage',e=>{if(e.key===K){read();for(const c in cb)tell(c)}});
  const one=(p,f)=>{read();const[c,i]=p.split('/'),n=cp(D);f(n[c],i);write(n)};
  return{raw:()=>cp(D),put:n=>write(cp(n)),works:()=>{try{localStorage.setItem(K+'-t','1');localStorage.removeItem(K+'-t');return ok}catch(e){return false}},
@@ -222,7 +223,7 @@ ayarlar(){const s=S(),t=(g,k,n,x)=>`<label class="tog"><input type="checkbox" id
  <section class="card"><h3>Appearance</h3><select id="tema" aria-label="Appearance">${[['acik','Light'],['koyu','Dark'],['sistem','Same as phone']].map(([k,n])=>`<option value="${k}"${k===(s.tema||'acik')?' selected':''}>${n}</option>`).join('')}</select><div><button class="line" data-w="tanit">Watch the introduction again</button></div></section>
  <section class="card"><h3>Details shown in reports</h3><form id="own"><label>Name and title<input id="o-owner" maxlength="120" value="${esc(s.owner)}"></label><label>Institution<input id="o-inst" maxlength="160" value="${esc(s.inst)}"></label><div><button class="btn">Save</button></div></form></section>
  <section class="card"><h3>Backup</h3><p class="soft">${s.backup?`Last backup: ${fmt(s.backup)}.`:'No backup yet.'} You can use a backup file to move your records to another device.</p><div class="acts"><button class="btn" id="bak">Download backup</button><button class="line" id="csv">Download CSV for Excel</button></div><label class="soft">Restore from backup<input id="rest" type="file" accept=".json,application/json"></label><small>Restoring replaces the records on this device.</small></section>
- <section class="card"><h3>Privacy</h3><p>Your projects, notes and tasks are stored only on this device. ${PUSH?'There are no accounts, ads or trackers. If you turn on notifications on iPhone with an invite code, your OpenAlex author number and this device’s push address are stored on a Cloudflare server, only for the daily check and the notification, which Apple’s service delivers. Turning notifications off deletes the record at once. The app is developed by Cengiz Ölmez; for questions or deletion requests, write on the <a href="https://github.com/cengizolmez/proje-panosu/issues" target="_blank" rel="noopener">GitHub page</a> (what you write there is public).':'The app has no server, accounts, ads or trackers.'}</p><p>The app connects to others in two cases only. When your papers and citations refresh (once a day or when you ask), your ORCID iD and the record numbers of your papers are sent to OpenAlex. When you tap Add to Google Calendar, the name and day of that date go to Google.</p></section>
+ <section class="card"><h3>Privacy</h3><p>Your projects, notes and tasks are stored only on this device. ${PUSH?'There are no accounts, ads or trackers. If you turn on notifications on iPhone with an invite code, your OpenAlex author number and this device’s push address are stored on a Cloudflare server, only for the daily check and the notification, which Apple’s service delivers. Turning notifications off deletes the record at once. The app is developed by Cengiz Ölmez; for questions or deletion requests, write on the <a href="https://github.com/cengizolmez/proje-panosu/issues" target="_blank" rel="noopener">GitHub page</a> (what you write there is public).':'The app has no server, accounts, ads or trackers.'}</p><p>The app connects to others in two cases only. When your papers and citations refresh (once a day or when you ask), your ORCID iD and the record numbers of your papers are sent to OpenAlex. When you tap Add to Google Calendar, the name and day of that date go to Google.</p><p><a href="https://cengizolmez.github.io/proje-panosu/gizlilik.html#en" target="_blank" rel="noopener">Privacy policy and contact</a></p></section>
  <section class="card"><h3>Delete records</h3><p class="soft">Deletes all projects, papers and settings on this device.</p><div class="acts">${wipe?'<button class="btn" id="wipe2">Yes, delete everything</button><button class="line" id="wipe0">Cancel</button>':'<button class="line del" id="wipe">Delete all records</button>'}</div></section><p class="mk" style="text-align:center">Argamak <span>PYS · Project management for researchers</span></p>`}};
 const welcome=()=>{const n=pubList().length;return`<section class="card"><h2>${S().owner?'Welcome, '+esc(S().owner):'All your work in one place'}</h2></section>
  <section class="card"><h3>Published</h3>${n?`<p>${n} papers and records arrived through ORCID.</p><div><button class="line" data-w="yay">See papers</button></div>`:`<p class="soft">Your papers and citations arrive by themselves with your ORCID iD.</p><div><button class="btn" data-w="yay">Enter my ORCID iD</button></div>`}</section>
@@ -356,24 +357,28 @@ const newsCard=()=>{const L=news().filter(x=>!x.ok),a=L.filter(x=>x.k==='atif').
 async function weekly(g=7){const N=new Date().getFullYear();for(const y of[N,N-1]){const c=TV().cit?.[y];if(pubs.openalex?.aid&&navigator.onLine!==false&&(!(c?.v>=2)||!isD(c.at)||-days(c.at)>=g))await cites(y,true)}}
 async function check(g=1){const o=S().orcid,at=pubs.openalex?.at,n0=pubs.openalex?.cites;if(o&&navigator.onLine!==false&&(!isD(at)||-days(at)>=g||!(pubs.openalex.v>=2)))await orcid(o,true);auto();await weekly(pubs.openalex?.cites!==n0?0:7)}
 /* telefona bildirim, uygulama kapalıyken günde bir denetim. Chrome ve Edge: telefonun kendi arka plan görevi, sunucu yok. iPhone: küçük bir sunucu (davet koduyla), sunucuda OpenAlex yazar numarası ve cihazın bildirim adresi durur. */
-const note=()=>{if(!meta.bildirim?.on||!window.caches)return;const o=pubs.openalex||{},id=S().orcid||'';caches.open('veri').then(async c=>{const e=await c.match('veri.json').then(r=>r?.json()).catch(()=>0),mx=(k,v)=>v==null?null:e?.orcid===id?Math.max(e[k]||0,v):v;return c.put('veri.json',new Response(JSON.stringify({lang:LANG,orcid:id,hafta:e?.hafta||'',c:mx('c',o.cites),y:mx('y',o.wc),d:[...all.values()].filter(p=>p.status==='devam'||p.status==='fikir').flatMap(dates).map(x=>({d:x.d,t:x.p.name+': '+x.t})).sort((a,b)=>a.d<b.d?-1:1).slice(0,60)})))}).catch(()=>{})};
+const tarihler=()=>[...all.values()].filter(p=>p.status==='devam'||p.status==='fikir').flatMap(dates).map(x=>({d:x.d,t:x.p.name+': '+x.t})).sort((a,b)=>a.d<b.d?-1:1).slice(0,60);
+const note=()=>{const o=pubs.openalex||{},id=S().orcid||'';if(window.Yerel)return window.Yerel.not({on:!!meta.bildirim?.on,lang:LANG,orcid:id,c:o.cites??null,y:o.wc??null,d:tarihler()});if(!meta.bildirim?.on||!window.caches)return;caches.open('veri').then(async c=>{const e=await c.match('veri.json').then(r=>r?.json()).catch(()=>0),mx=(k,v)=>v==null?null:e?.orcid===id?Math.max(e[k]||0,v):v;return c.put('veri.json',new Response(JSON.stringify({lang:LANG,orcid:id,hafta:e?.hafta||'',c:mx('c',o.cites),y:mx('y',o.wc),d:tarihler()})))}).catch(()=>{})};
 const PUSH='';
 const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 const b64=x=>{const b=atob(x.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 const srv=(u,b)=>fetch(PUSH+u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(async r=>{if(!r.ok)throw r.status;return r.json()});
 const canSync=()=>'serviceWorker'in navigator&&'PeriodicSyncManager'in window&&'Notification'in window;
 const saat9=pzt=>{const d=new Date(),n=Date.now();d.setHours(9,0,0,0);if(pzt)d.setDate(d.getDate()+(8-d.getDay())%7);if(+d<=n)d.setDate(d.getDate()+(pzt?7:1));return+d};
-async function pushOn(){const kod=$('davet')?.value.trim();if(!canSync()&&!kod)return toast('Enter the invite code.');
+async function pushOn(){if(window.Yerel){try{if(!await window.Yerel.izin())return toast('Notifications were not allowed. You can allow them in your phone’s settings.');await saveMeta('bildirim',{on:true,at:today()});note();return toast('Notifications are on.')}catch(e){return toast('Could not turn on notifications. Check your connection and try again.')}}
+ const kod=$('davet')?.value.trim();if(!canSync()&&!kod)return toast('Enter the invite code.');
  try{const izin=await Notification.requestPermission();if(izin!=='granted')return toast('Notifications were not allowed. You can allow them in your phone’s settings.');const g=await navigator.serviceWorker.ready;
   if(canSync()){try{await g.periodicSync.register('gunluk',{minInterval:20*36e5})}catch(e){return toast('Add the app to your Home screen first, then open it from there and try again.')}}
   else{const k=await srv('/anahtar'),a=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});await srv('/ac',{endpoint:a.endpoint,aid:pubs.openalex.aid,ilk:saat9(),pzt:saat9(true),kod})}
   await saveMeta('bildirim',{on:true,at:today()});note();await g.showNotification('Notifications are on',{body:'We will let you know when a new citation or paper is found.',icon:'icon-192.png',tag:'yenilik'});toast('Notifications are on.')}
  catch(e){toast(e===403?'The invite code is not valid.':'Could not turn on notifications. Check your connection and try again.')}}
-async function pushOff(){try{const g=await navigator.serviceWorker.ready,a=await g.pushManager?.getSubscription();if(g.periodicSync)await g.periodicSync.unregister('gunluk').catch(()=>{});if(a){await srv('/kapat',{endpoint:a.endpoint});await a.unsubscribe()}await saveMeta('bildirim',{on:false});caches.delete('veri').catch(()=>{});toast('Notifications are off.')}catch(e){toast('Could not turn off notifications. Check your connection and try again.')}}
+async function pushOff(){if(window.Yerel){await saveMeta('bildirim',{on:false});note();return toast('Notifications are off.')}
+ try{const g=await navigator.serviceWorker.ready,a=await g.pushManager?.getSubscription();if(g.periodicSync)await g.periodicSync.unregister('gunluk').catch(()=>{});if(a){await srv('/kapat',{endpoint:a.endpoint});await a.unsubscribe()}await saveMeta('bildirim',{on:false});caches.delete('veri').catch(()=>{});toast('Notifications are off.')}catch(e){toast('Could not turn off notifications. Check your connection and try again.')}}
 const remUrl=()=>{const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));const a=iso(d).replace(/-/g,'');return'https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text='+encodeURIComponent('Check new citations and papers')+'&amp;details='+encodeURIComponent('Argamak PYS: '+location.origin+location.pathname+'#yenilik')+`&amp;dates=${a}T090000/${a}T091000&amp;recur=`+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=MO')};
 const calCard=()=>`<section class="card"><h3>Weekly reminder</h3><p class="soft">Adds a reminder to your Google Calendar every Monday at 09:00, with a link to this page.</p><div><a class="line" style="display:inline-grid;place-items:center;text-decoration:none" href="${remUrl()}" target="_blank" rel="noopener">Add to Google Calendar</a></div></section>`;
 const pushCard=()=>{const T='<section class="card"><h3>Phone notifications</h3>',s=canSync(),on=meta.bildirim?.on;
  if(on)return T+'<p class="soft">On. New citations and papers are checked once a day, even when the app is closed. You get a notification if there are any, plus a weekly reminder of that week’s dates.</p><div><button class="line" data-v="poff">Turn off notifications</button></div></section>';
+ if(window.Yerel)return T+'<p>While the app is closed, your phone checks for new citations and papers once a day and shows a notification if there are any. Once a week it also reminds you of that week’s dates. Your phone does the check and nothing is stored on a server. The phone decides the time, so it may run late on some days.</p><div><button class="btn" data-v="pon">Turn on notifications</button></div></section>';
  if(s)return T+'<p>While the app is closed, your phone checks for new citations and papers once a day and shows a notification if there are any. Your phone does the check and nothing is stored on a server. The browser decides the time, so some days may be skipped.</p><div><button class="btn" data-v="pon">Turn on notifications</button></div></section>'+calCard();
  if(!PUSH)return calCard();
  return T+(!canPush()?`<p class="soft">${IOS&&!installed()?'On iPhone, add the app to your Home Screen and open it from there to get notifications (iOS 16.4 or later).':'This browser does not support notifications.'}</p>`:'<p>Notifications on iPhone are in testing and need an invite code. New citations and papers are checked once a day while the app is closed. For this, your OpenAlex author number and this device’s push address are stored on a server abroad (Cloudflare). Your projects and notes are not sent. Turning notifications off deletes your record.</p><label class="soft">Invite code<input id="davet" autocomplete="off" autocapitalize="none"></label><div><button class="btn" data-v="pon">Agree and turn on notifications</button></div>')+'</section>'+calCard()};
@@ -437,6 +442,7 @@ const RULES=`<section class="card"><details data-o="rul"><summary>Hesap hangi ku
 <p>Q değeri: Makalenin yayımlandığı yıl için Web of Science’ın en son açıkladığı çeyreklik kullanılır. Bazı dergilerde değer, yayınevinin kendi sayfasından hazır gelir ve derginin en yüksek kategorisini gösterir. Diğerlerinde siz seçersiniz, uygulama o yıl için hatırlar.</p>
 <p>Atıf: Öz atıflar sayılmaz. Bir yayın aynı eserinize birkaç kez atıf yapsa da tek atıf sayılır. Yalnızca Devlet üniversitesinde ürettiğiniz eserlere yapılan atıflar geçerlidir.</p>
 <p>İndeks: SCI-E, SSCI ve AHCI bilgisi TÜBİTAK’ın 2026 UBYT dergi listesinden, TR Dizin bilgisi OpenAlex’ten, Scopus ve ESCI bilgisi Wikidata’dan kendiliğinden gelir. Scopus ve ESCI dergileri Spor, Eğitim, Sosyal Bilimler ve Mimarlık alanlarında alan endeksi, diğer alanlarda uluslararası hakemli sayılır. Clarivate listelerini yüklerseniz önce onlara bakılır. Boş kalan dergileri kontrol edin. Yanlışsa listeden değiştirin, seçiminizin üzerine yazılmaz. Kontrol için: <a href="https://mjl.clarivate.com/search-results" target="_blank" rel="noopener">Web of Science dergi listesi</a>, <a href="https://search.trdizin.gov.tr/" target="_blank" rel="noopener">TR Dizin</a>.</p>
+<p>Argamak PYS bağımsız bir uygulamadır. YÖK, TÜBİTAK veya başka bir kamu kurumuyla bağlantısı yoktur, onlar adına işlem yapmaz. Resmî kaynaklar: <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener">mevzuat.gov.tr</a>, <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener">Resmî Gazete</a>, <a href="https://cabim.ulakbim.gov.tr/ubyt/" target="_blank" rel="noopener">TÜBİTAK UBYT</a>.</p>
 <p class="soft">Bu bir ön hesaptır. Kesin puanı YÖKSİS kayıtlarınız ve belgelerinizle üniversitenizin komisyonu belirler.</p></div></details></section>`;
 function tvView(){const seg=`<div class="seg" role="group" aria-label="Hesap türü"><button class="line" id="tm-own" data-v="mode" data-x="own" aria-pressed="${tm==='own'}">Benim puanım</button><button class="line" id="tm-calc" data-v="mode" data-x="calc" aria-pressed="${tm==='calc'}">Genel hesaplama</button></div>`,g=gi(tm);
  if(tm==='calc'){const L=calcL(),T=total(L,g);return`${seg}<section class="card"><h2>Genel hesaplama</h2><p class="soft">İstediğiniz faaliyetleri ekleyip puanı deneyin. Buradakiler kendi puanınıza karışmaz.</p>${grpSel('calc')}${board(T,g)}<div class="acts"><button class="btn" data-v="new">Faaliyet ekle</button>${L.length?'<button class="line" data-v="clear">Temizle</button>':''}</div></section>${L.length?`<section class="card">${tvList(L,g)}</section>`:''}${RULES}`}
@@ -574,11 +580,12 @@ $('sheet').onsubmit=e=>{e.preventDefault();if(e.target.id==='tvf')return tvSave(
   all.set(id,{...d,id});tab=d.status;q='';shut();go('projeler');save(id,()=>db.doc('projects/'+id).set(d));toast(`${d.name} added.${S().tabs[d.status]?'':' Its tab is hidden in the settings.'}`)}};
 $('undo').onclick=()=>{const u=undo;$('toast').hidden=true;u&&u()};
 
-const tema=()=>{const t=S().tema,e=document.documentElement;t==='sistem'?delete e.dataset.theme:e.dataset.theme=t==='koyu'?'dark':'light';document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.querySelector('header')).backgroundColor};
+const tema=()=>{const t=S().tema,e=document.documentElement;t==='sistem'?delete e.dataset.theme:e.dataset.theme=t==='koyu'?'dark':'light';document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.querySelector('header')).backgroundColor;window.Yerel?.cubuk(e.dataset.theme||'')};
 const setLang=l=>saveMeta('settings',{...S(),lang:l}).then(()=>location.replace((l==='en'?'en.html':'index.html')+'#'+sec));
 
 /* dosyalar */
 async function put(filename,data){try{
+ if(window.Yerel){if(await window.Yerel.paylas(filename,data)===false)return false;toast('File ready: '+filename);return true}
  if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename,data})}
  else{const type=/pdf$/.test(filename)?'application/pdf':/json$/.test(filename)?'application/json':'text/csv',f=new File([data],filename,{type});
   if(IOS&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return false;if(e.name!=='NotAllowedError')throw e;return new Promise(ok=>toast('File ready.',()=>navigator.share({files:[f]}).then(()=>ok(true),()=>ok(false)),'Save'))}}
@@ -658,7 +665,9 @@ function start(){hash();if(!store.works()){$('msg').textContent='This browser do
  navigator.storage?.persist?.().catch(()=>{});
  check(location.hash==='#yenilik'&&meta.bildirim?.on?0:1);navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='yenilik'){go('yenilik');check(0)}});
  let gor=1;try{gor=localStorage.getItem('pano-tanit')}catch(e){}if(!gor&&!all.size&&!pubs.openalex&&!window.claude)tanit();
- if(!window.claude&&isSecureContext)navigator.serviceWorker?.register('sw.js').catch(()=>{})}
-start();
+ if(window.Yerel){const bak=()=>window.Yerel.ac().then(h=>{if(h){go('yenilik');check(0)}else check()});bak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()})}
+ if(!window.Yerel&&!window.claude&&isSecureContext)navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+/* telefon depolamayı temizlediyse kayıtlar uygulamanın kendi dosyasından geri gelir */
+if(window.Yerel&&!localStorage.getItem('proje-panosu'))window.Yerel.oku().then(x=>{if(x){localStorage.setItem('proje-panosu',x);try{localStorage.setItem('pano-tanit','1')}catch(e){}location.reload()}else start()},start);else start();
 }
 </script></body></html>
