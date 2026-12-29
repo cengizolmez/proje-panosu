@@ -1,13 +1,13 @@
 {
- "name": "Proje Panosu",
- "short_name": "Proje Panosu",
- "description": "Akademisyenler için ücretsiz proje takip uygulaması",
+ "name": "Argamak PYS",
+ "short_name": "Argamak PYS",
+ "description": "Akademisyenler için ücretsiz proje yönetim sistemi",
  "lang": "tr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#e7e4df",
- "theme_color": "#0f0e0d",
+ "background_color": "#eff8f7",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",

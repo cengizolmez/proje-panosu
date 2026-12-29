@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Proje panosu</title>
-<meta name="claude:search" content="Akademisyenler için ücretsiz proje takip uygulaması. Tez, araştırma, derleme, destekli proje, ürün ve kitap çalışmalarının aşaması, görevleri ve tarihleri izlenir; ORCID ile yayın ve atıflar alınır, akademik teşvik puanı hesaplanır, PDF durum ve yıllık performans raporu üretilir. Veriler kullanıcının cihazında kalır. Siyah üst bant, taş rengi zemin, tuğla kırmızısı aşama çubukları. Proje takip, research project tracker.">
-<meta name="description" content="Akademisyenler için ücretsiz proje takip uygulaması. Verileriniz cihazınızda kalır.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f0e0d">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Proje Panosu">
+<script>try{const s=(JSON.parse(localStorage.getItem('proje-panosu')||'{}').meta||{}).settings||{},l=s.lang||(s.since?'tr':/^tr\b/i.test(navigator.language||'')?'tr':'en');if(l==='en'&&!window.claude)location.replace('en.html'+location.hash);if(s.tema!=='sistem')document.documentElement.dataset.theme=s.tema==='koyu'?'dark':'light'}catch(e){}</script>
+<title>Argamak PYS</title>
+<meta name="claude:search" content="Argamak PYS, akademisyenler için ücretsiz proje yönetim sistemi. Tez, araştırma, derleme, destekli proje, ürün ve kitap çalışmalarının aşaması, görevleri ve tarihleri izlenir; ORCID ile yayın ve atıflar alınır, akademik teşvik puanı hesaplanır, PDF durum ve yıllık performans raporu üretilir. Veriler kullanıcının cihazında kalır. Beyaz ve açık turkuaz zemin, turkuaz aşama çubukları. Proje takip, research project tracker.">
+<meta name="description" content="Argamak PYS, akademisyenler için ücretsiz proje yönetim sistemi. Verileriniz cihazınızda kalır.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Argamak PYS">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>@font-face{font-family:SG;src:url(r.ttf);font-weight:400;font-display:swap}@font-face{font-family:SG;src:url(m.ttf);font-weight:500;font-display:swap}@font-face{font-family:SG;src:url(b.ttf);font-weight:700;font-display:swap}</style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#24211e);--ink:light-dark(#141210,#f3efe9);--soft:light-dark(#5d5750,#b3aba1);--line:light-dark(#cfcac2,#3d3833);--hot:light-dark(#c8371e,#f0694f);--onhot:light-dark(#fff,#1b0d09);--top:#0f0e0d}
+:root{color-scheme:light dark;--bg:light-dark(#eff8f7,#0f1f1e);--panel:light-dark(#fff,#172b29);--ink:light-dark(#1d3634,#e6f3f1);--soft:light-dark(#54706d,#9dbab6);--line:light-dark(#d5e7e5,#2c4643);--hot:light-dark(#00756b,#62d9cd);--fill:light-dark(#2fcfc0,#2fbfb1);--onfill:#05302c;--tint:light-dark(#dff5f2,#1d3b38);--warn:light-dark(#a3481d,#ffb893);--onwarn:light-dark(#8f3d16,#ffc7a8);--warnbg:light-dark(#fdeadf,#472a1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 SG,system-ui,sans-serif;overflow-x:clip}
@@ -17,84 +18,107 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}a{color:var(--hot)}[hidden]{display:none!important}
 h2{font-size:24px;line-height:1.15;letter-spacing:-.01em}h3{font-size:18px;line-height:1.25}
 .in{max-width:900px;margin:auto;padding-inline:16px}
-.btn{border-radius:6px;padding:8px 16px;font-weight:700;background:var(--hot);color:var(--onhot)}.btn:disabled{opacity:.55}
-.line{border-radius:6px;padding:8px 14px;font-weight:500;border:1.5px solid var(--line);background:var(--panel)}
+.btn{border-radius:10px;padding:8px 16px;font-weight:700;background:var(--fill);color:var(--onfill)}.btn:disabled{opacity:.55}
+.line{border-radius:10px;padding:8px 14px;font-weight:500;border:1.5px solid var(--line);background:var(--panel)}
 small,.soft{font-size:14px;color:var(--soft)}
-input:not([type=checkbox]),textarea,select{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);font-size:16px}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px}
 input[type=checkbox]{width:24px;height:24px;accent-color:var(--hot);flex:none;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--top);color:#f7f3ed}
+header{background:var(--panel);color:var(--ink)}
+h1 span,.mk span{font-size:.62em;font-weight:500;letter-spacing:.04em;color:var(--hot)}.mk{font-weight:700;font-size:17px;color:var(--ink);line-height:1.3}.mk span{font-size:.78em}
 header .in{display:flex;align-items:center;gap:8px;padding-block:18px 8px}
 h1{font-size:clamp(21px,6.4vw,30px);line-height:1.05;letter-spacing:-.02em;flex:1;white-space:nowrap}
-header .btn{background:#f0694f;color:#1b0d09}
-#gear{padding:8px 10px;color:#d8d0c6;font-weight:500}
-nav{background:var(--top);position:sticky;top:0;z-index:2}
+.ico{position:relative;flex:none;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}.ico[aria-current=page]{color:var(--hot)}.ico b{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding-inline:5px;border-radius:10px;background:var(--fill);color:var(--onfill);font-weight:700;font-size:12px;line-height:19px;text-align:center}
+@media(max-width:430px){header .in{gap:2px;padding-inline:14px}h1{font-size:21px}header .btn{padding-inline:11px;margin-left:4px;font-size:15px}}
+@media(max-width:360px){h1{font-size:18px}.ico{width:40px}header .btn{padding-inline:9px;font-size:14px}}
+nav{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 nav .in{display:flex;padding-inline:8px;overflow-x:auto;scrollbar-width:none}
-nav button{flex:1 0 auto;padding:8px;color:#b9b1a7;border-bottom:4px solid transparent;font-weight:500;font-size:15px}
-nav [aria-current=page]{color:#fff;border-color:#f0694f}
+nav button{flex:1 0 auto;padding:8px;color:var(--soft);border-bottom:3px solid transparent;font-weight:500;font-size:15px}
+nav [aria-current=page]{color:var(--hot);border-color:var(--fill)}
 main{padding-block:18px 96px;display:grid;gap:16px}
-.card{background:var(--panel);border-radius:8px;padding:16px;display:grid;gap:12px}
+.card{background:var(--panel);border-radius:12px;padding:16px;display:grid;gap:12px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px 14px}
 .figs b{display:block;font-size:34px;line-height:1}.figs span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
 .pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end}
 .pipe>div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:120px}
-.pipe i{height:16px;background:var(--hot);border-radius:2px}.pipe b{font-size:22px;line-height:1.1}.pipe small{border-top:2px solid var(--ink);padding-top:4px;line-height:1.25;font-size:13px}
+.pipe i{height:16px;background:var(--fill);border-radius:2px}.pipe b{font-size:22px;line-height:1.1}.pipe small{border-top:2px solid var(--line);padding-top:4px;line-height:1.25;font-size:13px}
 .pipe>div{align-self:end}
 .cols{display:flex;gap:4px;height:130px;align-items:stretch}
 .cols button{flex:1;padding:0;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;color:var(--soft);line-height:1.3}
-.cols i{display:block;background:color-mix(in srgb,var(--ink) 32%,var(--panel));border-radius:2px 2px 0 0}
-.cols .on{color:var(--ink);font-weight:700}.cols .on i{background:var(--hot)}
-.list{background:var(--panel);border-radius:8px;overflow:hidden}.card .list{margin:0 -16px -16px;border-radius:0}
+.cols i{display:block;background:color-mix(in srgb,var(--fill) 32%,var(--panel));border-radius:2px 2px 0 0}
+.cols .on{color:var(--ink);font-weight:700}.cols .on i{background:var(--fill)}
+.list{background:var(--panel);border-radius:12px;overflow:hidden}.card .list{margin:0 -16px -16px;border-radius:0}
 .list li+li,.card .list li:first-child{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;width:100%;text-align:left;padding:14px 14px 15px;align-items:start}
 .row:hover{background:color-mix(in srgb,var(--hot) 7%,transparent)}.row.plain{grid-template-columns:minmax(0,1fr)}
 .num{font-size:34px;line-height:1;font-weight:700;color:var(--hot)}
 .row strong{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.row small{display:block;margin-top:2px}
-.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:9px}.bar i{height:6px;background:var(--line);border-radius:1px}.bar i.on{background:var(--hot)}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:9px}.bar i{height:6px;background:var(--line);border-radius:1px}.bar i.on{background:var(--fill)}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;border:1.5px solid var(--line);margin:6px 6px 0 0}
-.tag.gec{background:var(--hot);color:var(--onhot);border-color:var(--hot)}.tag.risk{color:var(--hot);border-color:var(--hot)}
-.sub{display:flex;gap:6px 18px;flex-wrap:wrap}.sub button{padding:0 0 4px;text-align:left;color:var(--soft);border-bottom:3px solid transparent}.sub b{font-size:26px;line-height:1.05;display:block}.sub [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
-.tv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.tv b{text-align:right}.tv i{grid-column:1/-1;height:6px;background:var(--line);border-radius:1px;margin:3px 0 10px}.tv i>u{display:block;height:100%;background:var(--hot);border-radius:1px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg [aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:700}
+.tag.gec{background:var(--warnbg);color:var(--onwarn);border-color:transparent}.tag.yeni{background:var(--tint);color:var(--hot);border-color:transparent}.tag.risk{color:var(--warn);border-color:var(--warn)}
+.sub{display:flex;gap:6px 18px;flex-wrap:wrap}.sub button{padding:0 0 4px;text-align:left;color:var(--soft);border-bottom:3px solid transparent}.sub b{font-size:26px;line-height:1.05;display:block}.sub [aria-pressed=true]{color:var(--ink);border-color:var(--fill)}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.tv b{text-align:right}.tv i{grid-column:1/-1;height:6px;background:var(--line);border-radius:1px;margin:3px 0 10px}.tv i>u{display:block;height:100%;background:var(--fill);border-radius:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg [aria-pressed=true]{background:var(--tint);color:var(--hot);border-color:var(--fill);font-weight:700}
 .pt{grid-template-columns:minmax(0,1fr) auto!important}.pt>b{font-size:20px;line-height:1.3;text-align:right}.card .list:not(:last-child){margin-bottom:0}@media(max-width:430px){nav .in{padding-inline:2px}nav button{padding-inline:4px;font-size:14px}}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts{display:flex;flex-wrap:wrap;gap:8px}
+.lk{min-height:0;padding:0;color:var(--hot);text-decoration:underline;font-weight:500}.not{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
 .tog{display:flex;gap:12px;align-items:center;min-height:44px}.tog span{flex:1}
 #msg{padding:28px 4px;color:var(--soft);max-width:46ch}
 </style>
-<header><div class="in"><h1>Proje panosu</h1><button id="gear">Ayarlar</button><button class="btn" id="add">Yeni proje</button></div></header>
+<header><div class="in"><h1>Argamak <span>PYS</span></h1><button class="ico" id="bell" aria-label="Yenilikler"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 2H4.2z"/><path d="M10 21.2h4"/></svg><b id="belln" hidden></b></button><button class="ico" id="gear" aria-label="Ayarlar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.31 5.10L10.42 2.23L13.58 2.23L13.69 5.10L15.68 5.93L17.80 3.97L20.03 6.20L18.07 8.32L18.90 10.31L21.77 10.42L21.77 13.58L18.90 13.69L18.07 15.68L20.03 17.80L17.80 20.03L15.68 18.07L13.69 18.90L13.58 21.77L10.42 21.77L10.31 18.90L8.32 18.07L6.20 20.03L3.97 17.80L5.93 15.68L5.10 13.69L2.23 13.58L2.23 10.42L5.10 10.31L5.93 8.32L3.97 6.20L6.20 3.97L8.32 5.93Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn" id="add">Yeni çalışma</button></div></header>
 <nav aria-label="Bölümler"><div class="in" id="nav"></div></nav>
 <main class="in" id="main"><p id="msg" role="status">Projeler yükleniyor…</p></main>
 <style>
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92%;background:var(--panel);color:var(--ink);border-radius:14px 14px 0 0;overflow:auto}
-dialog::backdrop{background:#000a}@media(min-width:660px){dialog{margin:auto;border-radius:12px}}
+dialog::backdrop{background:#12302d73}@media(min-width:660px){dialog{margin:auto;border-radius:12px}}
 #sheet{padding:18px 18px 28px;display:grid;gap:18px}
 .head{display:flex;justify-content:space-between;gap:12px;align-items:start}.head h2{overflow-wrap:anywhere}
 .head button{flex:none;margin:-8px -6px 0 0;padding:8px 10px;color:var(--soft);font-weight:500}
 .lab{font-size:14px;color:var(--soft);margin-bottom:4px}.txt{white-space:pre-wrap;overflow-wrap:anywhere}
 .steps{display:grid;gap:4px}.steps button{display:flex;gap:12px;align-items:center;padding:6px 12px;text-align:left;border-radius:6px;border:1.5px solid var(--line)}
-.steps .done{border-color:var(--hot)}.steps [aria-pressed=true],.acts [aria-pressed=true]{background:var(--hot);color:var(--onhot);border-color:var(--hot);font-weight:700}
+.steps .done{border-color:var(--fill)}.steps [aria-pressed=true],.acts [aria-pressed=true]{background:var(--fill);color:var(--onfill);border-color:var(--fill);font-weight:700}
 .task{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.task label{display:flex;gap:12px;align-items:center;flex:1;padding:6px 0;color:var(--ink);font-size:16px}
 .task .ok{text-decoration:line-through;color:var(--soft)}.task small{display:block}.task button{color:var(--soft);padding:6px;font-size:14px}
-.foot{border-top:1px solid var(--line);padding-top:16px}.del{color:var(--hot)}
+.foot{border-top:1px solid var(--line);padding-top:16px}.del{color:var(--warn)}
 form{display:grid;gap:14px}form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}form input,form textarea,form select{color:var(--ink)}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}summary::before{content:"+";width:1.2em;font-weight:700;color:var(--hot)}details[open]>summary::before{content:"–"}
-#toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:460px;background:#0f0e0d;color:#fff;border:1px solid #4a443e;border-radius:8px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;z-index:9}
-#toast button{color:#ff8a72;font-weight:700;padding:8px 12px}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:460px;background:#1d3f3c;color:#fff;border:1px solid #35605b;border-radius:8px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;z-index:9}
+#toast button{color:#8ff0e5;font-weight:700;padding:8px 12px}
 </style>
+<style>
+#tn{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--bg);overflow:auto}
+#tn>div{min-height:100%;max-width:480px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.tb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}.tb i{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.tb u{display:block;height:100%;width:0;background:var(--fill)}.tb .g u{width:100%}.tb .o u{animation:tb var(--t) linear forwards}#tn.dur *{animation-play-state:paused!important}
+@keyframes tb{to{width:100%}}
+.tu{display:flex;justify-content:space-between;align-items:center}.tu button{padding:0 4px;color:var(--hot);font-weight:500}
+.sh{position:relative;height:300px;border-radius:18px;background:linear-gradient(160deg,var(--tint),var(--panel));overflow:hidden;font-size:14px;line-height:1.3}
+.sh>*{position:absolute}.kt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px #0b4b4514}
+.kt b{display:block;font-size:15px}.kt small{font-size:12px}.sb{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:9px}.sb i{height:7px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.sb i::after{content:"";position:absolute;inset:0;background:var(--fill);transform:scaleX(0);transform-origin:left;animation:dol .5s calc(.5s + var(--n)*.68s) ease-out forwards}
+@keyframes dol{to{transform:none}}@keyframes gel{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes dus{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes yaz{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes adim{0%{opacity:0;transform:translateY(8px)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}@keyframes adson{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sal{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}@keyframes pat{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:none}}@keyframes yuk{from{transform:scaleY(0)}to{transform:none}}
+.gl{animation:gel .5s var(--d,0s) ease-out both}.ds{animation:dus .55s var(--d,0s) cubic-bezier(.3,1.3,.6,1) both}
+.tn-y h2{font-size:26px}.tn-y{display:grid;gap:8px;min-height:112px;align-content:start}.tn-y p{color:var(--soft)}
+#tn .alt{margin-top:auto;display:grid;gap:8px}#tn .alt .btn{min-height:50px;font-size:17px}
+@media(max-height:620px){.sh{height:230px}}
+@media (prefers-reduced-motion:reduce){.sb i::after{transform:none}.tb .o u{width:100%}.as span:not(:last-child){display:none}}
+</style>
+<dialog id="tn" aria-label="Tanıtım"><div id="tni"></div></dialog>
 <dialog id="dlg" aria-label="Proje"><div id="sheet"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">Geri al</button></div>
 <script>
 {
-const $=i=>document.getElementById(i);
+const $=i=>document.getElementById(i),LANG=document.documentElement.lang;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const low=s=>String(s??'').toLocaleLowerCase('tr');
 const TABS=[['fikir','Fikir'],['devam','Devam'],['basarili','Başarılı'],['basarisiz','Başarısız']];
 const MOVE={fikir:'Fikir aşamasına al',devam:'Devam edenlere al',basarili:'Başarıyla bitti',basarisiz:'Başarısız oldu'};
-const SECS=[['ozet','Özet'],['projeler','Projeler'],['takvim','Takvim'],['yayinlar','Yayınlar'],['tesvik','Teşvik'],['rapor','Rapor']];
+const SECS=[['ozet','Özet'],['projeler','Hazırlık'],['takvim','Takvim'],['yayinlar','Yayınlar'],['tesvik','Teşvik'],['rapor','Rapor']];
 const HEALTH={iyi:'Yolunda',risk:'Riskli',gec:'Gecikti',bekle:'Beklemede'};
 const PRI={3:'Yüksek',2:'Normal',1:'Düşük'};
-const KINDS={arastirma:['Araştırma veya tez',['Hazırlık','Etik kurul ve izin','Veri toplama','Analiz','Yazım','Dergi veya savunma süreci']],derleme:['Derleme veya meta-analiz',['Protokol','Literatür arama','Tarama','Veri çıkarma ve analiz','Yazım','Dergi süreci']],destek:['Destekli proje (BAP, TÜBİTAK)',['Çağrı ve fikir','Başvuru yazımı','Değerlendirme','Yürütme','Sonuç raporu','Kapanış']],urun:['Ürün veya uygulama',['Tasarım','Prototip','Geliştirme','Deneme','Son düzeltmeler','Yayın veya başvuru']],kitap:['Kitap',['Plan','Taslak','Yazım','Revizyon','Baskı hazırlığı','Yayınevi süreci']]};
+const KINDS={arastirma:['Araştırma veya tez',['Planlama','Etik kurul ve izin','Veri toplama','Analiz','Yazım','Dergi veya savunma süreci']],derleme:['Derleme veya meta-analiz',['Protokol','Literatür arama','Tarama','Veri çıkarma ve analiz','Yazım','Dergi süreci']],destek:['Destekli proje (BAP, TÜBİTAK)',['Çağrı ve fikir','Başvuru yazımı','Değerlendirme','Yürütme','Sonuç raporu','Kapanış']],urun:['Ürün veya uygulama',['Tasarım','Prototip','Geliştirme','Deneme','Son düzeltmeler','Yayın veya başvuru']],kitap:['Kitap',['Plan','Taslak','Yazım','Revizyon','Baskı hazırlığı','Yayınevi süreci']]};
 const PK={article:'makale',review:'makale',letter:'makale',book:'kitap','book-chapter':'kitap','conference-paper':'bildiri','conference-abstract':'bildiri'};
 const PKN={makale:'Makale',kitap:'Kitap ve bölüm',bildiri:'Bildiri',diger:'Diğer kayıt'};
 const pk=p=>PK[p.k]||'diger';
@@ -116,7 +140,7 @@ const healthOf=p=>p.status!=='devam'?'':isD(p.due)&&p.due<today()?'gec':HEALTH[p
 const dates=p=>[...(isD(p.due)?[{d:p.due,t:'Proje bitişi',p}]:[]),...arr(p.tasks).filter(t=>!t.ok&&isD(t.d)).map(t=>({d:t.d,t:t.t,p}))];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const installed=()=>!!window.Capacitor||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const store=(()=>{const K='proje-panosu',cb={};let D={projects:{},pubs:{},meta:{}},ok=true;
  const read=()=>{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x)D={projects:x.projects||{},pubs:x.pubs||{},meta:x.meta||{}}}catch(e){ok=false}};read();
  const cp=x=>JSON.parse(JSON.stringify(x)),snap=c=>({metadata:{},docs:Object.entries(D[c]).map(([id,d])=>({id,data:()=>cp(d)}))}),tell=c=>cb[c]&&setTimeout(()=>cb[c](snap(c)));
@@ -128,7 +152,7 @@ const store=(()=>{const K='proje-panosu',cb={};let D={projects:{},pubs:{},meta:{
 let db=null,ready=false,all=new Map(),pend=new Map(),meta={},pubs={},sec='ozet',tab='devam',open=null,mode='view',draft=null,sure=false,undo=null,timer,chain=Promise.resolve(),q='',sort='asama',kind='',pq='',pf='',year=new Date().getFullYear(),busy=false,moreP=false,wipe=false;
 const DEF={tabs:{fikir:true,devam:true,basarili:true,basarisiz:true},secs:{ozet:true,takvim:true,yayinlar:true,tesvik:true,rapor:true},owner:'',inst:'',cite:'scholar'};
 const S=()=>{const s=meta.settings||{};return{...DEF,...s,tabs:{...DEF.tabs,...s.tabs},secs:{...DEF.secs,...s.secs}}};
-const secOn=k=>k==='projeler'||k==='ayarlar'||S().secs[k];
+const secOn=k=>k==='projeler'||k==='ayarlar'||k==='yenilik'||S().secs[k];
 const by=s=>[...all.values()].filter(p=>p.status===s);
 const nk=t=>String(t||'').replace(/[İIıi]/g,'i').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 function pubList(){const o=arr(pubs.openalex?.list),s=arr(pubs.scholar?.list),h=new Set(o.map(p=>nk(p.t)));return[...o,...s.filter(p=>!h.has(nk(p.t)))].sort((a,b)=>b.y-a.y||(b.c||0)-(a.c||0))}
@@ -156,14 +180,15 @@ function attention(){const o=[];for(const p of by('devam')){const h=healthOf(p),
  else if(age>=30)o.push([3,p,`${age} gündür güncellenmedi`])}
  return o.sort((a,b)=>a[0]-b[0])}
 const V={
-ozet(){if(!all.size)return welcome();const L=by('devam'),n=[1,2,3,4,5,6].map(s=>L.filter(p=>stageOf(p)===s).length),A=attention(),y=new Date().getFullYear(),s=stats(y);
+yenilik(){const L=news(),o=pubs.openalex;return`<section class="card"><h2>Yenilikler</h2><p class="soft">${o?.at?`Yeni yayınlar ve atıflar günde bir, uygulamayı açtığınızda aranır. Son kontrol: ${fmt(o.at)}.`:'Yayınlar sekmesinde ORCID numaranızı girerseniz yeni yayınlarınız ve atıflarınız burada görünür.'}</p>${L.length?`${unread()?'<div class="acts"><button class="line" data-v="seen">Hepsini gördüm</button></div>':''}<ul class="list">${L.map(newsLi).join('')}</ul>`:o?.at?'<p>Henüz yeni bir şey yok. İlk yenilik bulunduğunda zilin üstünde sayısı çıkar.</p>':''}</section>`+(o?.at?pushCard():'')},
+ozet(){if(!all.size)return newsCard()+welcome();const L=by('devam'),n=[1,2,3,4,5,6].map(s=>L.filter(p=>stageOf(p)===s).length),A=attention(),y=new Date().getFullYear(),s=stats(y);
  const R=[...all.values()].flatMap(p=>arr(p.log).map(e=>({...e,p}))).sort((a,b)=>a.at<b.at?1:-1).slice(0,6);
- return`<section class="card"><h2>${L.length} proje devam ediyor</h2><div class="pipe">${n.map((c,i)=>`<div><b>${c}</b>${'<i></i>'.repeat(Math.min(c,10))}<small>${i+1}. aşama</small></div>`).join('')}</div></section>${nudge()}
+ return newsCard()+`<section class="card"><h2>${L.length} çalışma devam ediyor</h2><div class="pipe">${n.map((c,i)=>`<div><b>${c}</b>${'<i></i>'.repeat(Math.min(c,10))}<small>${i+1}. aşama</small></div>`).join('')}</div></section>${nudge()}
  <section class="card"><h3>Dikkat isteyenler</h3>${A.length?`<ul class="list">${A.map(a=>item(a[1],a[2])).join('')}</ul>`:'<p class="soft">Geciken, riskli veya 30 gündür güncellenmeyen proje yok. Projelere bitiş tarihi eklediğinizde yaklaşanlar burada görünür.</p>'}</section>
  <section class="card"><h3>${y} yılı</h3>${figs([[s.ok.length,'başarıyla biten proje'],[s.mak,'makale'],[s.kit+s.bil,'kitap, bölüm ve bildiri'],[s.cit,'atıf']])}</section>
  ${R.length?`<section class="card"><h3>Son hareketler</h3><ul class="list">${R.map(e=>`<li><button class="row plain" data-id="${esc(e.p.id)}"><span><strong>${esc(e.p.name)}</strong><small>${esc(e.t)} · ${fmt(atD(e.at))}</small></span></button></li>`).join('')}</ul></section>`:''}`},
 projeler(){const s=S(),T=TABS.filter(t=>s.tabs[t[0]]);if(!T.some(t=>t[0]===tab))tab=(T.find(t=>t[0]==='devam')||T[0])[0];
- return`<div class="sub" role="group" aria-label="Sekmeler">${T.map(([k,n])=>`<button id="t-${k}" data-t="${k}" aria-pressed="${k===tab}"><b>${by(k).length}</b>${n}</button>`).join('')}</div>
+ return`<p class="soft">Fikirleriniz ve süren işleriniz burada. Yayımlananları eklemeyin, onlar ORCID ile <button data-w="yay" class="lk">Yayınlar</button> bölümüne kendiliğinden gelir.</p><div class="sub" role="group" aria-label="Sekmeler">${T.map(([k,n])=>`<button id="t-${k}" data-t="${k}" aria-pressed="${k===tab}"><b>${by(k).length}</b>${n}</button>`).join('')}</div>
  <input id="q" type="search" placeholder="Ad, amaç, not veya kişi ara" aria-label="Projelerde ara" autocomplete="off" value="${esc(q)}">
  <div class="two"><select id="sort" aria-label="Sıralama">${[['asama','Aşamaya göre'],['tarih','Bitiş tarihine göre'],['oncelik','Önceliğe göre'],['guncel','Son güncellemeye göre'],['ad','Ada göre']].map(([k,n])=>`<option value="${k}"${k===sort?' selected':''}>${n}</option>`).join('')}</select>
  <select id="kind" aria-label="Tür"><option value="">Tüm türler</option>${Object.entries(KINDS).map(([k,v])=>`<option value="${k}"${k===kind?' selected':''}>${v[0]}</option>`).join('')}</select></div><div id="plist">${plist()}</div>`},
@@ -172,10 +197,10 @@ takvim(){const L=[...all.values()].filter(p=>p.status==='devam'||p.status==='fik
  const g=new Map();for(const x of L){const k=x.d<today()?'Tarihi geçenler':toD(x.d).toLocaleDateString('tr-TR',{month:'long',year:'numeric'});g.has(k)||g.set(k,[]);g.get(k).push(x)}
  return[...g].map(([k,a])=>`<section class="card"><h3>${k}</h3><ul class="list">${a.map(x=>`<li><button class="row plain" data-id="${esc(x.p.id)}"><span><strong>${esc(x.t)}</strong><small>${esc(x.p.name)}</small><span class="tag${days(x.d)<0?' gec':days(x.d)<8?' risk':''}">${fmt(x.d)}, ${left(x.d).toLowerCase()}</span></span></button><p style="padding:0 14px 14px"><a href="${gcal(x)}" target="_blank" rel="noopener">Google Takvim’e ekle</a></p></li>`).join('')}</ul></section>`).join('')},
 yayinlar(){const o=pubs.openalex||{},g=meta.scholar||{},P=pubList(),n=k=>P.filter(p=>pk(p)===k).length;
- return`<section class="card"><h2>${P.length} yayın ve kayıt</h2>${figs([[n('makale'),'makale'],[n('kitap'),'kitap ve bölüm'],[n('bildiri'),'bildiri'],[n('diger'),'veri, kod, tez ve ön kayıt']])}</section>
+ return`<section class="card"><h2>${P.length} yayın ve kayıt</h2><p class="soft">Yayımlanmış çalışmalarınız. ORCID ile gelir, tek tek eklemeniz gerekmez.</p>${figs([[n('makale'),'makale'],[n('kitap'),'kitap ve bölüm'],[n('bildiri'),'bildiri'],[n('diger'),'veri, kod, tez ve ön kayıt']])}</section>
  <section class="card"><h3>Atıf değerleri</h3>${g.cites!=null&&g.cites!==''?`${figs([[esc(g.cites),'atıf (Google Akademik)'],[esc(g.h||'–'),'h-indeksi'],[esc(g.i10||'–'),'i10-indeksi']])}<small>${g.auto?'Google Akademik profilinizden otomatik alındı':'Sizin girdiğiniz değerler'}, ${fmt(g.at)}.${g.prev&&isD(g.prev.at)?` Önceki kayda göre ${+g.cites-+g.prev.cites>0?'+':''}${esc(+g.cites-+g.prev.cites)} (${fmt(g.prev.at)}).`:''}</small>`:''}
  <div${g.cites?' style="border-top:1px solid var(--line);padding-top:12px"':''}>${figs([[esc(o.cites??'–'),'atıf (OpenAlex)'],[esc(o.h??'–'),'h-indeksi'],[esc(o.i10??'–'),'i10-indeksi']])}<small>${o.at?`${esc(o.name||'')}, OpenAlex, ${fmt(o.at)}.${o.prev&&o.prev.cites!==o.cites?` Önceki kayda göre ${o.cites-o.prev.cites>0?'+':''}${o.cites-o.prev.cites} (${fmt(o.prev.at)}).`:''}${g.cites?' İki kaynak farklı yayınları taradığı için sayılar tutmaz.':''}`:'Henüz alınmadı.'}</small></div>
- <form id="orc"><label>ORCID numaranız<input id="orcid" placeholder="0000-0000-0000-0000" autocomplete="off" value="${esc(S().orcid||'')}"></label><div class="acts"><button class="btn"${busy?' disabled':''}>${o.at?'Yenile':'Yayın ve atıfları al'}</button></div><small>Yayınlar haftada bir, uygulamayı açtığınızda kendiliğinden yenilenir.</small></form>
+ <form id="orc"><label>ORCID numaranız<input id="orcid" placeholder="0000-0000-0000-0000" autocomplete="off" value="${esc(S().orcid||'')}"></label><div class="acts"><button class="btn"${busy?' disabled':''}>${o.at?'Yenile':'Yayın ve atıfları al'}</button></div><small>Yayınlar günde bir, uygulamayı açtığınızda kendiliğinden yenilenir.</small></form>
  <details><summary>Google Akademik’ten aktar</summary><div style="display:grid;gap:14px"><p class="soft">Google Akademik profilinizde yayınları seçip Dışa aktar menüsünden CSV veya BibTeX dosyası indirin, sonra burada seçin. Listede olmayan yayınlar eklenir.${g.auto?'':' Dosyada atıf sayısı bulunmadığı için toplamları aşağıya siz yazarsınız.'}</p>
  <label class="soft">CSV veya BibTeX dosyası<input id="gsf" type="file" accept=".csv,.bib,.txt,text/csv"></label>
  ${g.auto?'':`<form id="gs"><div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>Atıf<input id="g-cites" inputmode="numeric" value="${esc(g.cites??'')}"></label><label>h-indeksi<input id="g-h" inputmode="numeric" value="${esc(g.h??'')}"></label><label>i10<input id="g-i10" inputmode="numeric" value="${esc(g.i10??'')}"></label></div><div><button class="btn">Değerleri kaydet</button></div></form>`}</div></details></section>
@@ -194,25 +219,29 @@ rapor(){const s=stats(year),b=stats(year-1),Y=years(),mp=Math.max(1,...Y.map(y=>
 ayarlar(){const s=S(),t=(g,k,n,x)=>`<label class="tog"><input type="checkbox" id="c-${g}-${k}" data-g="${g}" data-k="${k}"${s[g][k]?' checked':''}><span>${n}${x||''}</span></label>`;
  return`<section class="card"><h2>Ayarlar</h2><h3>Proje sekmeleri</h3><div>${TABS.map(([k,n])=>t('tabs',k,n,` <small>(${by(k).length} proje)</small>`)).join('')}</div><small>Kapattığınız sekmedeki projeler silinmez, raporlarda yer almaya devam eder.</small></section>
  <section class="card"><h3>Bölümler</h3><div>${SECS.filter(x=>x[0]!=='projeler').map(([k,n])=>t('secs',k,n)).join('')}</div></section>
+ <section class="card"><h3>Dil / Language</h3><select id="lang" aria-label="Dil / Language"><option value="tr"${LANG==='tr'?' selected':''}>Türkçe</option><option value="en"${LANG==='en'?' selected':''}>English</option></select><small>İngilizce sürümde akademik teşvik bölümü bulunmaz, çünkü Türkiye’ye özgüdür. Kayıtlarınız iki dilde de aynı kalır.</small></section>
+ <section class="card"><h3>Görünüm</h3><select id="tema" aria-label="Görünüm">${[['acik','Açık'],['koyu','Koyu'],['sistem','Telefonla aynı']].map(([k,n])=>`<option value="${k}"${k===(s.tema||'acik')?' selected':''}>${n}</option>`).join('')}</select><div><button class="line" data-w="tanit">Tanıtımı yeniden izle</button></div></section>
  <section class="card"><h3>Raporda görünecek bilgiler</h3><form id="own"><label>Ad ve unvan<input id="o-owner" maxlength="120" value="${esc(s.owner)}"></label><label>Kurum<input id="o-inst" maxlength="160" value="${esc(s.inst)}"></label><div><button class="btn">Kaydet</button></div></form></section>
  <section class="card"><h3>Yedek</h3><p class="soft">${s.backup?`Son yedek: ${fmt(s.backup)}.`:'Henüz yedek alınmadı.'} Yedek dosyasıyla kayıtlarınızı başka bir cihaza taşıyabilirsiniz.</p><div class="acts"><button class="btn" id="bak">Yedeği indir</button><button class="line" id="csv">Excel için CSV indir</button></div><label class="soft">Yedekten geri yükle<input id="rest" type="file" accept=".json,application/json"></label><small>Geri yükleme bu cihazdaki kayıtların yerine geçer.</small></section>
- <section class="card"><h3>Gizlilik</h3><p>Projeleriniz, notlarınız ve görevleriniz yalnızca bu cihazda saklanır. Uygulamanın sunucusu, üyeliği, reklamı ve izleme aracı yoktur.</p><p>Yalnızca iki durumda dışarıyla bağlantı kurulur: Yayınlarınızı veya atıflarınızı istediğinizde ORCID numaranız ve yayınlarınızın kayıt numaraları OpenAlex’e, dergilerin ISSN’leri Wikidata’ya gönderilir. Google Takvim’e ekle bağlantısına dokunduğunuzda o tarihin adı ve günü Google’a gider.</p></section>
- <section class="card"><h3>Kayıtları sil</h3><p class="soft">Bu cihazdaki bütün projeleri, yayınları ve ayarları siler.</p><div class="acts">${wipe?'<button class="btn" id="wipe2">Evet, hepsini sil</button><button class="line" id="wipe0">Vazgeç</button>':'<button class="line del" id="wipe">Bütün kayıtları sil</button>'}</div></section>`}};
-const welcome=()=>`<section class="card"><h2>Bütün çalışmalarınız tek yerde</h2><p>Tezlerinizi, araştırmalarınızı, projelerinizi ve makalelerinizi aşama aşama izleyin, yıl sonunda raporunuzu PDF olarak alın.</p><div class="acts"><button class="btn" data-w="new">İlk projemi ekle</button><button class="line" data-w="demo">Örnek projelerle dene</button></div></section>
+ <section class="card"><h3>Gizlilik</h3><p>Projeleriniz, notlarınız ve görevleriniz yalnızca bu cihazda saklanır. ${PUSH?'Üyelik, reklam ve izleme aracı yoktur. iPhone’da davet koduyla bildirim açarsanız OpenAlex yazar numaranız ve bu cihazın bildirim adresi, yalnızca günlük denetim ve bildirim için Cloudflare’deki sunucuda saklanır; bildirim Apple’ın hizmetiyle ulaşır. Kapattığınızda kayıt hemen silinir. Uygulamayı Cengiz Ölmez geliştirir; bilgi ve silme istekleriniz için <a href="https://github.com/cengizolmez/proje-panosu/issues" target="_blank" rel="noopener">GitHub sayfasından</a> yazabilirsiniz (orada yazdıklarınız herkese açıktır).':'Uygulamanın sunucusu, üyeliği, reklamı ve izleme aracı yoktur.'}</p><p>Yalnızca iki durumda dışarıyla bağlantı kurulur: Yayınlarınız ve atıflarınız yenilenirken (günde bir veya siz istediğinizde) ORCID numaranız ve yayınlarınızın kayıt numaraları OpenAlex’e, dergilerin ISSN’leri Wikidata’ya gönderilir. Google Takvim’e ekle bağlantısına dokunduğunuzda o tarihin adı ve günü Google’a gider.</p></section>
+ <section class="card"><h3>Kayıtları sil</h3><p class="soft">Bu cihazdaki bütün projeleri, yayınları ve ayarları siler.</p><div class="acts">${wipe?'<button class="btn" id="wipe2">Evet, hepsini sil</button><button class="line" id="wipe0">Vazgeç</button>':'<button class="line del" id="wipe">Bütün kayıtları sil</button>'}</div></section><p class="mk" style="text-align:center">Argamak <span>PYS · Proje Yönetim Sistemi</span></p>`}};
+const welcome=()=>{const n=pubList().length;return`<section class="card"><h2>${S().owner?'Hoş geldiniz, '+esc(S().owner):'Bütün çalışmalarınız tek yerde'}</h2></section>
+ <section class="card"><h3>Yayımlananlar</h3>${n?`<p>${n} yayın ve kaydınız ORCID ile geldi.</p><div><button class="line" data-w="yay">Yayınları gör</button></div>`:`<p class="soft">Makaleleriniz ve atıflarınız ORCID numaranızla kendiliğinden gelir.</p><div><button class="btn" data-w="yay">ORCID numaramı gir</button></div>`}</section>
+ <section class="card"><h3>Hazırlıktakiler</h3><p class="soft">Aklınızdaki fikirleri ve süren işlerinizi siz eklersiniz: tez, araştırma, yazılan makale, proje.</p><div class="acts"><button class="btn" data-w="new">İlk çalışmamı ekle</button><button class="line" data-w="demo">Örneklerle dene</button></div></section>
  ${installed()?'':`<section class="card"><h3>Önce ana ekrana ekleyin</h3><p>${IOS?'Safari’de Paylaş menüsünden Ana Ekrana Ekle’yi seçin ve uygulamayı oradan açın. Safari, yedi gün açılmayan sitelerin kayıtlarını silebilir. Ana ekrandaki uygulamada bu sınır yoktur, ama kayıtları Safari’dekinden ayrıdır. Bu yüzden projelerinizi oradan girin.':'Tarayıcı menüsünden Uygulamayı yükle veya Ana ekrana ekle’yi seçin. Uygulama böylece kendi penceresinde açılır.'}</p></section>`}
- <section class="card"><h3>Verileriniz sizde kalır</h3><p>Üyelik yok. Projeleriniz yalnızca bu cihazda saklanır, kimseye gönderilmez. Cihaz değiştirirken veya güvende olmak için ayarlardan yedek alın.</p><label class="soft">Yedeğim var, geri yükle<input id="rest" type="file" accept=".json,application/json"></label></section>`;
+ <section class="card"><h3>Verileriniz sizde kalır</h3><p>Üyelik yok. Projeleriniz yalnızca bu cihazda saklanır, kimseye gönderilmez. Cihaz değiştirirken veya güvende olmak için ayarlardan yedek alın.</p><label class="soft">Yedeğim var, geri yükle<input id="rest" type="file" accept=".json,application/json"></label></section>`};
 const nudge=()=>{const b=S().backup||S().since;return all.size>2&&isD(b)&&-days(b)>=30?`<section class="card"><h3>Yedek alma zamanı</h3><p class="soft">${S().backup?`Son yedeğiniz ${fmt(b)} tarihli.`:'Henüz yedek almadınız.'} Projeleriniz yalnızca bu cihazda duruyor.</p><div><button class="btn" id="bak">Yedeği indir</button></div></section>`:''};
 function plist(){const z=low(q.trim());
  const cmp={asama:(a,b)=>tab==='devam'?stageOf(b)-stageOf(a):0,tarih:(a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0,oncelik:(a,b)=>(+b.pri||2)-(+a.pri||2),guncel:(a,b)=>String(b.at||'').localeCompare(String(a.at||'')),ad:()=>0}[sort];
  const R=by(tab).filter(p=>(!kind||p.kind===kind)&&(!z||low([p.name,p.aim,p.note,p.people].join(' ')).includes(z))).sort((a,b)=>cmp(a,b)||String(a.name).localeCompare(String(b.name),'tr'));
- return R.length?`<ul class="list">${R.map(p=>item(p)).join('')}</ul>`:`<p class="soft">${z||kind?'Bu sekmede aramanıza uyan proje yok.':'Bu sekmede proje yok.'}</p>`}
+ return R.length?`<ul class="list">${R.map(p=>item(p)).join('')}</ul>`:`<p class="soft">${z||kind?'Bu sekmede aramanıza uyan çalışma yok.':'Bu sekmede çalışma yok.'}</p>`}
 function publ(){const z=low(pq.trim()),R=pubList().filter(p=>(!pf||pk(p)===pf)&&(!z||low(p.t+' '+p.j+' '+p.y).includes(z))),M=moreP||z?R:R.slice(0,25);
  return R.length?`<ul class="list">${M.map(p=>`<li style="padding:12px 14px"><strong style="font-weight:500;overflow-wrap:anywhere">${lnk(p)}</strong><br><small>${esc(p.y)} · ${jl(p)||PKN[pk(p)]}${p.c?` · ${esc(p.c)} atıf`:''}</small>${secOn('tesvik')&&pk(p)!=='diger'&&p.y>=new Date().getFullYear()-1?`<div style="margin-top:8px">${tvBtn(p)}</div>`:''}</li>`).join('')}</ul>${M.length<R.length?`<p style="margin-top:12px"><button class="line" id="more">Kalan ${R.length-M.length} kaydı göster</button></p>`:''}`:'<p class="soft">Uyan yayın yok.</p>'}
 const gcal=x=>{const a=x.d.replace(/-/g,''),e=toD(x.d);e.setDate(e.getDate()+1);return'https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text='+encodeURIComponent(x.p.name+': '+x.t).replace(/'/g,'%27')+'&amp;dates='+a+'/'+iso(e).replace(/-/g,'')};
-let hold=false,late=false;
+let hold=false,late=false,nt;
 const rel=()=>{hold=false;if(late){late=false;draw()}},bg=()=>{if(hold)late=true;else draw()};
 function draw(){
- if(!ready)return;late=false;if(!secOn(sec))sec='projeler';
+ if(!ready)return;late=false;if(!secOn(sec))sec='projeler';paintBell();clearTimeout(nt);nt=setTimeout(note,800);
  $('nav').innerHTML=SECS.filter(x=>secOn(x[0])).map(([k,n])=>`<button id="n-${k}" data-n="${k}"${k===sec?' aria-current="page"':''}>${n}</button>`).join('');
  const f=document.activeElement,id=f?.id,st=f?.selectionStart,op=$('main').querySelector('details')?.open;
  const keep=[...$('main').querySelectorAll('form input')].map(e=>[e.id,e.value,e.defaultValue]);
@@ -228,8 +257,8 @@ const hash=()=>{const h=location.hash.slice(1);if(known(h)){sec='projeler';tab=h
 /* proje sayfası */
 function sheet(){if(mode==='tv')return tvSheet();const p=open&&all.get(open);
  if(mode==='edit'){const d=draft,o=(a,v)=>a.map(([k,n])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${n}</option>`).join('');
-  $('sheet').innerHTML=`<div class="head"><h2>${open?'Projeyi düzenle':'Yeni proje'}</h2><button data-a="close">Kapat</button></div><form id="f">
-  <label>Kısa adı<input id="f-name" required maxlength="120" value="${esc(d.name)}"></label><label>Amacı<textarea id="f-aim" rows="3" maxlength="1500">${esc(d.aim)}</textarea></label>
+  $('sheet').innerHTML=`<div class="head"><h2>${open?'Projeyi düzenle':'Yeni çalışma'}</h2><button data-a="close">Kapat</button></div><form id="f">${open?'':'<p class="not">Fikir aşamasındaki veya süren bir çalışmanızı yazın: tez, araştırma, yazılan makale, proje. Yayımlanmış makaleler buraya eklenmez, <button type="button" class="lk" data-a="yay">Yayınlar</button> bölümüne ORCID ile gelir.</p>'}
+  <label>Çalışmanın kısa adı<input id="f-name" placeholder="Örneğin: Esneklik ve sıçrama tezi" required maxlength="120" value="${esc(d.name)}"></label><label>Amacı<textarea id="f-aim" rows="3" maxlength="1500">${esc(d.aim)}</textarea></label>
   <label>Son durum ve sıradaki adım<textarea id="f-note" rows="2" maxlength="1500">${esc(d.note)}</textarea></label><label>Ekip<input id="f-people" maxlength="300" value="${esc(d.people)}"></label>
   <div class="two"><label>Başlangıç<input id="f-start" type="date" value="${esc(d.start)}"></label><label>Bitiş hedefi<input id="f-due" type="date" value="${esc(d.due)}"></label>
   <label>Tür<select id="f-kind">${o(Object.entries(KINDS).map(([k,v])=>[k,v[0]]),d.kind)}</select></label><label>Öncelik<select id="f-pri">${o([[3,PRI[3]],[2,PRI[2]],[1,PRI[1]]],d.pri||2)}</select></label></div>
@@ -251,7 +280,7 @@ function sheet(){if(mode==='tv')return tvSheet();const p=open&&all.get(open);
  <div class="foot acts">${sure?'<button class="btn" data-a="del2">Evet, sil</button><button class="line" data-a="nodel">Vazgeç</button>':'<button class="line" data-a="edit">Düzenle</button><button class="line del" data-a="del">Projeyi sil</button>'}</div>`}
 function show(id,m){open=id;mode=m||'view';sure=false;sheet();if((open||mode!=='view')&&!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function shut(){open=null;mode='view';draft=null;sure=false;if($('dlg').open)$('dlg').close()}
-function toast(t,u,l){undo=u||null;$('undo').textContent=l||'Geri al';$('toast').firstElementChild.textContent=t;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,u?8000:5000)}
+function toast(t,u,l){undo=u||null;$('undo').textContent=l||'Geri al';$('toast').firstElementChild.textContent=t;$('undo').hidden=!u;($('tn').open?$('tn'):document.body).append($('toast'));$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,u?8000:5000)}
 const FAIL='Kaydedilemedi. Bağlantınızı kontrol edip yeniden deneyin.';
 function save(id,fn){pend.set(id,(pend.get(id)||0)+1);
  chain=chain.then(fn).catch(()=>toast(FAIL)).then(async()=>{const n=pend.get(id)-1;if(n)pend.set(id,n);else{pend.delete(id);try{take(await db.collection('projects').get())}catch(e){}}});return chain}
@@ -317,6 +346,38 @@ async function dergi(L){const ids=[...new Set(L.map(x=>x.s0).filter(x=>/^S\d+$/.
   for(const e of E){e.wd=1;const f=[...new Set(e.is.map(x=>T.get(x)||'').join(''))].join('');if(f)e.x=f}}catch(e){}
  await saveMeta('dergi',{...meta.dergi,...D})}
 let wdt=false;const wdFill=()=>{if(wdt||navigator.onLine===false||!Object.values(meta.dergi||{}).some(x=>!x.wd))return;wdt=true;dergi(Object.keys(meta.dergi).filter(k=>!meta.dergi[k].wd).map(s0=>({s0}))).catch(()=>{})};
+/* yenilikler: haftalık yenilemede bir önceki kayıtla karşılaştırılır; hepsi bu cihazda kalır */
+const news=()=>arr(meta.haber?.list),unread=()=>news().filter(x=>!x.ok).length;
+const addNews=L=>{if(!L.length)return;const h=new Set(news().map(x=>x.i)),N=L.filter(x=>!h.has(x.i)).map(x=>({...x,at:today()}));if(N.length)return saveMeta('haber',{...meta.haber,list:[...N,...news()].slice(0,200)})};
+function newPubs(o,v){if(!(o?.v>=2)||!arr(o.list).length)return[];const W=new Set(o.list.flatMap(p=>arr(p.w))),T=new Set(o.list.map(p=>nk(p.t))),L=v.list.filter(p=>pk(p)!=='diger'&&!p.w.some(w=>W.has(w))&&!T.has(nk(p.t))).map(p=>({i:'y'+p.w[0],k:'yayin',t:p.t,j:p.j,d:p.d||'',u:p.u||''}));
+ if(v.h>(o.h||0)&&o.h)L.push({i:'h'+v.h,k:'h',t:`h-indeksiniz ${v.h} oldu`});for(const n of[50,100,250,500,750,1000,1500,2000,3000,5000,10000])if(o.cites<n&&v.cites>=n&&o.cites)L.push({i:'c'+n,k:'h',t:`Toplam atıfınız ${n.toLocaleString('tr-TR')} sayısını geçti`});return L}
+const paintBell=()=>{const n=unread(),b=$('belln');b.hidden=!n;b.textContent=n>99?'99+':n;$('bell').setAttribute('aria-label',n?`Yenilikler, ${n} yeni`:'Yenilikler');for(const[i,k]of[['bell','yenilik'],['gear','ayarlar']])sec===k?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');try{n?navigator.setAppBadge?.(n)?.catch?.(()=>{}):navigator.clearAppBadge?.()?.catch?.(()=>{})}catch(e){}};
+const newsLi=x=>`<li style="padding:14px 16px">${x.k==='h'?`<strong>${esc(x.t)}</strong>`:`<small>${x.k==='atif'?'Atıf':'Yayın'}${x.ok?'':' <span class="tag yeni" style="margin:0 0 0 6px">Yeni</span>'}</small><br><strong style="font-weight:500;overflow-wrap:anywhere">${lnk(x)}</strong>${x.j?`<br><small>${esc(x.j)}</small>`:''}${arr(x.of).length?`<br><small>Atıf yapılan: ${x.of.map(esc).join('; ')}</small>`:''}`}<br><small>${fmt(x.at)}</small></li>`;
+const newsCard=()=>{const L=news().filter(x=>!x.ok),a=L.filter(x=>x.k==='atif').length,y=L.filter(x=>x.k==='yayin').length;return L.length?`<section class="card"><h2>${[a&&a+' yeni atıf',y&&y+' yeni yayın'].filter(Boolean).join(', ')||'Yeni bir eşik'}</h2><ul class="list">${L.slice(0,3).map(newsLi).join('')}</ul><div class="acts" style="margin-top:4px"><button class="btn" data-v="news">${L.length>3?'Hepsini gör':'Yenilikleri aç'}</button><button class="line" data-v="seen">Gördüm</button></div></section>`:''};
+async function weekly(g=7){const N=new Date().getFullYear();for(const y of[N,N-1]){const c=TV().cit?.[y];if(pubs.openalex?.aid&&navigator.onLine!==false&&(!(c?.v>=2)||!isD(c.at)||-days(c.at)>=g))await cites(y,true)}}
+async function check(g=1){const o=S().orcid,at=pubs.openalex?.at,n0=pubs.openalex?.cites;if(o&&navigator.onLine!==false&&(!isD(at)||-days(at)>=g||!(pubs.openalex.v>=2)))await orcid(o,true);auto();await weekly(pubs.openalex?.cites!==n0?0:7)}
+/* telefona bildirim, uygulama kapalıyken günde bir denetim. Chrome ve Edge: telefonun kendi arka plan görevi, sunucu yok. iPhone: küçük bir sunucu (davet koduyla), sunucuda OpenAlex yazar numarası ve cihazın bildirim adresi durur. */
+const note=()=>{if(!meta.bildirim?.on||!window.caches)return;const o=pubs.openalex||{},id=S().orcid||'';caches.open('veri').then(async c=>{const e=await c.match('veri.json').then(r=>r?.json()).catch(()=>0),mx=(k,v)=>v==null?null:e?.orcid===id?Math.max(e[k]||0,v):v;return c.put('veri.json',new Response(JSON.stringify({lang:LANG,orcid:id,hafta:e?.hafta||'',c:mx('c',o.cites),y:mx('y',o.wc),d:[...all.values()].filter(p=>p.status==='devam'||p.status==='fikir').flatMap(dates).map(x=>({d:x.d,t:x.p.name+': '+x.t})).sort((a,b)=>a.d<b.d?-1:1).slice(0,60)})))}).catch(()=>{})};
+const PUSH='';
+const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const b64=x=>{const b=atob(x.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const srv=(u,b)=>fetch(PUSH+u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(async r=>{if(!r.ok)throw r.status;return r.json()});
+const canSync=()=>'serviceWorker'in navigator&&'PeriodicSyncManager'in window&&'Notification'in window;
+const saat9=pzt=>{const d=new Date(),n=Date.now();d.setHours(9,0,0,0);if(pzt)d.setDate(d.getDate()+(8-d.getDay())%7);if(+d<=n)d.setDate(d.getDate()+(pzt?7:1));return+d};
+async function pushOn(){const kod=$('davet')?.value.trim();if(!canSync()&&!kod)return toast('Davet kodunu yazın.');
+ try{const izin=await Notification.requestPermission();if(izin!=='granted')return toast('Bildirim izni verilmedi. İzni telefonunuzun ayarlarından açabilirsiniz.');const g=await navigator.serviceWorker.ready;
+  if(canSync()){try{await g.periodicSync.register('gunluk',{minInterval:20*36e5})}catch(e){return toast('Önce uygulamayı ana ekrana ekleyin, sonra oradan açıp yeniden deneyin.')}}
+  else{const k=await srv('/anahtar'),a=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});await srv('/ac',{endpoint:a.endpoint,aid:pubs.openalex.aid,ilk:saat9(),pzt:saat9(true),kod})}
+  await saveMeta('bildirim',{on:true,at:today()});note();await g.showNotification('Bildirimler açıldı',{body:'Yeni atıf veya yayın bulunduğunda haber vereceğiz.',icon:'icon-192.png',tag:'yenilik'});toast('Bildirimler açıldı.')}
+ catch(e){toast(e===403?'Davet kodu geçerli değil.':'Bildirimler açılamadı. Bağlantınızı kontrol edip yeniden deneyin.')}}
+async function pushOff(){try{const g=await navigator.serviceWorker.ready,a=await g.pushManager?.getSubscription();if(g.periodicSync)await g.periodicSync.unregister('gunluk').catch(()=>{});if(a){await srv('/kapat',{endpoint:a.endpoint});await a.unsubscribe()}await saveMeta('bildirim',{on:false});caches.delete('veri').catch(()=>{});toast('Bildirimler kapatıldı.')}catch(e){toast('Bildirimler kapatılamadı. Bağlantınızı kontrol edip yeniden deneyin.')}}
+const remUrl=()=>{const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));const a=iso(d).replace(/-/g,'');return'https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text='+encodeURIComponent('Yeni atıf ve yayınlara bak')+'&amp;details='+encodeURIComponent('Argamak PYS: '+location.origin+location.pathname+'#yenilik')+`&amp;dates=${a}T090000/${a}T091000&amp;recur=`+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=MO')};
+const calCard=()=>`<section class="card"><h3>Haftalık hatırlatma</h3><p class="soft">Google Takvim’inize her pazartesi saat 09.00 için bir hatırlatma ekler. İçinde bu sayfanın bağlantısı bulunur.</p><div><a class="line" style="display:inline-grid;place-items:center;text-decoration:none" href="${remUrl()}" target="_blank" rel="noopener">Google Takvim’e ekle</a></div></section>`;
+const pushCard=()=>{const T='<section class="card"><h3>Telefona bildirim</h3>',s=canSync(),on=meta.bildirim?.on;
+ if(on)return T+'<p class="soft">Açık. Uygulama kapalıyken de günde bir kez bakılır. Yeni atıf veya yayın varsa bildirim gelir; haftanın tarihleri haftada bir hatırlatılır.</p><div><button class="line" data-v="poff">Bildirimleri kapat</button></div></section>';
+ if(s)return T+'<p>Uygulama kapalıyken telefonunuz günde bir kez yeni atıf ve yayınlara bakar, varsa bildirim gösterir. Denetimi telefonunuz yapar, sunucuda hiçbir şey saklanmaz. Zamanını tarayıcı belirler, bu yüzden bazı günler atlanabilir.</p><div><button class="btn" data-v="pon">Bildirimleri aç</button></div></section>'+calCard();
+ if(!PUSH)return calCard();
+ return T+(!canPush()?`<p class="soft">${IOS&&!installed()?'iPhone’da bildirim için uygulamayı ana ekrana ekleyip oradan açın (iOS 16.4 veya sonrası).':'Bu tarayıcı bildirimleri desteklemiyor.'}</p>`:'<p>iPhone’da bildirimler deneme aşamasında ve davet koduyla açılıyor. Uygulama kapalıyken günde bir kez yeni atıf ve yayınlara bakılır. Bunun için OpenAlex yazar numaranız ve bu cihazın bildirim adresi yurt dışındaki bir sunucuda (Cloudflare) saklanır. Projeleriniz ve notlarınız gönderilmez. Kapattığınızda kaydınız silinir.</p><label class="soft">Davet kodu<input id="davet" autocomplete="off" autocapitalize="none"></label><div><button class="btn" data-v="pon">Kabul et ve bildirimleri aç</button></div>')+'</section>'+calCard()};
 /* akademik teşvik: Yönetmelik (RG 27/6/2018-30461; değişiklik 17/1/2020-31011), Tablo 1-4. Oran sırası A1, A2, A3, A4 */
 const GRP=[['Eğitim Bilimleri',0],['Fen Bilimleri ve Matematik',0],['Filoloji',1],['Güzel Sanatlar',3],['Hukuk',1],['İlahiyat',1],['Mimarlık, Planlama ve Tasarım',2],['Mühendislik',0],['Sağlık Bilimleri',0],['Sosyal, Beşerî ve İdari Bilimler',1],['Spor Bilimleri',1],['Ziraat, Orman ve Su Ürünleri',0]];
 const TYP={yayin:['Yayın',30],atif:['Atıf',30],teblig:['Tebliğ',20],proje:['Proje',20],arastirma:['Araştırma',15],patent:['Patent',30],odul:['Ödül',20],tasarim:['Tasarım',15],sergi:['Sergi',15]};
@@ -414,7 +475,7 @@ function tvPub(p){const c=pk(p),j=JR(p.j)||sug(p),dr=/review|letter/.test(p.k),r
  if(!d.q){const o=qPrev(p,p.y);if(o){d.q=o.q;d.qp=o.y}}
  tvOpen(d)}
 function tvClick(v,x){
- if(v==='mode'){tm=x;draw()}else if(v==='new')tvOpen({b:tm,y:ty});else if(v==='newc')tvOpen({b:'own',y:ty,cat:'atif'});
+ if(v==='news')go('yenilik');else if(v==='pon')pushOn();else if(v==='poff')pushOff();else if(v==='seen'){const L=news();saveMeta('haber',{...meta.haber,list:L.map(x=>({...x,ok:1}))});toast('Yenilikler görüldü olarak işaretlendi.')}else if(v==='mode'){tm=x;draw()}else if(v==='new')tvOpen({b:tm,y:ty});else if(v==='newc')tvOpen({b:'own',y:ty,cat:'atif'});
  else if(v==='clear'){const L=calcL();setT({calc:[]});toast('Hesap temizlendi.',()=>setT({calc:L}))}
  else if(v==='edit'){const own=items().find(i=>i.id===x),i=own||calcL().find(i=>i.id===x);if(i)tvOpen({...i,b:own?'own':'calc'})}
  else if(v==='pub'){const p=pubList().find(p=>pkey(p)===x);if(p)tvPub(p)}
@@ -425,33 +486,67 @@ function tvChange(t){const v=t.dataset.v,x=t.dataset.x;if(v==='list')return t.fi
  if(v==='grp')setT({[tm==='calc'?'cg':'g']:t.value===''?null:+t.value});else if(v==='year'){ty=+t.value;draw();auto()}
  else if(v==='ix')setT({jr:{...TV().jr,[x]:{...TV().jr?.[x],x:t.value}}});else if(v==='cx')setT({cx:{...TV().cx,[x]:t.checked}})}
 /* yıl içinde gelen atıflar: OpenAlex */
-async function cites(y,quiet){const o=pubs.openalex;if(cbusy||!o?.aid)return;const own=new Map();for(const p of arr(o.list))for(const w of arr(p.w))own.set(w,{k:nk(p.t),s:/^(makale|kitap)$/.test(pk(p))});
- const ids=arr(o.list).filter(p=>p.c).flatMap(p=>arr(p.w)),me=S().orcid||'-';cbusy=true;draw();let msg='';
+async function cites(y,quiet){const o=pubs.openalex;if(cbusy||!o?.aid)return;const own=new Map();for(const p of arr(o.list))for(const w of arr(p.w))own.set(w,{k:nk(p.t),t:p.t,s:/^(makale|kitap)$/.test(pk(p))});
+ const ids=arr(o.list).filter(p=>p.c).flatMap(p=>arr(p.w)),me=S().orcid||'-';cbusy=true;bg();let msg='';
  try{const W=new Map();for(let i=0;i<ids.length;i+=50)for(let p=1;p<=20;p++){const r=await get(`works?filter=cites:${ids.slice(i,i+50).join('|')},publication_year:${y}&per-page=100&page=${p}&select=id,title,doi,type,primary_location,authorships,referenced_works`);for(const w of arr(r.results))W.set(w.id,w);if(p*100>=r.meta.count||!r.results.length)break}
-  const seen=new Set(),L=[];for(const w of W.values()){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(),h=arr(w.referenced_works).map(u=>own.get(wid(u))).filter(Boolean),k=nk(t)+(w.type==='preprint'?'p':'');if(!t||seen.has(k)||own.has(wid(w.id))&&!arr(w.authorships).length)continue;seen.add(k);const sr=w.primary_location?.source,e={i:wid(w.id),t:t.slice(0,300),j:String(sr?.display_name||'').replace(/ \(CERN.*$/,''),k:String(w.type||''),st:sr?.type||'',s0:wid(sr?.id),u:web(w.primary_location?.landing_page_url),n:new Set(h.map(x=>x.k)).size||1,m:new Set(h.filter(x=>x.s).map(x=>x.k)).size};
-   if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');if(arr(w.authorships).some(a=>String(a.author?.orcid||'').endsWith(me)||wid(a.author?.id)===o.aid))e.s=1;L.push(e)}
-  cbusy=false;await setT({cit:{...TV().cit,[y]:{at:today(),v:2,list:L}}});await dergi(L).catch(()=>{});const n=L.filter(c=>!c.s).length;msg=`${y} yılında ${n} atıf bulundu.`}
+  const seen=new Set(),L=[],of={};for(const w of W.values()){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(),h=arr(w.referenced_works).map(u=>own.get(wid(u))).filter(Boolean),k=nk(t)+(w.type==='preprint'?'p':'');if(!t||seen.has(k)||own.has(wid(w.id))&&!arr(w.authorships).length)continue;seen.add(k);const sr=w.primary_location?.source,e={i:wid(w.id),t:t.slice(0,300),j:String(sr?.display_name||'').replace(/ \(CERN.*$/,''),k:String(w.type||''),st:sr?.type||'',s0:wid(sr?.id),u:web(w.primary_location?.landing_page_url),n:new Set(h.map(x=>x.k)).size||1,m:new Set(h.filter(x=>x.s).map(x=>x.k)).size};
+   if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');if(arr(w.authorships).some(a=>String(a.author?.orcid||'').endsWith(me)||wid(a.author?.id)===o.aid))e.s=1;of[e.i]=[...new Set(h.map(x=>x.t))].slice(0,4);L.push(e)}
+  const o0=TV().cit?.[y],nw=o0?.v>=2?L.filter(c=>!c.s&&!arr(o0.list).some(x=>x.i===c.i||nk(x.t)===nk(c.t))).map(c=>({i:'a'+c.i,k:'atif',t:c.t,j:c.j,d:c.d||'',u:c.u||'',of:of[c.i]})):[];
+  cbusy=false;await setT({cit:{...TV().cit,[y]:{at:today(),v:2,list:L}}});if(nw.length)await addNews(nw);await dergi(L).catch(()=>{});const n=L.filter(c=>!c.s).length;msg=`${y} yılında ${n} atıf bulundu.`}
  catch(e){msg=e===429?'OpenAlex günlük sınırına ulaşıldı. Yarın yeniden deneyin.':'Atıflar alınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.'}
- cbusy=false;draw();if(!quiet)toast(msg)}
+ cbusy=false;bg();if(!quiet)toast(msg)}
 function auto(){if(sec==='tesvik'||sec==='yayinlar'){sciLoad();wdFill()}if(sec==='tesvik'&&tm==='own'&&navigator.onLine!==false&&!busy&&pubs.openalex?.aid&&!(TV().cit?.[ty]?.v>=2))cites(ty,true)}
+
+/* ilk açılış: kısa animasyonlu tanıtım, sonra ad ve ORCID. Bir kez kendiliğinden açılır. */
+const TSURE=[5200,6200,6200,5600],THIZ=matchMedia('(prefers-reduced-motion:reduce)');let tno=0,tnt=0,tnb=0,tnk=0;
+const TYAZI=[['Aklınızda bir fikir mi var?','Hazırlık bölümüne yazın, unutulmasın.'],['Fikirden yayına adım adım','Etik kurul, veri, analiz, yazım: sırada ne olduğunu hep görürsünüz.'],['Yayımlananları siz eklemezsiniz','Makaleleriniz ve atıflarınız ORCID numaranızla kendiliğinden gelir.'],['Yeni atıfları kaçırmayın','Zil haber verir. Yıl sonunda raporunuz ve teşvik puanınız hazır olur.']];
+const TSAHNE=[
+()=>`<div class="kt gl" style="left:9%;right:9%;top:52px;--d:.2s"><small class="soft">Yeni çalışma</small><b style="margin-top:6px;border-bottom:2px solid var(--fill);padding-bottom:6px;white-space:nowrap;overflow:hidden"><span style="display:inline-block;animation:yaz 1.9s .8s steps(28) both">Esneklik ve sıçrama ilişkisi</span></b></div>
+ <div class="kt gl" style="left:9%;right:9%;top:176px;--d:3s"><b>Esneklik ve sıçrama ilişkisi</b><span class="tag yeni">Fikir</span></div>`,
+()=>`<div class="kt gl" style="left:9%;right:9%;top:84px"><b>Esneklik ve sıçrama ilişkisi</b><div class="as" style="position:relative;height:22px;margin-top:4px;color:var(--hot);font-weight:500">${KINDS.arastirma[1].map((n,i)=>`<span style="position:absolute;inset:0;animation:${i<5?'adim .74s':'adson .4s'} ${(.5+i*.68).toFixed(2)}s both">${i+1}. ${n}</span>`).join('')}</div><div class="sb">${[0,1,2,3,4,5].map(i=>`<i style="--n:${i}"></i>`).join('')}</div></div>`,
+()=>`<div class="gl" style="left:5%;width:43%;top:22px"><b style="font-size:16px">Hazırlık</b><br><span class="soft">siz eklersiniz</span></div><div class="gl" style="right:5%;width:43%;top:22px;--d:.3s"><b style="font-size:16px">Yayınlar</b><br><span class="soft">ORCID ile gelir</span></div>
+ <div class="kt gl" style="left:5%;width:43%;top:84px;--d:.2s;padding:10px"><b style="font-size:14px">Esneklik ve sıçrama</b><small class="soft">4. aşama</small></div><div class="kt gl" style="left:5%;width:43%;top:166px;--d:.4s;padding:10px"><b style="font-size:14px">Yeni tez fikri</b><small class="soft">Fikir</small></div>
+ ${[['Makale','12 atıf'],['Makale','7 atıf'],['Kitap bölümü','3 atıf']].map(([a,b],i)=>`<div class="kt ds" style="right:5%;width:43%;top:${84+i*66}px;--d:${(1.4+i*.75).toFixed(2)}s;padding:9px 10px;background:var(--tint)"><b style="font-size:14px">${a}</b><small style="color:var(--hot);font-weight:700">${b}</small></div>`).join('')}`,
+()=>`<div style="left:12%;top:70px;width:84px;height:84px;color:var(--hot);transform-origin:50% 8%;animation:sal 1.3s .6s ease-in-out 2"><svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 2H4.2z"/><path d="M10 21.2h4"/></svg></div>
+ <b style="left:calc(12% + 54px);top:62px;min-width:34px;height:34px;border-radius:17px;background:var(--fill);color:var(--onfill);display:grid;place-items:center;font-size:18px;animation:pat .45s 1.1s both">3</b><div class="gl soft" style="left:8%;width:38%;top:172px;--d:1.4s;text-align:center">3 yeni atıf</div>
+ <div class="kt gl" style="right:7%;width:44%;top:44px;height:206px;--d:2s"><b>Yıllık rapor</b><div style="position:absolute;inset:58px 14px 14px;display:flex;align-items:end;gap:7px">${[34,48,62,100].map((h,i)=>`<i style="flex:1;height:${h}%;border-radius:4px 4px 0 0;background:${i<3?'color-mix(in srgb,var(--fill) 38%,var(--panel))':'var(--fill)'};transform-origin:bottom;animation:yuk .6s ${(2.5+i*.2).toFixed(1)}s ease-out both"></i>`).join('')}</div></div>`];
+const tnbit=()=>{clearTimeout(tnt);try{localStorage.setItem('pano-tanit','1')}catch(e){}if($('tn').open)$('tn').close()};
+function tnciz(){clearTimeout(tnt);$('tn').classList.remove('dur');const n=TSAHNE.length,son=tno>=n;
+ if(son)return tnform();const[a,b]=TYAZI[tno];
+ $('tni').innerHTML=`<div class="tb" aria-hidden="true">${TSAHNE.map((_,i)=>`<i class="${i<tno?'g':i===tno?'o':''}" style="--t:${TSURE[i]}ms"><u></u></i>`).join('')}</div><div class="tu"><button data-tn="dil">${LANG==='tr'?'English':'Türkçe'}</button><button data-tn="dur">Durdur</button><button data-tn="gec">Geç</button></div><div class="sh" aria-hidden="true">${TSAHNE[tno]()}</div><div class="tn-y" role="status">${tno?'':'<div class="mk">Argamak <span>PYS · Proje Yönetim Sistemi</span></div>'}<h2>${a}</h2><p>${b}</p></div><div class="alt"><button class="btn" data-tn="ileri">${tno<n-1?'Devam':'Başlayalım'}</button></div>`;
+ $('tn').scrollTop=0;tnk=TSURE[tno];tnb=Date.now();if(!THIZ.matches)tnt=setTimeout(()=>{tno++;tnciz()},tnk)}
+function tnform(){const s=S();$('tni').innerHTML=`<form id="tnf" style="gap:16px;flex:1;align-content:start"><div class="tn-y" style="min-height:0;margin-top:12px"><h2>Sizi tanıyalım</h2><p>Raporlarınızda ve karşılamada kullanılır. İstediğinizi boş bırakabilirsiniz.</p></div>
+ <label>Unvan<input id="tn-u" list="tn-l" maxlength="40" autocomplete="honorific-prefix" value="${esc(s.unvan||'')}"><datalist id="tn-l">${['Prof. Dr.','Doç. Dr.','Dr. Öğr. Üyesi','Öğr. Gör. Dr.','Öğr. Gör.','Arş. Gör. Dr.','Arş. Gör.','Uzman','Doktora öğrencisi','Yüksek lisans öğrencisi'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
+ <label>Ad soyad<input id="tn-a" maxlength="80" autocomplete="name" value="${esc(s.ad||(s.unvan?'':s.owner)||'')}"></label>
+ <label>ORCID numarası<input id="tn-o" inputmode="text" placeholder="0000-0000-0000-0000" autocomplete="off" value="${esc(s.orcid||'')}"><span id="tn-h" role="alert" style="color:var(--warn)" hidden>ORCID numarası geçerli değil. 16 haneyi kontrol edin.</span></label>
+ <p class="not">Bilgileriniz bu cihazda kalır. ORCID yazarsanız yayınlarınızı almak için yalnızca bu numara ve yayınlarınızın kayıt numaraları OpenAlex’e gönderilir.</p>
+ <div class="alt"><button class="btn">Başla</button><button type="button" class="line" data-tn="bit">Şimdi değil</button></div></form>`;$('tn').scrollTop=0}
+function tanit(){tno=0;if(!$('tn').open)$('tn').showModal();tnciz()}
+$('tn').addEventListener('cancel',e=>{e.preventDefault();if(tno<TSAHNE.length){tno=TSAHNE.length;tnciz()}else tnbit()});
+$('tn').onclick=e=>{const b=e.target.closest('[data-tn]');if(!b)return;const k=b.dataset.tn;
+ if(k==='ileri'){tno++;tnciz()}else if(k==='gec'){tno=TSAHNE.length;tnciz()}else if(k==='bit')tnbit();else if(k==='dil')setLang(LANG==='tr'?'en':'tr');
+ else if(k==='dur'){const d=$('tn').classList.toggle('dur');b.textContent=d?'Sürdür':'Durdur';if(d){clearTimeout(tnt);tnk-=Date.now()-tnb}else{tnb=Date.now();tnt=setTimeout(()=>{tno++;tnciz()},Math.max(300,tnk))}}};
+$('tn').addEventListener('submit',async e=>{e.preventDefault();const u=$('tn-u').value.trim(),a=$('tn-a').value.trim(),o=$('tn-o').value.trim(),c=o.toUpperCase().replace(/^.*ORCID\.ORG\//,'').replace(/[^\dX]/g,'');
+ if(o&&!okOrcid(c)){$('tn-o').setAttribute('aria-invalid','true');$('tn-o').focus();$('tn-h').hidden=false;return}
+ tnbit();const w=[u,a].filter(Boolean).join(' ');await saveMeta('settings',{...S(),unvan:u,ad:a,...(w?{owner:w}:{})});go('ozet');if(o)await orcid(c)});
 
 /* olaylar */
 $('nav').onclick=e=>{const b=e.target.closest('[data-n]');if(b)go(b.dataset.n)};
-$('gear').onclick=()=>go('ayarlar');
+$('gear').onclick=()=>go('ayarlar');$('bell').onclick=()=>go('yenilik');
 addEventListener('hashchange',()=>{hash();draw()});
 for(const e of['pointerdown','focusin'])$('main').addEventListener(e,x=>{hold=x.target.tagName==='SELECT'});$('main').addEventListener('focusout',()=>setTimeout(()=>{if(document.activeElement?.tagName!=='SELECT')rel()}));
 $('main').addEventListener('toggle',e=>{const o=e.target.dataset?.o;if(o)opened[e.target.open?'add':'delete'](o)},true);
 $('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v)return tvClick(d.v,d.x);
- if(d.id)show(d.id);else if(d.t){tab=d.t;q='';draw()}else if(d.y){year=+d.y;draw()}else if(d.pdf)pdf(d.pdf);else if(b.id==='more'){moreP=true;$('publ').innerHTML=publ()}else if(b.id==='csv')csv();else if(b.id==='bak')backup();else if(d.w==='new')$('add').click();else if(d.w==='demo')demo();
+ if(d.id)show(d.id);else if(d.t){tab=d.t;q='';draw()}else if(d.y){year=+d.y;draw()}else if(d.pdf)pdf(d.pdf);else if(b.id==='more'){moreP=true;$('publ').innerHTML=publ()}else if(b.id==='csv')csv();else if(b.id==='bak')backup();else if(d.w==='new')$('add').click();else if(d.w==='demo')demo();else if(d.w==='yay')go('yayinlar');else if(d.w==='tanit')tanit();else if(d.w==='lang')setLang(LANG==='tr'?'en':'tr');
  else if(b.id==='wipe'||b.id==='wipe0'){wipe=b.id==='wipe';draw();$(wipe?'wipe0':'wipe').focus()}
  else if(b.id==='wipe2'){wipe=false;const old=store.raw();store.put({projects:{},pubs:{},meta:{}});reload();go('ozet');toast('Bütün kayıtlar silindi.',()=>{store.put(old);reload()})}};
 $('main').oninput=e=>{const i=e.target.id;if(i==='q'){q=e.target.value;$('plist').innerHTML=plist()}else if(i==='pq'){pq=e.target.value;$('publ').innerHTML=publ()}};
 $('main').onchange=e=>{const t=e.target,i=t.id;hold=false;if(t.dataset.v)return tvChange(t);
- if(i==='sort'){sort=t.value;$('plist').innerHTML=plist()}else if(i==='kind'){kind=t.value;$('plist').innerHTML=plist()}else if(i==='pf'){pf=t.value;$('publ').innerHTML=publ()}else if(i==='year'){year=+t.value;draw()}
+ if(i==='lang')return setLang(t.value);if(i==='tema'){saveMeta('settings',{...S(),tema:t.value});return tema()}if(i==='sort'){sort=t.value;$('plist').innerHTML=plist()}else if(i==='kind'){kind=t.value;$('plist').innerHTML=plist()}else if(i==='pf'){pf=t.value;$('publ').innerHTML=publ()}else if(i==='year'){year=+t.value;draw()}
  else if(i==='gsf'&&t.files[0])importFile(t.files[0]);else if(i==='rest'&&t.files[0])restore(t.files[0]);
  else if(t.dataset.g){const s=S(),g=t.dataset.g,n={...s[g],[t.dataset.k]:t.checked};if(g==='tabs'&&!Object.values(n).some(Boolean)){t.checked=true;return toast('En az bir proje sekmesi açık kalmalı.')}saveMeta('settings',{...s,[g]:n})}};
 $('main').onsubmit=e=>{e.preventDefault();
- if(e.target.id==='own')saveMeta('settings',{...S(),owner:$('o-owner').value.trim(),inst:$('o-inst').value.trim()}).then(()=>toast('Bilgiler kaydedildi.'));
+ if(e.target.id==='own')saveMeta('settings',{...S(),unvan:'',ad:'',owner:$('o-owner').value.trim(),inst:$('o-inst').value.trim()}).then(()=>toast('Bilgiler kaydedildi.'));
  if(e.target.id==='orc')return orcid($('orcid').value);
  if(e.target.id==='gs'){const v={};for(const k of['cites','h','i10']){const x=$('g-'+k).value.trim();if(x&&!/^\d{1,7}$/.test(x))return toast('Yalnızca sayı girin.');v[k]=x===''?'':+x}v.at=today();saveMeta('scholar',v).then(()=>toast('Google Akademik değerleri kaydedildi.'))}};
 $('add').onclick=()=>{if(!ready)return toast('Projeler henüz yüklenmedi.');draft={name:'',aim:'',note:'',people:'',start:today(),due:'',pri:2,kind:'arastirma',status:sec==='projeler'?tab:'devam'};show(null,'edit');$('f-name').focus()};
@@ -461,7 +556,7 @@ $('dlg').onclick=e=>{if(e.target===$('dlg')){if(mode==='view')shut();return}
  else if(d.h){const v=p.health===d.h?'':d.h;change(id,{health:v},'',{k:'h',t:v?`Gidişat: ${HEALTH[v]}`:'Gidişat bilgisi kaldırıldı'});re('h-'+d.h)}
  else if(d.kx){change(id,{tasks:arr(p.tasks).filter(t=>t.id!==d.kx)},'Görev silindi.');re('n-task')}
  else if(d.m){const m=d.m,n=TABS.find(t=>t[0]===m)[1],c=m[0]==='b'?{closed:today()}:{closed:''};shut();change(id,{status:m,...c},`${p.name}: ${n} sekmesine taşındı.${S().tabs[m]?'':' Bu sekme şu an ayarlardan kapalı.'}`,{k:'m',t:MOVE[m]==='Başarıyla bitti'||m==='basarisiz'?MOVE[m]:`${n} sekmesine taşındı`})}
- else switch(d.a){case'close':shut();break;case'cancel':id?show(id):shut();break;
+ else switch(d.a){case'close':shut();break;case'yay':shut();go('yayinlar');break;case'cancel':id?show(id):shut();break;
   case'edit':draft={name:p.name,aim:p.aim||'',note:p.note||'',people:p.people||'',start:p.start||'',due:p.due||'',pri:+p.pri||2,kind:KINDS[p.kind]?p.kind:'arastirma'};if(p.status[0]==='b')draft.closed=closedOf(p);show(id,'edit');break;
   case'del':sure=true;re();$('sheet').querySelector('[data-a=nodel]').focus();break;case'nodel':sure=false;re();break;
   case'del2':shut();all.delete(id);draw();save(id,()=>db.doc('projects/'+id).delete());toast(`${p.name} silindi.`,()=>{all.set(id,p);draw();const{id:_,...x}=p;save(id,()=>db.doc('projects/'+id).set(x))})}};
@@ -473,11 +568,15 @@ $('sheet').oninput=()=>{if(mode==='edit')pull();if(mode==='tv'){tvPull();$('tv-o
 $('sheet').onsubmit=e=>{e.preventDefault();if(e.target.id==='tvf')return tvSave();
  if(e.target.id==='tf'){const p=all.get(open),t=$('n-task').value.trim();if(!t)return;const d=$('n-date').value;$('n-task').value='';change(open,{tasks:[...arr(p.tasks),{id:uid(),t,d,ok:false,okAt:''}]},'',{k:'n',t:'Görev eklendi: '+t});return re('n-task')}
  pull();const d={...draft};for(const k of['name','aim','note','people'])d[k]=(d[k]||'').trim();if(!d.name)return;
+ if(!open&&!draft.dup&&nk(d.name).length>11&&pubList().some(p=>nk(p.t)===nk(d.name))){draft.dup=1;return toast('Bu çalışma zaten Yayınlar bölümünde var. Yine de eklemek için Kaydet’e yeniden dokunun.')}delete d.dup;
  if(isD(d.start)&&isD(d.due)&&d.due<d.start)return toast('Bitiş hedefi başlangıçtan önce olamaz.');
  if(open){const id=open,p=all.get(id);change(id,d,'',d.note&&d.note!==(p.note||'')?{k:'d',t:'Durum: '+d.note}:null);show(id)}
  else{const id='p'+uid();d.stage=1;d.at=new Date().toISOString();d.tasks=[];d.log=[{at:d.at,k:'y',t:'Proje eklendi'}];if(d.status[0]==='b')d.closed=today();
   all.set(id,{...d,id});tab=d.status;q='';shut();go('projeler');save(id,()=>db.doc('projects/'+id).set(d));toast(`${d.name} eklendi.${S().tabs[d.status]?'':' Sekmesi ayarlardan kapalı.'}`)}};
 $('undo').onclick=()=>{const u=undo;$('toast').hidden=true;u&&u()};
+
+const tema=()=>{const t=S().tema,e=document.documentElement;t==='sistem'?delete e.dataset.theme:e.dataset.theme=t==='koyu'?'dark':'light';document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.querySelector('header')).backgroundColor};
+const setLang=l=>saveMeta('settings',{...S(),lang:l}).then(()=>location.replace((l==='en'?'en.html':'index.html')+'#'+sec));
 
 /* dosyalar */
 async function put(filename,data){try{
@@ -486,11 +585,11 @@ async function put(filename,data){try{
   if(IOS&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return false;if(e.name!=='NotAllowedError')throw e;return new Promise(ok=>toast('Dosya hazır.',()=>navigator.share({files:[f]}).then(()=>ok(true),()=>ok(false)),'Kaydet'))}}
   else{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}}
  toast('Dosya hazır: '+filename);return true}catch(e){if(e?.code!=='declined')toast('Dosya indirilemedi. Yeniden deneyin.');return false}}
-async function backup(){const ok=await put('proje-panosu-yedek-'+today()+'.json',JSON.stringify({app:'proje-panosu',v:1,at:new Date().toISOString(),...store.raw()}));if(ok)saveMeta('settings',{...S(),backup:today()})}
+async function backup(){const ok=await put('argamak-pys-yedek-'+today()+'.json',JSON.stringify({app:'proje-panosu',v:1,at:new Date().toISOString(),...store.raw()}));if(ok)saveMeta('settings',{...S(),backup:today()})}
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 async function restore(f){try{const x=JSON.parse(await f.text());if(x.app!=='proje-panosu'||!obj(x.projects)||!Object.values(x.projects).every(p=>obj(p)&&typeof p.name==='string'))throw 0;
  const old=store.raw(),P={};for(const[k,v]of Object.entries(x.projects))P[/^[\w-]{1,60}$/.test(k)?k:'p'+uid()]=v;
- store.put({projects:P,pubs:obj(x.pubs)?x.pubs:{},meta:obj(x.meta)?x.meta:{}});reload();go('ozet');toast(`${Object.keys(P).length} proje geri yüklendi.`,()=>{store.put(old);reload()})}catch(e){toast('Bu dosya bir Proje Panosu yedeği değil ya da bozulmuş. Kayıtlarınız değişmedi.')}}
+ store.put({projects:P,pubs:obj(x.pubs)?x.pubs:{},meta:obj(x.meta)?{...x.meta,settings:{...x.meta.settings,lang:LANG}}:{}});reload();go('ozet');toast(`${Object.keys(P).length} proje geri yüklendi.`,()=>{store.put(old);reload()})}catch(e){toast('Bu dosya bir Argamak PYS yedeği değil ya da bozulmuş. Kayıtlarınız değişmedi.')}}
 function demo(){const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},at=new Date().toISOString(),mk=(name,kind,status,stage,x)=>({name,kind,status,stage,aim:'',note:'',people:'',start:D(-200),due:'',pri:2,at,tasks:[],log:[{at,k:'y',t:'Örnek proje eklendi'}],...x});
  const P={ornek1:mk('Örnek: Yüksek lisans tezi','arastirma','devam',3,{aim:'Sekiz haftalık denge antrenmanının etkisini incelemek.',note:'24 katılımcının 15’i ölçüldü.',people:'A. Yılmaz',due:D(90),pri:3,health:'iyi',tasks:[{id:'a',t:'Kalan ölçümleri planla',d:D(9),ok:false,okAt:''},{id:'b',t:'Etik kurul onayı',d:'',ok:true,okAt:D(-60)}]}),ornek2:mk('Örnek: BAP projesi','destek','devam',4,{aim:'Laboratuvar ölçümlerinin güvenirliğini belirlemek.',note:'Ara rapor yazılıyor.',due:D(-3)}),ornek3:mk('Örnek: Sistematik derleme','derleme','devam',2,{aim:'Son on yılın çalışmalarını sentezlemek.',health:'risk',note:'İkinci tarayıcı bekleniyor.'}),ornek4:mk('Örnek: Makale','arastirma','devam',6,{aim:'Tez verisini yayımlamak.',note:'Dergide hakem sürecinde.'}),ornek5:mk('Örnek: Yeni araştırma fikri','arastirma','fikir',1,{aim:'Pilot çalışma için fikir.'}),ornek6:mk('Örnek: Yayımlanan makale','arastirma','basarili',6,{closed:today()})};
  store.put({...store.raw(),projects:P});reload();toast('Örnek projeler eklendi. Ayarlardan hepsini silebilirsiniz.')}
@@ -502,9 +601,9 @@ async function orcid(v,quiet){const c=String(v).toUpperCase().replace(/^.*ORCID\
  try{const a=await get('authors/orcid:'+o+'?select=id,display_name,works_count,cited_by_count,summary_stats,counts_by_year'),W=[];
   for(let p=1;p<=20;p++){const w=await get(`works?filter=author.orcid:${o}&per-page=100&page=${p}&sort=publication_year:desc&select=id,title,doi,publication_year,type,cited_by_count,primary_location,authorships`);W.push(...w.results);if(W.length>=w.meta.count||!w.results.length)break}
   const m=new Map();for(const w of W){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();if(!t)continue;const j=String(w.primary_location?.source?.display_name||'').replace(/ \(CERN.*$/,''),e={t,y:+w.publication_year||0,k:String(w.type||'other'),j:/AVESIS/.test(j)?'':j,c:+w.cited_by_count||0,n:arr(w.authorships).length,w:[wid(w.id)],s0:wid(w.primary_location?.source?.id),u:web(w.primary_location?.landing_page_url)};if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');const k=nk(t)+pk(e),q=m.get(k);if(!q||(e.d&&!q.d)||e.c>q.c)m.set(k,{...e,c:Math.max(e.c,q?.c||0),w:[...e.w,...arr(q?.w)]});else q.w.push(...e.w)}
-  const old=pubs.openalex,same=S().orcid===o,v={at:today(),v:2,aid:wid(a.id),name:a.display_name||'',cites:a.cited_by_count||0,h:a.summary_stats?.h_index??0,i10:a.summary_stats?.i10_index??0,years:arr(a.counts_by_year).map(r=>({y:r.year,c:r.cited_by_count})).sort((x,y)=>x.y-y.y),list:[...m.values()]};
+  const old=pubs.openalex,same=S().orcid===o,v={at:today(),v:2,aid:wid(a.id),name:a.display_name||'',wc:a.works_count||0,cites:a.cited_by_count||0,h:a.summary_stats?.h_index??0,i10:a.summary_stats?.i10_index??0,years:arr(a.counts_by_year).map(r=>({y:r.year,c:r.cited_by_count})).sort((x,y)=>x.y-y.y),list:[...m.values()]};
   if(same&&old?.at)v.prev=old.at===v.at?old.prev||null:{cites:old.cites,at:old.at};
-  await db.doc('pubs/openalex').set(v);pubs={...pubs,openalex:v};await dergi(v.list.filter(p=>p.y>=new Date().getFullYear()-3)).catch(()=>{});busy=false;await saveMeta('settings',{...S(),orcid:o,owner:S().owner||v.name});msg=`${v.name}: ${v.list.length} yayın ve kayıt, ${v.cites} atıf.`}
+  const nw=same?newPubs(old,v):[];if(!same&&news().length)await saveMeta('haber',{...meta.haber,list:[]});await db.doc('pubs/openalex').set(v);pubs={...pubs,openalex:v};if(nw.length)await addNews(nw);await dergi(v.list.filter(p=>p.y>=new Date().getFullYear()-3)).catch(()=>{});busy=false;await saveMeta('settings',{...S(),orcid:o,owner:S().owner||v.name});msg=`${v.name}: ${v.list.length} yayın ve kayıt, ${v.cites} atıf.`}
  catch(e){msg=e===404?'OpenAlex’te bu ORCID ile kayıt bulunamadı.':e===429?'OpenAlex günlük sınırına ulaşıldı. Yarın yeniden deneyin.':'Yayınlar alınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.'}
  busy=false;draw();if(!quiet)toast(msg)}
 function csv(){const c=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},H=['Ad','Sekme','Tür','Aşama','Aşama adı','Gidişat','Öncelik','Ekip','Başlangıç','Bitiş hedefi','Sonuçlandı','Amaç','Son durum','Açık görevler'];
@@ -523,16 +622,16 @@ async function lib(){if(!window.jspdf)await new Promise((ok,no)=>{const s=docume
  if(!fonts)fonts=await Promise.all(['r.ttf','b.ttf'].map(async u=>{const r=await fetch(u);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}))}
 async function pdf(type){if(busy)return;busy=true;draw();toast('Rapor hazırlanıyor…');
  try{await lib();const f=build(type);await put(f.name,f.doc.output('blob'))}catch(e){toast('Rapor oluşturulamadı. Bağlantınızı kontrol edip yeniden deneyin.')}busy=false;draw()}
-function build(type){const D=new jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=18,CW=W-2*M,RED=[200,55,30],INK=[20,18,16],SOFT=[93,87,80],LN=[207,202,194];let y=0;
+function build(type){const D=new jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=18,CW=W-2*M,RED=[32,178,166],INK=[29,54,52],SOFT=[84,112,109],LN=[213,231,229];let y=0;
  D.addFileToVFS('r.ttf',fonts[0]);D.addFont('r.ttf','S','normal');D.addFileToVFS('b.ttf',fonts[1]);D.addFont('b.ttf','S','bold');
  const font=(z,b,c)=>{D.setFont('S',b?'bold':'normal');D.setFontSize(z);D.setTextColor(...(c||INK))};
  const need=h=>{if(y+h>278){D.addPage();y=20}};
  const text=(s,z=10,b,c,x=M,w=CW)=>{font(z,b,c);const lh=z*.3528*1.38;for(const l of D.splitTextToSize(String(s),w)){need(lh);font(z,b,c);D.text(l,x,y+z*.3);y+=lh}};
  const h2=(s,keep=26)=>{need(keep);y+=5;text(s,14,true);D.setDrawColor(...INK);D.setLineWidth(.4);D.line(M,y+.6,W-M,y+.6);y+=4.5};
  const nums=a=>{need(20);const w=CW/a.length;a.forEach(([n,l],i)=>{font(22,true);D.text(String(n),M+i*w,y+7);font(8.5,false,SOFT);D.text(D.splitTextToSize(l,w-3),M+i*w,y+12)});y+=21};
- const cols=(Y,f,hot)=>{need(46);const m=Math.max(1,...Y.map(f)),w=CW/Y.length;Y.forEach((v,i)=>{const n=f(v),h=n/m*28,x=M+i*w;D.setFillColor(...(v===hot?RED:[176,170,162]));if(h)D.rect(x+1,y+34-h,w-2,h,'F');font(8.5,v===hot);D.text(String(n),x+w/2,y+32.5-h,{align:'center'});font(8.5,v===hot,v===hot?INK:SOFT);D.text(String(v),x+w/2,y+38.5,{align:'center'})});y+=44};
+ const cols=(Y,f,hot)=>{need(46);const m=Math.max(1,...Y.map(f)),w=CW/Y.length;Y.forEach((v,i)=>{const n=f(v),h=n/m*28,x=M+i*w;D.setFillColor(...(v===hot?RED:[176,221,216]));if(h)D.rect(x+1,y+34-h,w-2,h,'F');font(8.5,v===hot);D.text(String(n),x+w/2,y+32.5-h,{align:'center'});font(8.5,v===hot,v===hot?INK:SOFT);D.text(String(v),x+w/2,y+38.5,{align:'center'})});y+=44};
  const s=S(),T=type==='durum'?'Proje durum raporu':`${year} performans raporu`,now=new Date().getFullYear();
- D.setFillColor(15,14,13);D.rect(0,0,W,42,'F');font(24,true,[255,255,255]);D.text(T,M,20);font(10,false,[216,208,198]);D.text([s.owner,s.inst].filter(Boolean).join(', '),M,28,{maxWidth:CW});D.text('Rapor tarihi: '+toD(today()).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),M,34.5);y=52;
+ D.setFillColor(223,245,242);D.rect(0,0,W,42,'F');font(24,true);D.text(T,M,20);font(10,false,SOFT);D.text([s.owner,s.inst].filter(Boolean).join(', '),M,28,{maxWidth:CW});D.text('Rapor tarihi: '+toD(today()).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),M,34.5);y=52;
  const proj=(p,full)=>{const k=kindOf(p),g=stageOf(p),h=HEALTH[healthOf(p)],op=arr(p.tasks).filter(t=>!t.ok);need(full?28:14);text(p.name,11,true);
   if(full){text([`${g}/6 ${k[1][g-1]}`,h,isD(p.due)&&`Bitiş hedefi ${fmt(p.due)}`,+p.pri===3&&'Öncelikli',p.people].filter(Boolean).join('  |  '),9,false,SOFT);need(4);for(let i=0;i<6;i++){D.setFillColor(...(i<g?RED:LN));D.rect(M+i*16,y+.6,15,1.6,'F')}y+=4.2}
   if(p.aim)text(p.aim,9.5,false,full?INK:SOFT);if(full&&p.note)text('Son durum: '+p.note,9.5);if(full&&op.length)text('Açık görevler: '+op.map(t=>t.t+(isD(t.d)?` (${fmt(t.d)})`:'')).join('; '),9.5);y+=3.5};
@@ -550,15 +649,16 @@ function build(type){const D=new jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=18
   for(const[P,n]of[[a.ok,'Başarıyla biten projeler'],[a.no,'Başarısız olan projeler']])if(P.length){h2(n);P.forEach(p=>proj(p,false))}
   for(const k in PKN){const P=pYear(year,k);if(P.length){h2(`${PKN[k]} (${P.length})`);for(const p of P){need(12);text(p.t,10);text([p.j,p.c?p.c+' atıf (OpenAlex)':'',p.d?'doi.org/'+p.d:''].filter(Boolean).join('  |  '),8.5,false,SOFT);y+=2}}}
   }
- const n=D.getNumberOfPages();for(let i=1;i<=n;i++){D.setPage(i);font(8.5,false,SOFT);D.text(T,M,289);D.text(`${i} / ${n}`,W-M,289,{align:'right'})}
+ const n=D.getNumberOfPages();for(let i=1;i<=n;i++){D.setPage(i);font(8.5,false,SOFT);D.text(T+'  |  Argamak PYS',M,289);D.text(`${i} / ${n}`,W-M,289,{align:'right'})}
  return{doc:D,name:type==='durum'?`durum-raporu-${today()}.pdf`:`performans-raporu-${year}.pdf`}}
 
 const map=s=>Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
-function reload(){const r=store.raw();meta=r.meta;pubs=r.pubs;if(!meta.settings?.since)saveMeta('settings',{...S(),since:today()});all=new Map(Object.entries(r.projects).map(([id,p])=>[id,{...p,id}]));for(const p of all.values())if(!known(p.status))p.status='fikir';ready=true;draw()}
+function reload(){const r=store.raw();meta=r.meta;pubs=r.pubs;if(!meta.settings?.since)saveMeta('settings',{...S(),since:today(),lang:LANG});all=new Map(Object.entries(r.projects).map(([id,p])=>[id,{...p,id}]));for(const p of all.values())if(!known(p.status))p.status='fikir';ready=true;draw()}
 function start(){hash();if(!store.works()){$('msg').textContent='Bu tarayıcı kayıt tutmaya izin vermiyor. Gizli sekmedeyseniz normal sekmede açın.';return}
- db=store;reload();db.collection('meta').onSnapshot(s=>{meta=map(s);bg()});db.collection('pubs').onSnapshot(s=>{pubs=map(s);bg()});db.collection('projects').onSnapshot(take);
+ db=store;reload();tema();db.collection('meta').onSnapshot(s=>{meta=map(s);bg()});db.collection('pubs').onSnapshot(s=>{pubs=map(s);bg()});db.collection('projects').onSnapshot(take);
  navigator.storage?.persist?.().catch(()=>{});
- const o=S().orcid,at=pubs.openalex?.at;if(o&&navigator.onLine!==false&&(!isD(at)||-days(at)>=7||!(pubs.openalex.v>=2)))orcid(o,true).then(auto);else auto();
+ check(location.hash==='#yenilik'&&meta.bildirim?.on?0:1);navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='yenilik'){go('yenilik');check(0)}});
+ let gor=1;try{gor=localStorage.getItem('pano-tanit')}catch(e){}if(!gor&&!all.size&&!pubs.openalex&&!window.claude)tanit();
  if(!window.claude&&isSecureContext)navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 start();
 }

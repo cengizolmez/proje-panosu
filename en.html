@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>try{const s=(JSON.parse(localStorage.getItem('proje-panosu')||'{}').meta||{}).settings||{},l=s.lang||(s.since?'tr':/^tr\b/i.test(navigator.language||'')?'tr':'en');if(s.lang==='tr'&&!window.claude)location.replace('index.html'+location.hash);if(s.tema!=='sistem')document.documentElement.dataset.theme=s.tema==='koyu'?'dark':'light'}catch(e){}</script>
+<title>Argamak PYS</title>
+<meta name="description" content="Argamak PYS, free project management for researchers. Your data stays on your device.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Argamak PYS">
+<link rel="manifest" href="manifest-en.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>@font-face{font-family:SG;src:url(r.ttf);font-weight:400;font-display:swap}@font-face{font-family:SG;src:url(m.ttf);font-weight:500;font-display:swap}@font-face{font-family:SG;src:url(b.ttf);font-weight:700;font-display:swap}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eff8f7,#0f1f1e);--panel:light-dark(#fff,#172b29);--ink:light-dark(#1d3634,#e6f3f1);--soft:light-dark(#54706d,#9dbab6);--line:light-dark(#d5e7e5,#2c4643);--hot:light-dark(#00756b,#62d9cd);--fill:light-dark(#2fcfc0,#2fbfb1);--onfill:#05302c;--tint:light-dark(#dff5f2,#1d3b38);--warn:light-dark(#a3481d,#ffb893);--onwarn:light-dark(#8f3d16,#ffc7a8);--warnbg:light-dark(#fdeadf,#472a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 SG,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}a{color:var(--hot)}[hidden]{display:none!important}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em}h3{font-size:18px;line-height:1.25}
+.in{max-width:900px;margin:auto;padding-inline:16px}
+.btn{border-radius:10px;padding:8px 16px;font-weight:700;background:var(--fill);color:var(--onfill)}.btn:disabled{opacity:.55}
+.line{border-radius:10px;padding:8px 14px;font-weight:500;border:1.5px solid var(--line);background:var(--panel)}
+small,.soft{font-size:14px;color:var(--soft)}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--hot);flex:none;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--panel);color:var(--ink)}
+h1 span,.mk span{font-size:.62em;font-weight:500;letter-spacing:.04em;color:var(--hot)}.mk{font-weight:700;font-size:17px;color:var(--ink);line-height:1.3}.mk span{font-size:.78em}
+header .in{display:flex;align-items:center;gap:8px;padding-block:18px 8px}
+h1{font-size:clamp(21px,6.4vw,30px);line-height:1.05;letter-spacing:-.02em;flex:1;white-space:nowrap}
+.ico{position:relative;flex:none;width:44px;padding:0;color:var(--soft);display:grid;place-items:center}.ico[aria-current=page]{color:var(--hot)}.ico b{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding-inline:5px;border-radius:10px;background:var(--fill);color:var(--onfill);font-weight:700;font-size:12px;line-height:19px;text-align:center}
+@media(max-width:430px){header .in{gap:2px;padding-inline:14px}h1{font-size:21px}header .btn{padding-inline:11px;margin-left:4px;font-size:15px}}
+@media(max-width:360px){h1{font-size:18px}.ico{width:40px}header .btn{padding-inline:9px;font-size:14px}}
+nav{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav .in{display:flex;padding-inline:8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1 0 auto;padding:8px;color:var(--soft);border-bottom:3px solid transparent;font-weight:500;font-size:15px}
+nav [aria-current=page]{color:var(--hot);border-color:var(--fill)}
+main{padding-block:18px 96px;display:grid;gap:16px}
+.card{background:var(--panel);border-radius:12px;padding:16px;display:grid;gap:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px 14px}
+.figs b{display:block;font-size:34px;line-height:1}.figs span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end}
+.pipe>div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:120px}
+.pipe i{height:16px;background:var(--fill);border-radius:2px}.pipe b{font-size:22px;line-height:1.1}.pipe small{border-top:2px solid var(--line);padding-top:4px;line-height:1.25;font-size:13px}
+.pipe>div{align-self:end}
+.cols{display:flex;gap:4px;height:130px;align-items:stretch}
+.cols button{flex:1;padding:0;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;color:var(--soft);line-height:1.3}
+.cols i{display:block;background:color-mix(in srgb,var(--fill) 32%,var(--panel));border-radius:2px 2px 0 0}
+.cols .on{color:var(--ink);font-weight:700}.cols .on i{background:var(--fill)}
+.list{background:var(--panel);border-radius:12px;overflow:hidden}.card .list{margin:0 -16px -16px;border-radius:0}
+.list li+li,.card .list li:first-child{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;width:100%;text-align:left;padding:14px 14px 15px;align-items:start}
+.row:hover{background:color-mix(in srgb,var(--hot) 7%,transparent)}.row.plain{grid-template-columns:minmax(0,1fr)}
+.num{font-size:34px;line-height:1;font-weight:700;color:var(--hot)}
+.row strong{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.row small{display:block;margin-top:2px}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:9px}.bar i{height:6px;background:var(--line);border-radius:1px}.bar i.on{background:var(--fill)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;border:1.5px solid var(--line);margin:6px 6px 0 0}
+.tag.gec{background:var(--warnbg);color:var(--onwarn);border-color:transparent}.tag.yeni{background:var(--tint);color:var(--hot);border-color:transparent}.tag.risk{color:var(--warn);border-color:var(--warn)}
+.sub{display:flex;gap:6px 18px;flex-wrap:wrap}.sub button{padding:0 0 4px;text-align:left;color:var(--soft);border-bottom:3px solid transparent}.sub b{font-size:26px;line-height:1.05;display:block}.sub [aria-pressed=true]{color:var(--ink);border-color:var(--fill)}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.tv b{text-align:right}.tv i{grid-column:1/-1;height:6px;background:var(--line);border-radius:1px;margin:3px 0 10px}.tv i>u{display:block;height:100%;background:var(--fill);border-radius:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg [aria-pressed=true]{background:var(--tint);color:var(--hot);border-color:var(--fill);font-weight:700}
+.pt{grid-template-columns:minmax(0,1fr) auto!important}.pt>b{font-size:20px;line-height:1.3;text-align:right}.card .list:not(:last-child){margin-bottom:0}@media(max-width:430px){nav .in{padding-inline:2px}nav button{padding-inline:4px;font-size:14px}}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts{display:flex;flex-wrap:wrap;gap:8px}
+.lk{min-height:0;padding:0;color:var(--hot);text-decoration:underline;font-weight:500}.not{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
+.tog{display:flex;gap:12px;align-items:center;min-height:44px}.tog span{flex:1}
+#msg{padding:28px 4px;color:var(--soft);max-width:46ch}
+</style>
+<header><div class="in"><h1>Argamak <span>PYS</span></h1><button class="ico" id="bell" aria-label="What’s new"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 2H4.2z"/><path d="M10 21.2h4"/></svg><b id="belln" hidden></b></button><button class="ico" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.31 5.10L10.42 2.23L13.58 2.23L13.69 5.10L15.68 5.93L17.80 3.97L20.03 6.20L18.07 8.32L18.90 10.31L21.77 10.42L21.77 13.58L18.90 13.69L18.07 15.68L20.03 17.80L17.80 20.03L15.68 18.07L13.69 18.90L13.58 21.77L10.42 21.77L10.31 18.90L8.32 18.07L6.20 20.03L3.97 17.80L5.93 15.68L5.10 13.69L2.23 13.58L2.23 10.42L5.10 10.31L5.93 8.32L3.97 6.20L6.20 3.97L8.32 5.93Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn" id="add">New project</button></div></header>
+<nav aria-label="Sections"><div class="in" id="nav"></div></nav>
+<main class="in" id="main"><p id="msg" role="status">Loading projects…</p></main>
+<style>
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92%;background:var(--panel);color:var(--ink);border-radius:14px 14px 0 0;overflow:auto}
+dialog::backdrop{background:#12302d73}@media(min-width:660px){dialog{margin:auto;border-radius:12px}}
+#sheet{padding:18px 18px 28px;display:grid;gap:18px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:start}.head h2{overflow-wrap:anywhere}
+.head button{flex:none;margin:-8px -6px 0 0;padding:8px 10px;color:var(--soft);font-weight:500}
+.lab{font-size:14px;color:var(--soft);margin-bottom:4px}.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{display:grid;gap:4px}.steps button{display:flex;gap:12px;align-items:center;padding:6px 12px;text-align:left;border-radius:6px;border:1.5px solid var(--line)}
+.steps .done{border-color:var(--fill)}.steps [aria-pressed=true],.acts [aria-pressed=true]{background:var(--fill);color:var(--onfill);border-color:var(--fill);font-weight:700}
+.task{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.task label{display:flex;gap:12px;align-items:center;flex:1;padding:6px 0;color:var(--ink);font-size:16px}
+.task .ok{text-decoration:line-through;color:var(--soft)}.task small{display:block}.task button{color:var(--soft);padding:6px;font-size:14px}
+.foot{border-top:1px solid var(--line);padding-top:16px}.del{color:var(--warn)}
+form{display:grid;gap:14px}form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}form input,form textarea,form select{color:var(--ink)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}summary::before{content:"+";width:1.2em;font-weight:700;color:var(--hot)}details[open]>summary::before{content:"–"}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:460px;background:#1d3f3c;color:#fff;border:1px solid #35605b;border-radius:8px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;z-index:9}
+#toast button{color:#8ff0e5;font-weight:700;padding:8px 12px}
+</style>
+<style>
+#tn{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--bg);overflow:auto}
+#tn>div{min-height:100%;max-width:480px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.tb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}.tb i{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.tb u{display:block;height:100%;width:0;background:var(--fill)}.tb .g u{width:100%}.tb .o u{animation:tb var(--t) linear forwards}#tn.dur *{animation-play-state:paused!important}
+@keyframes tb{to{width:100%}}
+.tu{display:flex;justify-content:space-between;align-items:center}.tu button{padding:0 4px;color:var(--hot);font-weight:500}
+.sh{position:relative;height:300px;border-radius:18px;background:linear-gradient(160deg,var(--tint),var(--panel));overflow:hidden;font-size:14px;line-height:1.3}
+.sh>*{position:absolute}.kt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px #0b4b4514}
+.kt b{display:block;font-size:15px}.kt small{font-size:12px}.sb{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:9px}.sb i{height:7px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.sb i::after{content:"";position:absolute;inset:0;background:var(--fill);transform:scaleX(0);transform-origin:left;animation:dol .5s calc(.5s + var(--n)*.68s) ease-out forwards}
+@keyframes dol{to{transform:none}}@keyframes gel{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes dus{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes yaz{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes adim{0%{opacity:0;transform:translateY(8px)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}@keyframes adson{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sal{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}@keyframes pat{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:none}}@keyframes yuk{from{transform:scaleY(0)}to{transform:none}}
+.gl{animation:gel .5s var(--d,0s) ease-out both}.ds{animation:dus .55s var(--d,0s) cubic-bezier(.3,1.3,.6,1) both}
+.tn-y h2{font-size:26px}.tn-y{display:grid;gap:8px;min-height:112px;align-content:start}.tn-y p{color:var(--soft)}
+#tn .alt{margin-top:auto;display:grid;gap:8px}#tn .alt .btn{min-height:50px;font-size:17px}
+@media(max-height:620px){.sh{height:230px}}
+@media (prefers-reduced-motion:reduce){.sb i::after{transform:none}.tb .o u{width:100%}.as span:not(:last-child){display:none}}
+</style>
+<dialog id="tn" aria-label="Introduction"><div id="tni"></div></dialog>
+<dialog id="dlg" aria-label="Project"><div id="sheet"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),LANG=document.documentElement.lang;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const low=s=>String(s??'').toLowerCase();
+const TABS=[['fikir','Ideas'],['devam','Active'],['basarili','Completed'],['basarisiz','Not successful']];
+const MOVE={fikir:'Move to ideas',devam:'Move to active',basarili:'Completed',basarisiz:'Not successful'};
+const SECS=[['ozet','Summary'],['projeler','In progress'],['takvim','Dates'],['yayinlar','Papers'],['rapor','Report']];
+const HEALTH={iyi:'On track',risk:'At risk',gec:'Overdue',bekle:'On hold'};
+const PRI={3:'High',2:'Normal',1:'Low'};
+const KINDS={arastirma:['Study or thesis',['Planning','Ethics and permissions','Data collection','Analysis','Writing','Journal or defence']],derleme:['Review or meta-analysis',['Protocol','Literature search','Screening','Data extraction and analysis','Writing','Journal']],destek:['Funded project',['Call and idea','Writing the application','Under review','Running','Final report','Closing']],urun:['Product or app',['Design','Prototype','Development','Testing','Final fixes','Release or filing']],kitap:['Book',['Outline','Draft','Writing','Revision','Preparing for print','Publisher']]};
+const PK={article:'makale',review:'makale',letter:'makale',book:'kitap','book-chapter':'kitap','conference-paper':'bildiri','conference-abstract':'bildiri'};
+const PKN={makale:'Articles',kitap:'Books and chapters',bildiri:'Conference papers',diger:'Other records'};
+const pk=p=>PK[p.k]||'diger';
+const two=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+const today=()=>iso(new Date());
+const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+const toD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>isD(s)?toD(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const atD=s=>{const d=new Date(s);return isNaN(d)?'':iso(d)};
+const days=s=>Math.round((toD(s)-toD(today()))/864e5);
+const left=s=>{const n=days(s);return n<0?`${-n} day${n===-1?'':'s'} overdue`:n?`${n} day${n===1?'':'s'} left`:'Today'};
+const kindOf=p=>KINDS[p.kind]||KINDS.arastirma;
+const stageOf=p=>Math.min(6,Math.max(1,Math.round(+p.stage)||1));
+const known=s=>TABS.some(t=>t[0]===s);
+const arr=x=>Array.isArray(x)?x:[];
+const closedOf=p=>isD(p.closed)?p.closed:atD(p.at);
+const healthOf=p=>p.status!=='devam'?'':isD(p.due)&&p.due<today()?'gec':HEALTH[p.health]?p.health:'';
+const dates=p=>[...(isD(p.due)?[{d:p.due,t:'Project due',p}]:[]),...arr(p.tasks).filter(t=>!t.ok&&isD(t.d)).map(t=>({d:t.d,t:t.t,p}))];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const installed=()=>!!window.Capacitor||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const store=(()=>{const K='proje-panosu',cb={};let D={projects:{},pubs:{},meta:{}},ok=true;
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x)D={projects:x.projects||{},pubs:x.pubs||{},meta:x.meta||{}}}catch(e){ok=false}};read();
+ const cp=x=>JSON.parse(JSON.stringify(x)),snap=c=>({metadata:{},docs:Object.entries(D[c]).map(([id,d])=>({id,data:()=>cp(d)}))}),tell=c=>cb[c]&&setTimeout(()=>cb[c](snap(c)));
+ const write=n=>{localStorage.setItem(K,JSON.stringify(n));D=n;for(const c in cb)tell(c)};
+ addEventListener('storage',e=>{if(e.key===K){read();for(const c in cb)tell(c)}});
+ const one=(p,f)=>{read();const[c,i]=p.split('/'),n=cp(D);f(n[c],i);write(n)};
+ return{raw:()=>cp(D),put:n=>write(cp(n)),works:()=>{try{localStorage.setItem(K+'-t','1');localStorage.removeItem(K+'-t');return ok}catch(e){return false}},
+ collection:c=>({get:async()=>snap(c),onSnapshot:f=>{cb[c]=f;tell(c)}}),doc:p=>({set:async d=>one(p,(o,i)=>{o[i]=cp(d)}),update:async d=>one(p,(o,i)=>{if(!o[i])throw 0;o[i]={...o[i],...cp(d)}}),delete:async()=>one(p,(o,i)=>{delete o[i]})})}})();
+let db=null,ready=false,all=new Map(),pend=new Map(),meta={},pubs={},sec='ozet',tab='devam',open=null,mode='view',draft=null,sure=false,undo=null,timer,chain=Promise.resolve(),q='',sort='asama',kind='',pq='',pf='',year=new Date().getFullYear(),busy=false,moreP=false,wipe=false;
+const DEF={tabs:{fikir:true,devam:true,basarili:true,basarisiz:true},secs:{ozet:true,takvim:true,yayinlar:true,tesvik:true,rapor:true},owner:'',inst:'',cite:'scholar'};
+const S=()=>{const s=meta.settings||{};return{...DEF,...s,tabs:{...DEF.tabs,...s.tabs},secs:{...DEF.secs,...s.secs}}};
+const secOn=k=>k==='projeler'||k==='ayarlar'||k==='yenilik'||k!=='tesvik'&&S().secs[k];
+const by=s=>[...all.values()].filter(p=>p.status===s);
+const nk=t=>String(t||'').replace(/[İIıi]/g,'i').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function pubList(){const o=arr(pubs.openalex?.list),s=arr(pubs.scholar?.list),h=new Set(o.map(p=>nk(p.t)));return[...o,...s.filter(p=>!h.has(nk(p.t)))].sort((a,b)=>b.y-a.y||(b.c||0)-(a.c||0))}
+const pYear=(y,k)=>pubList().filter(p=>p.y===y&&(!k||pk(p)===k));
+const gs=()=>S().cite!=='openalex'&&arr(meta.scholar?.years).length>0;
+const SRC=()=>gs()?'Google Scholar':'OpenAlex';
+const cYear=y=>arr(gs()?meta.scholar.years:pubs.openalex?.years).find(r=>r.y===y)?.c??0;
+function stats(y){const Y=String(y),L=[...all.values()],lg=L.flatMap(p=>arr(p.log)).filter(e=>atD(e.at).startsWith(Y));
+ return{ok:by('basarili').filter(p=>closedOf(p).startsWith(Y)),no:by('basarisiz').filter(p=>closedOf(p).startsWith(Y)),start:L.filter(p=>(p.start||'').startsWith(Y)),up:lg.filter(e=>e.k==='s').length,tasks:L.flatMap(p=>arr(p.tasks)).filter(t=>t.ok&&String(t.okAt||'').startsWith(Y)).length,mak:pYear(y,'makale').length,kit:pYear(y,'kitap').length,bil:pYear(y,'bildiri').length,dig:pYear(y,'diger').length,cit:cYear(y)}}
+const since=()=>+String(meta.settings?.since||today()).slice(0,4);
+const pn=(y,n)=>y<since()&&!n?'–':n;
+const years=()=>{const n=new Date().getFullYear(),a=Math.min(n,...pubList().map(p=>p.y).filter(y=>y>1980));return Array.from({length:n-a+1},(_,i)=>a+i)};
+
+/* çizim */
+const hTag=p=>{const h=healthOf(p);return h?`<span class="tag ${h}">${HEALTH[h]}</span>`:''};
+const item=(p,extra)=>{const s=stageOf(p),k=kindOf(p),T=arr(p.tasks),live=p.status==='devam';
+ const tags=hTag(p)+(+p.pri===3?'<span class="tag">Priority</span>':'')+(live&&isD(p.due)?`<span class="tag">${left(p.due)}</span>`:'')+(T.length?`<span class="tag">Tasks ${T.filter(t=>t.ok).length}/${T.length}</span>`:'');
+ return`<li><button class="row${live&&!extra?'':' plain'}" data-id="${esc(p.id)}">${live&&!extra?`<span class="num" aria-hidden="true">${s}</span>`:''}<span><strong>${esc(p.name)}</strong><small>${extra?esc(extra):live?`Stage ${s}: ${k[1][s-1]}`:p.status==='fikir'?k[0]:`${fmt(closedOf(p))}${p.status==='basarisiz'?`, stopped at stage ${s}`:''}`}</small>${extra?'':tags}${live&&!extra?`<span class="bar" aria-hidden="true">${k[1].map((_,i)=>`<i class="${i<s?'on':''}"></i>`).join('')}</span>`:''}</span></button></li>`};
+const figs=a=>`<div class="figs">${a.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+function attention(){const o=[];for(const p of by('devam')){const h=healthOf(p),d=dates(p).sort((a,b)=>a.d<b.d?-1:1)[0],st=atD(p.at),age=st?-days(st):0;
+ if(h==='gec')o.push([0,p,isD(p.due)&&p.due<today()?`Past due: ${fmt(p.due)}`:'Marked as overdue']);
+ else if(d&&days(d.d)<0)o.push([0,p,`${d.t}: ${left(d.d)}`]);
+ else if(h==='risk')o.push([1,p,'Marked as at risk']);
+ else if(d&&days(d.d)<=14)o.push([2,p,`${d.t}: ${left(d.d)}`]);
+ else if(age>=30)o.push([3,p,`Not updated for ${age} days`])}
+ return o.sort((a,b)=>a[0]-b[0])}
+const V={
+yenilik(){const L=news(),o=pubs.openalex;return`<section class="card"><h2>What’s new</h2><p class="soft">${o?.at?`New papers and citations are checked once a day when you open the app. Last check: ${fmt(o.at)}.`:'Enter your ORCID iD in the Papers tab to see your new papers and citations here.'}</p>${L.length?`${unread()?'<div class="acts"><button class="line" data-v="seen">Mark all as seen</button></div>':''}<ul class="list">${L.map(newsLi).join('')}</ul>`:o?.at?'<p>Nothing new yet. When something is found, the bell will show a number.</p>':''}</section>`+(o?.at?pushCard():'')},
+ozet(){if(!all.size)return newsCard()+welcome();const L=by('devam'),n=[1,2,3,4,5,6].map(s=>L.filter(p=>stageOf(p)===s).length),A=attention(),y=new Date().getFullYear(),s=stats(y);
+ const R=[...all.values()].flatMap(p=>arr(p.log).map(e=>({...e,p}))).sort((a,b)=>a.at<b.at?1:-1).slice(0,6);
+ return newsCard()+`<section class="card"><h2>${L.length} active project${L.length===1?'':'s'}</h2><div class="pipe">${n.map((c,i)=>`<div><b>${c}</b>${'<i></i>'.repeat(Math.min(c,10))}<small>Stage ${i+1}</small></div>`).join('')}</div></section>${nudge()}
+ <section class="card"><h3>Needs attention</h3>${A.length?`<ul class="list">${A.map(a=>item(a[1],a[2])).join('')}</ul>`:'<p class="soft">No project is overdue, at risk or untouched for 30 days. Add due dates to your projects to see what is coming up.</p>'}</section>
+ <section class="card"><h3>${y}</h3>${figs([[s.ok.length,'completed projects'],[s.mak,'articles'],[s.kit+s.bil,'books, chapters and conference papers'],[s.cit,'citations']])}</section>
+ ${R.length?`<section class="card"><h3>Recent activity</h3><ul class="list">${R.map(e=>`<li><button class="row plain" data-id="${esc(e.p.id)}"><span><strong>${esc(e.p.name)}</strong><small>${esc(e.t)} · ${fmt(atD(e.at))}</small></span></button></li>`).join('')}</ul></section>`:''}`},
+projeler(){const s=S(),T=TABS.filter(t=>s.tabs[t[0]]);if(!T.some(t=>t[0]===tab))tab=(T.find(t=>t[0]==='devam')||T[0])[0];
+ return`<p class="soft">Your ideas and ongoing work live here. Do not add published papers; they arrive by themselves in <button data-w="yay" class="lk">Papers</button> through ORCID.</p><div class="sub" role="group" aria-label="Tabs">${T.map(([k,n])=>`<button id="t-${k}" data-t="${k}" aria-pressed="${k===tab}"><b>${by(k).length}</b>${n}</button>`).join('')}</div>
+ <input id="q" type="search" placeholder="Search name, aim, note or person" aria-label="Search projects" autocomplete="off" value="${esc(q)}">
+ <div class="two"><select id="sort" aria-label="Sort">${[['asama','By stage'],['tarih','By due date'],['oncelik','By priority'],['guncel','By last update'],['ad','By name']].map(([k,n])=>`<option value="${k}"${k===sort?' selected':''}>${n}</option>`).join('')}</select>
+ <select id="kind" aria-label="Type"><option value="">All types</option>${Object.entries(KINDS).map(([k,v])=>`<option value="${k}"${k===kind?' selected':''}>${v[0]}</option>`).join('')}</select></div><div id="plist">${plist()}</div>`},
+takvim(){const L=[...all.values()].filter(p=>p.status==='devam'||p.status==='fikir').flatMap(dates).sort((a,b)=>a.d<b.d?-1:1);
+ if(!L.length)return'<section class="card"><h2>No dates yet</h2><p class="soft">Open a project and add a due date or a dated task to see them here in order. You can add each date to Google Calendar with one tap.</p></section>';
+ const g=new Map();for(const x of L){const k=x.d<today()?'Past due':toD(x.d).toLocaleDateString('en-GB',{month:'long',year:'numeric'});g.has(k)||g.set(k,[]);g.get(k).push(x)}
+ return[...g].map(([k,a])=>`<section class="card"><h3>${k}</h3><ul class="list">${a.map(x=>`<li><button class="row plain" data-id="${esc(x.p.id)}"><span><strong>${esc(x.t)}</strong><small>${esc(x.p.name)}</small><span class="tag${days(x.d)<0?' gec':days(x.d)<8?' risk':''}">${fmt(x.d)}, ${left(x.d).toLowerCase()}</span></span></button><p style="padding:0 14px 14px"><a href="${gcal(x)}" target="_blank" rel="noopener">Add to Google Calendar</a></p></li>`).join('')}</ul></section>`).join('')},
+yayinlar(){const o=pubs.openalex||{},g=meta.scholar||{},P=pubList(),n=k=>P.filter(p=>pk(p)===k).length;
+ return`<section class="card"><h2>${P.length} papers and records</h2><p class="soft">Your published work. It arrives through ORCID, so you do not add it one by one.</p>${figs([[n('makale'),'articles'],[n('kitap'),'books and chapters'],[n('bildiri'),'conference papers'],[n('diger'),'data, code, theses and preregistrations']])}</section>
+ <section class="card"><h3>Citation metrics</h3>${g.cites!=null&&g.cites!==''?`${figs([[esc(g.cites),'citations (Google Scholar)'],[esc(g.h||'–'),'h-index'],[esc(g.i10||'–'),'i10-index']])}<small>${g.auto?'Taken automatically from your Google Scholar profile':'Values you entered'}, ${fmt(g.at)}.${g.prev&&isD(g.prev.at)?` Change since last record: ${+g.cites-+g.prev.cites>0?'+':''}${esc(+g.cites-+g.prev.cites)} (${fmt(g.prev.at)}).`:''}</small>`:''}
+ <div${g.cites?' style="border-top:1px solid var(--line);padding-top:12px"':''}>${figs([[esc(o.cites??'–'),'citations (OpenAlex)'],[esc(o.h??'–'),'h-index'],[esc(o.i10??'–'),'i10-index']])}<small>${o.at?`${esc(o.name||'')}, OpenAlex, ${fmt(o.at)}.${o.prev&&o.prev.cites!==o.cites?` Change since last record: ${o.cites-o.prev.cites>0?'+':''}${o.cites-o.prev.cites} (${fmt(o.prev.at)}).`:''}${g.cites?' The two sources cover different publications, so the numbers differ.':''}`:'Not loaded yet.'}</small></div>
+ <form id="orc"><label>Your ORCID iD<input id="orcid" placeholder="0000-0000-0000-0000" autocomplete="off" value="${esc(S().orcid||'')}"></label><div class="acts"><button class="btn"${busy?' disabled':''}>${o.at?'Refresh':'Get papers and citations'}</button></div><small>Papers refresh by themselves once a day when you open the app.</small></form>
+ <details><summary>Import from Google Scholar</summary><div style="display:grid;gap:14px"><p class="soft">In your Google Scholar profile, select your papers, download a CSV or BibTeX file from the Export menu, then choose it here. Papers missing from the list are added.${g.auto?'':' The file has no citation counts, so enter your totals below.'}</p>
+ <label class="soft">CSV or BibTeX file<input id="gsf" type="file" accept=".csv,.bib,.txt,text/csv"></label>
+ ${g.auto?'':`<form id="gs"><div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>Citations<input id="g-cites" inputmode="numeric" value="${esc(g.cites??'')}"></label><label>h-index<input id="g-h" inputmode="numeric" value="${esc(g.h??'')}"></label><label>i10<input id="g-i10" inputmode="numeric" value="${esc(g.i10??'')}"></label></div><div><button class="btn">Save values</button></div></form>`}</div></details></section>
+ <input id="pq" type="search" placeholder="Search papers" aria-label="Search papers" value="${esc(pq)}">
+ <select id="pf" aria-label="Paper type"><option value="">All papers</option>${Object.entries(PKN).map(([k,v])=>`<option value="${k}"${k===pf?' selected':''}>${v}</option>`).join('')}</select><div id="publ">${publ()}</div>`},
+tesvik(){return tvView()},
+rapor(){const s=stats(year),b=stats(year-1),Y=years(),mp=Math.max(1,...Y.map(y=>pYear(y).length)),mc=Math.max(1,...Y.map(cYear)),now=year===new Date().getFullYear();
+ const cmp=(a,c)=>` (${year-1}: ${c})`;
+ const chart=(f,m)=>`<div class="cols">${Y.map(y=>`<button data-y="${y}" class="${y===year?'on':''}" aria-label="${y}: ${f(y)}">${f(y)}<i style="height:${Math.round(f(y)/m*82)}px"></i>’${two(y%100)}</button>`).join('')}</div>`;
+ return`<section class="card"><h2>${year} performance${now?' to date':''}</h2>
+ <select id="year" aria-label="Year">${[...Y].reverse().map(y=>`<option${y===year?' selected':''}>${y}</option>`).join('')}</select>
+ ${figs([[pn(year,s.ok.length),'completed'+cmp(0,pn(year-1,b.ok.length))],[pn(year,s.no.length),'not successful'+cmp(0,pn(year-1,b.no.length))],[s.mak,'articles'+cmp(0,b.mak)],[s.kit,'books and chapters'+cmp(0,b.kit)],[s.bil,'conference papers'+cmp(0,b.bil)],[s.cit,'citations'+cmp(0,b.cit)],[pn(year,s.up),'stage advances'],[pn(year,s.tasks),'tasks done']])}
+ <small>Project, stage and task counts come from what you enter here. Papers come from OpenAlex and citations from ${SRC()}${now?'; this year’s citations may still be incomplete':''}.</small></section>
+ <section class="card"><h3>Papers and records by year</h3>${chart(y=>pYear(y).length,mp)}<h3>Citations by year</h3>${chart(cYear,mc)}</section>
+ <section class="card"><h3>PDF report</h3><p class="soft">The status report shows all projects as they stand today. The performance report covers the selected year.</p><div class="acts"><button class="btn" data-pdf="durum"${busy?' disabled':''}>Status report</button><button class="btn" data-pdf="yil"${busy?' disabled':''}>${year} performance report</button></div></section>`},
+ayarlar(){const s=S(),t=(g,k,n,x)=>`<label class="tog"><input type="checkbox" id="c-${g}-${k}" data-g="${g}" data-k="${k}"${s[g][k]?' checked':''}><span>${n}${x||''}</span></label>`;
+ return`<section class="card"><h2>Settings</h2><h3>Project tabs</h3><div>${TABS.map(([k,n])=>t('tabs',k,n,` <small>(${by(k).length})</small>`)).join('')}</div><small>Projects in a hidden tab are not deleted and still appear in reports.</small></section>
+ <section class="card"><h3>Sections</h3><div>${SECS.filter(x=>x[0]!=='projeler').map(([k,n])=>t('secs',k,n)).join('')}</div></section>
+ <section class="card"><h3>Dil / Language</h3><select id="lang" aria-label="Dil / Language"><option value="tr"${LANG==='tr'?' selected':''}>Türkçe</option><option value="en"${LANG==='en'?' selected':''}>English</option></select><small>The Turkish version also has a calculator for Türkiye’s academic incentive scheme. Your records are the same in both languages.</small></section>
+ <section class="card"><h3>Appearance</h3><select id="tema" aria-label="Appearance">${[['acik','Light'],['koyu','Dark'],['sistem','Same as phone']].map(([k,n])=>`<option value="${k}"${k===(s.tema||'acik')?' selected':''}>${n}</option>`).join('')}</select><div><button class="line" data-w="tanit">Watch the introduction again</button></div></section>
+ <section class="card"><h3>Details shown in reports</h3><form id="own"><label>Name and title<input id="o-owner" maxlength="120" value="${esc(s.owner)}"></label><label>Institution<input id="o-inst" maxlength="160" value="${esc(s.inst)}"></label><div><button class="btn">Save</button></div></form></section>
+ <section class="card"><h3>Backup</h3><p class="soft">${s.backup?`Last backup: ${fmt(s.backup)}.`:'No backup yet.'} You can use a backup file to move your records to another device.</p><div class="acts"><button class="btn" id="bak">Download backup</button><button class="line" id="csv">Download CSV for Excel</button></div><label class="soft">Restore from backup<input id="rest" type="file" accept=".json,application/json"></label><small>Restoring replaces the records on this device.</small></section>
+ <section class="card"><h3>Privacy</h3><p>Your projects, notes and tasks are stored only on this device. ${PUSH?'There are no accounts, ads or trackers. If you turn on notifications on iPhone with an invite code, your OpenAlex author number and this device’s push address are stored on a Cloudflare server, only for the daily check and the notification, which Apple’s service delivers. Turning notifications off deletes the record at once. The app is developed by Cengiz Ölmez; for questions or deletion requests, write on the <a href="https://github.com/cengizolmez/proje-panosu/issues" target="_blank" rel="noopener">GitHub page</a> (what you write there is public).':'The app has no server, accounts, ads or trackers.'}</p><p>The app connects to others in two cases only. When your papers and citations refresh (once a day or when you ask), your ORCID iD and the record numbers of your papers are sent to OpenAlex. When you tap Add to Google Calendar, the name and day of that date go to Google.</p></section>
+ <section class="card"><h3>Delete records</h3><p class="soft">Deletes all projects, papers and settings on this device.</p><div class="acts">${wipe?'<button class="btn" id="wipe2">Yes, delete everything</button><button class="line" id="wipe0">Cancel</button>':'<button class="line del" id="wipe">Delete all records</button>'}</div></section><p class="mk" style="text-align:center">Argamak <span>PYS · Project management for researchers</span></p>`}};
+const welcome=()=>{const n=pubList().length;return`<section class="card"><h2>${S().owner?'Welcome, '+esc(S().owner):'All your work in one place'}</h2></section>
+ <section class="card"><h3>Published</h3>${n?`<p>${n} papers and records arrived through ORCID.</p><div><button class="line" data-w="yay">See papers</button></div>`:`<p class="soft">Your papers and citations arrive by themselves with your ORCID iD.</p><div><button class="btn" data-w="yay">Enter my ORCID iD</button></div>`}</section>
+ <section class="card"><h3>In progress</h3><p class="soft">You add your ideas and ongoing work yourself: a thesis, a study, a paper you are writing, a grant.</p><div class="acts"><button class="btn" data-w="new">Add my first project</button><button class="line" data-w="demo">Try with samples</button></div></section>
+ ${installed()?'':`<section class="card"><h3>Add it to your Home Screen first</h3><p>${IOS?'In Safari, choose Add to Home Screen from the Share menu and open the app from there. Safari may delete the data of sites you have not opened for seven days. The Home Screen app has no such limit, but its records are separate from Safari’s, so enter your projects there.':'Choose Install app or Add to Home screen from the browser menu. The app then opens in its own window.'}</p></section>`}
+ <section class="card"><h3>Your data stays with you</h3><p>No account. Your projects are stored only on this device and sent to no one. Make a backup from the settings when you change devices or to be safe.</p><label class="soft">I have a backup to restore<input id="rest" type="file" accept=".json,application/json"></label></section>`};
+const nudge=()=>{const b=S().backup||S().since;return all.size>2&&isD(b)&&-days(b)>=30?`<section class="card"><h3>Time for a backup</h3><p class="soft">${S().backup?`Your last backup is from ${fmt(b)}.`:'You have no backup yet.'} Your projects exist only on this device.</p><div><button class="btn" id="bak">Download backup</button></div></section>`:''};
+function plist(){const z=low(q.trim());
+ const cmp={asama:(a,b)=>tab==='devam'?stageOf(b)-stageOf(a):0,tarih:(a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0,oncelik:(a,b)=>(+b.pri||2)-(+a.pri||2),guncel:(a,b)=>String(b.at||'').localeCompare(String(a.at||'')),ad:()=>0}[sort];
+ const R=by(tab).filter(p=>(!kind||p.kind===kind)&&(!z||low([p.name,p.aim,p.note,p.people].join(' ')).includes(z))).sort((a,b)=>cmp(a,b)||String(a.name).localeCompare(String(b.name),'en'));
+ return R.length?`<ul class="list">${R.map(p=>item(p)).join('')}</ul>`:`<p class="soft">${z||kind?'No project in this tab matches your search.':'No projects in this tab.'}</p>`}
+function publ(){const z=low(pq.trim()),R=pubList().filter(p=>(!pf||pk(p)===pf)&&(!z||low(p.t+' '+p.j+' '+p.y).includes(z))),M=moreP||z?R:R.slice(0,25);
+ return R.length?`<ul class="list">${M.map(p=>`<li style="padding:12px 14px"><strong style="font-weight:500;overflow-wrap:anywhere">${lnk(p)}</strong><br><small>${esc(p.y)} · ${jl(p)||PKN[pk(p)]}${p.c?` · ${esc(p.c)} citation${+p.c===1?'':'s'}`:''}</small>${secOn('tesvik')&&pk(p)!=='diger'&&p.y>=new Date().getFullYear()-1?`<div style="margin-top:8px">${tvBtn(p)}</div>`:''}</li>`).join('')}</ul>${M.length<R.length?`<p style="margin-top:12px"><button class="line" id="more">Show ${R.length-M.length} more</button></p>`:''}`:'<p class="soft">No matching papers.</p>'}
+const gcal=x=>{const a=x.d.replace(/-/g,''),e=toD(x.d);e.setDate(e.getDate()+1);return'https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text='+encodeURIComponent(x.p.name+': '+x.t).replace(/'/g,'%27')+'&amp;dates='+a+'/'+iso(e).replace(/-/g,'')};
+let hold=false,late=false,nt;
+const rel=()=>{hold=false;if(late){late=false;draw()}},bg=()=>{if(hold)late=true;else draw()};
+function draw(){
+ if(!ready)return;late=false;if(!secOn(sec))sec='projeler';paintBell();clearTimeout(nt);nt=setTimeout(note,800);
+ $('nav').innerHTML=SECS.filter(x=>secOn(x[0])).map(([k,n])=>`<button id="n-${k}" data-n="${k}"${k===sec?' aria-current="page"':''}>${n}</button>`).join('');
+ const f=document.activeElement,id=f?.id,st=f?.selectionStart,op=$('main').querySelector('details')?.open;
+ const keep=[...$('main').querySelectorAll('form input')].map(e=>[e.id,e.value,e.defaultValue]);
+ $('main').innerHTML=V[sec]();
+ if(op&&$('main').querySelector('details'))$('main').querySelector('details').open=true;
+ for(const[i,v,d]of keep)if($(i)&&v!==d)$(i).value=v;
+ for(const x of $('main').querySelectorAll('details[data-o]'))x.open=opened.has(x.dataset.o);
+ if(id&&!$('dlg').open&&$(id)&&f!==$(id)&&!(IOS&&$(id).tagName==='SELECT')){$(id).focus({preventScroll:true});try{if(st!=null)$(id).setSelectionRange(st,st)}catch(e){}}
+}
+function go(s){sec=s;history.replaceState(null,'','#'+s);draw();scrollTo(0,0);auto()}
+const hash=()=>{const h=location.hash.slice(1);if(known(h)){sec='projeler';tab=h}else if(V[h])sec=h};
+
+/* proje sayfası */
+function sheet(){if(mode==='tv')return tvSheet();const p=open&&all.get(open);
+ if(mode==='edit'){const d=draft,o=(a,v)=>a.map(([k,n])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${n}</option>`).join('');
+  $('sheet').innerHTML=`<div class="head"><h2>${open?'Edit project':'New project'}</h2><button data-a="close">Close</button></div><form id="f">${open?'':'<p class="not">Write down an idea or a piece of ongoing work: a thesis, a study, a paper you are writing, a grant. Published papers are not added here; they arrive in <button type="button" class="lk" data-a="yay">Papers</button> through ORCID.</p>'}
+  <label>Short name of the work<input id="f-name" placeholder="For example: Flexibility and jump thesis" required maxlength="120" value="${esc(d.name)}"></label><label>Aim<textarea id="f-aim" rows="3" maxlength="1500">${esc(d.aim)}</textarea></label>
+  <label>Current status and next step<textarea id="f-note" rows="2" maxlength="1500">${esc(d.note)}</textarea></label><label>Team<input id="f-people" maxlength="300" value="${esc(d.people)}"></label>
+  <div class="two"><label>Start<input id="f-start" type="date" value="${esc(d.start)}"></label><label>Due<input id="f-due" type="date" value="${esc(d.due)}"></label>
+  <label>Type<select id="f-kind">${o(Object.entries(KINDS).map(([k,v])=>[k,v[0]]),d.kind)}</select></label><label>Priority<select id="f-pri">${o([[3,PRI[3]],[2,PRI[2]],[1,PRI[1]]],d.pri||2)}</select></label></div>
+  ${open?(d.closed!=null?`<label>Date closed<input id="f-closed" type="date" value="${esc(d.closed)}"></label>`:''):`<label>Tab<select id="f-status">${o(TABS,d.status)}</select></label>`}
+  <div class="acts"><button class="btn">Save</button><button type="button" class="line" data-a="cancel">Cancel</button></div></form>`;return}
+ if(!p){shut();return}
+ const s=stageOf(p),k=kindOf(p),live=p.status==='devam',T=arr(p.tasks),G=arr(p.log);
+ const info=[p.people&&['Team',p.people],isD(p.start)&&['Start',fmt(p.start)],isD(p.due)&&['Due',fmt(p.due)+(live?`, ${left(p.due).toLowerCase()}`:'')],+p.pri&&+p.pri!==2&&['Priority',PRI[p.pri]]].filter(Boolean);
+ $('sheet').innerHTML=`<div class="head"><h2>${esc(p.name)}</h2><button data-a="close">Close</button></div>
+ <div><p class="lab">Aim</p><p class="txt">${esc(p.aim)||'Not written yet.'}</p></div>
+ ${p.note?`<div><p class="lab">Current status</p><p class="txt">${esc(p.note)}</p></div>`:''}
+ ${info.length?`<div>${info.map(([a,b])=>`<p><span class="soft">${a}:</span> ${esc(b)}</p>`).join('')}</div>`:''}
+ <div><p class="lab">Stage</p>${live?`<div class="steps">${k[1].map((n,i)=>`<button id="s-${i+1}" data-s="${i+1}" class="${i+1<s?'done':''}" aria-pressed="${i+1===s}"><b>${i+1}</b>${n}</button>`).join('')}</div>`:`<p>${{fikir:'Still an idea',basarili:`Completed, ${fmt(closedOf(p))}`,basarisiz:`Not successful, stopped at stage ${s} (${k[1][s-1]})`}[p.status]}</p>`}</div>
+ ${live?`<div><p class="lab">Progress</p><div class="acts">${Object.entries(HEALTH).map(([h,n])=>`<button class="line" id="h-${h}" data-h="${h}" aria-pressed="${healthOf(p)===h}">${n}</button>`).join('')}</div>${isD(p.due)&&p.due<today()?'<small>Shown as overdue because the due date has passed.</small>':''}</div>`:''}
+ <div><p class="lab">Tasks</p>${T.map(t=>`<div class="task"><label><input type="checkbox" id="k-${esc(t.id)}" data-k="${esc(t.id)}"${t.ok?' checked':''}><span class="${t.ok?'ok':''}">${esc(t.t)}${isD(t.d)?`<small>${fmt(t.d)}${t.ok?'':', '+left(t.d).toLowerCase()}</small>`:''}</span></label><button data-kx="${esc(t.id)}" aria-label="Delete task: ${esc(t.t)}">Delete</button></div>`).join('')}
+ <form id="tf" style="margin-top:10px;gap:8px"><input id="n-task" maxlength="200" placeholder="New task" aria-label="New task" required><div class="two"><input id="n-date" type="date" aria-label="Task due date"><button class="btn">Add task</button></div></form></div>
+ <div><p class="lab">Move to another tab</p><div class="acts">${TABS.filter(t=>t[0]!==p.status).map(t=>`<button class="line" data-m="${t[0]}">${MOVE[t[0]]}</button>`).join('')}</div></div>
+ ${G.length?`<details><summary>History (${G.length})</summary>${[...G].reverse().map(e=>`<p style="margin-bottom:8px"><small>${fmt(atD(e.at))}</small><br>${esc(e.t)}</p>`).join('')}</details>`:''}
+ <div class="foot acts">${sure?'<button class="btn" data-a="del2">Yes, delete</button><button class="line" data-a="nodel">Cancel</button>':'<button class="line" data-a="edit">Edit</button><button class="line del" data-a="del">Delete project</button>'}</div>`}
+function show(id,m){open=id;mode=m||'view';sure=false;sheet();if((open||mode!=='view')&&!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function shut(){open=null;mode='view';draft=null;sure=false;if($('dlg').open)$('dlg').close()}
+function toast(t,u,l){undo=u||null;$('undo').textContent=l||'Undo';$('toast').firstElementChild.textContent=t;$('undo').hidden=!u;($('tn').open?$('tn'):document.body).append($('toast'));$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,u?8000:5000)}
+const FAIL='Could not save. Check your connection and try again.';
+function save(id,fn){pend.set(id,(pend.get(id)||0)+1);
+ chain=chain.then(fn).catch(()=>toast(FAIL)).then(async()=>{const n=pend.get(id)-1;if(n)pend.set(id,n);else{pend.delete(id);try{take(await db.collection('projects').get())}catch(e){}}});return chain}
+function change(id,patch,msg,ev){const p=all.get(id);if(!p)return;const at=new Date().toISOString(),d={...patch,at};
+ if(ev)d.log=[...arr(p.log),{at,...ev}].slice(-80);
+ const old={};for(const k in d)if(k!=='at')old[k]=p[k]??(k==='log'||k==='tasks'?[]:'');
+ all.set(id,{...p,...d});draw();save(id,()=>db.doc('projects/'+id).update(d));if(msg)toast(msg,()=>change(id,old))}
+function saveMeta(k,v){const o=meta[k];meta={...meta,[k]:v};draw();chain=chain.then(()=>db.doc('meta/'+k).set(v)).catch(()=>{meta={...meta,[k]:o};draw();toast(FAIL)});return chain}
+function take(s){const m=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));
+ for(const id of pend.keys()){if(all.has(id))m.set(id,all.get(id));else m.delete(id)}
+ for(const p of m.values())if(!known(p.status))p.status='fikir';all=m;ready=true;bg();
+ if($('dlg').open&&mode==='view'&&open){const a=document.activeElement?.id;if($('n-task')?.value||$('n-date')?.value||/^n-/.test(a||''))return;const y=$('dlg').scrollTop,o=$('sheet').querySelector('details')?.open;sheet();if(o&&$('sheet').querySelector('details'))$('sheet').querySelector('details').open=true;$('dlg').scrollTop=y;if(a&&$(a))$(a).focus({preventScroll:true})}}
+const re=id=>{const y=$('dlg').scrollTop;sheet();$('dlg').scrollTop=y;$(id)?.focus({preventScroll:true})};
+
+/* yayın ve dergi bağlantıları: DOI, yoksa yayının sayfası, o da yoksa Google Akademik araması */
+const web=u=>/^https?:\/\/[^\s"<>]+$/.test(u||'')?u:'';
+const href=p=>/^10\.\S+$/.test(p.d||'')?'https://doi.org/'+encodeURI(p.d):web(p.u)||'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p.t+'"');
+const A=(u,h)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${h}</a>`,lnk=p=>A(href(p),esc(p.t));
+const SI=p=>meta.dergi?.[p?.s0]||null;
+const jurl=p=>{const i=SI(p);return i?web(i.u)||(i.is?.[0]?'https://portal.issn.org/resource/ISSN/'+i.is[0]:''):''};
+const jl=p=>p.j?jurl(p)?A(jurl(p),esc(p.j)):esc(p.j):'';
+/* indeks: SCI grubu TÜBİTAK UBYT listesinden (sci.txt), TR Dizin OpenAlex'ten */
+let sci=null;
+async function sciLoad(){if(sci)return;try{const r=await fetch('sci.txt');if(!r.ok)return;const t=await r.text(),[y,a,b]=t.trim().split('\n'),un=x=>{let n=0;return new Set((x||'').split(',').filter(Boolean).map(d=>n+=parseInt(d,36)))};if(!/^20\d\d$/.test(y))return;sci={y,s:un(a),h:un(b)};bg()}catch(e){}}
+/* kullanıcının kendi indirdiği dergi listeleri: yalnızca bu cihazda, meta.liste içinde ISSN olarak durur */
+const LS={scie:'SCI-E',ssci:'SSCI',ahci:'AHCI',esci:'ESCI'},ISS=/^\d{4}-?\d{3}[\dX]$/i,num=x=>+(x=x.replace('-','')).slice(0,7);
+const enc=S=>{let p=0;return[...S].sort((a,b)=>a-b).map(n=>{const d=(n-p).toString(36);p=n;return d}).join(',')},dec=x=>{let n=0;return new Set(String(x||'').split(',').filter(Boolean).map(d=>n+=parseInt(d,36)))};
+/* Wikidata (CC0) dizin kayıtları: S Scopus, E ESCI, C SCI-E, O SSCI, H AHCI */
+const WD={Q371467:'S',Q22908122:'E',Q104047209:'C',Q1090953:'O',Q713927:'H'},WN={S:'Scopus',E:'ESCI',C:'SCI-E',O:'SSCI',H:'AHCI'};
+/* Q değerleri: dergilerin veya yayınevlerinin kendi sayfalarında açıkça yazdığı değerler (en yüksek kategori). Yalnızca yazılan yayın yılı için kullanılır. */
+const QL=[{y:2026,n:'MDPI sayfası',u:'https://www.mdpi.com/about/journals/wos',q:{"2075-1729":"1","2077-0383":"1","1648-9144":"1","2227-9032":"1","2072-6643":"1","2227-9067":"1","2076-328X":"1","2079-7737":"1","2075-4418":"1","2304-8158":"1","2076-3921":"1","2227-7390":"1","2076-3417":"2","1424-8220":"2","2306-5354":"2","2076-3425":"2","2227-9059":"2","2071-1050":"2","2073-8994":"2","2218-1989":"2","2073-4425":"2","2079-9292":"2"}},{y:2026,n:'Human Kinetics sayfası',u:'https://journals.humankinetics.com/view/journals/ijspp/ijspp-overview.xml',q:{"1555-0265":"1","1555-0273":"1"}}];
+const qOf=(p,y)=>{for(const L of QL)if(L.y===+y)for(const i of arr(SI(p)?.is))if(L.q[i])return{q:L.q[i],n:L.n,u:L.u};return null};
+const qAll=p=>{const j=JR(p.j)||{};return{...(j.q?{[j.qy??2026]:j.q}:{}),...j.qs}};
+const qMem=(p,y)=>qAll(p)[y]||'';
+/* yeni yılda önceki yılın değeri öneri olarak gelir, onaysız puana girmez */
+const qPrev=(p,y)=>{const M=qAll(p);for(const L of QL)for(const i of arr(SI(p)?.is))if(L.q[i])M[L.y]??=L.q[i];const k=Object.keys(M).map(Number).filter(k=>k<y&&k>=y-2).sort((a,b)=>b-a)[0];return k&&M[k]!=='A'?{q:M[k],y:k}:null};
+let lc={};const has=(k,N)=>{const v=meta.liste?.[k]?.d;if(!v)return false;if(lc[k]?.v!==v)lc[k]={v,s:dec(v)};return N.some(n=>lc[k].s.has(n))};
+const ALAN=()=>[0,6,9,10].includes(+(TV().g??-1));
+const sug=p=>{const i=SI(p);if(!i)return null;const N=arr(i.is).filter(x=>ISS.test(x)).map(num),L=meta.liste||{},src=k=>`yüklediğiniz ${LS[k]} listesi`;
+ for(const k of['scie','ssci'])if(has(k,N))return{x:'sci',src:src(k)};if(has('ahci',N))return{x:'sci',q:'A',src:src('ahci')};
+ if(has('esci',N)&&ALAN())return{x:'alan',src:src('esci')};
+ const E=has('esci',N),full=L.scie&&L.ssci&&L.ahci,w=i.x||'',ws=k=>`Wikidata, ${WN[k]} kaydı`;
+ if(sci&&!E&&!full){if(N.some(n=>sci.s.has(n)))return{x:'sci',src:`TÜBİTAK ${sci.y} listesi`};if(N.some(n=>sci.h.has(n)))return{x:'sci',q:'A',src:`TÜBİTAK ${sci.y} listesi`}}
+ const b=w.includes('S')?'S':w.includes('E')?'E':'';if(b&&ALAN())return{x:'alan',src:ws(b)};
+ return i.tr?{x:'tr',src:'TR Dizin kaydı'}:E?{x:'ulus',src:src('esci')}:b?{x:'ulus',src:ws(b)}:null};
+async function listImport(F){const add={},bad=[];for(const f of F){try{const t=(await f.text()).replace(/^\ufeff/,'');
+  if(/^\s*\{/.test(t)){const x=JSON.parse(t);if(x.app!=='proje-panosu-dergi'||!obj(x.liste))throw 0;for(const k in LS){const v=x.liste[k];if(v&&/^[0-9a-z,]+$/.test(v.d||''))add[k]={d:v.d,n:+v.n||0,f:isD(v.f)?v.f:'',at:today()}}continue}
+  const R=parseCsv(t),H=arr(R[0]).map(h=>h.trim().toLowerCase()),a=H.indexOf('issn'),b=H.indexOf('eissn');
+  if(a<0&&b<0){bad.push(H.includes('full title')?'JCR dosyasında ISSN ve Q sütunu yok':f.name+' dosyasında ISSN sütunu yok');continue}
+  const m=f.name.match(/\b(scie|ssci|ahci|esci)\b/i)||f.name.replace(/[_\W]+/g,' ').match(/\b(scie|ssci|ahci|esci)\b/i);if(!m){bad.push(f.name+' adında indeks adı (ESCI, SCIE, SSCI, AHCI) yok');continue}
+  const S=new Set();let n=0;for(const x of R.slice(1)){const I=[x[a],x[b]].map(v=>String(v||'').trim()).filter(v=>ISS.test(v));if(I.length)n++;I.forEach(v=>S.add(num(v)))}
+  if(!n)throw 0;add[m[1].toLowerCase()]={d:enc(S),n,at:today()}}catch(e){bad.push(f.name+' okunamadı')}}
+ const K=Object.keys(add);if(K.length)await saveMeta('liste',{...meta.liste,...add});toast([K.length?`${K.map(k=>LS[k]).join(', ')} listesi yüklendi.`:'',bad.length?bad.join('. ')+'.':''].filter(Boolean).join(' '))}
+const listCard=()=>{const L=meta.liste||{},K=Object.keys(LS).filter(k=>L[k]);return`<section class="card"><details data-o="lis"><summary>Kendi dergi listenizi ekleyin (isteğe bağlı)</summary><div style="display:grid;gap:12px">${K.length?`<div>${K.map(k=>`<p><b>${LS[k]}</b>: ${L[k].n.toLocaleString('en-GB')} dergi <small>(${fmt(L[k].at)} yüklendi)</small></p>`).join('')}</div>`:'<p class="soft">Dergilerin çoğu kendiliğinden tanınır. Tanınmayan ESCI dergileri için Clarivate’ten indirdiğiniz listeyi burada seçebilirsiniz.</p>'}
+ <label class="soft">${K.length?'Yeni liste seç':'Liste dosyası seç'} (CSV, birden çok olabilir)<input id="tv-list" data-v="list" type="file" multiple accept=".csv,.json,text/csv,application/json"></label>
+ <small>${A('https://mjl.clarivate.com/collection-list-downloads','Clarivate indirme sayfası')}, ücretsiz hesap ister. Listeler yalnızca bu cihazda kalır.</small>
+ ${K.length?'<div class="acts"><button class="line del" data-v="listdel">Listeleri kaldır</button></div>':''}</div></details></section>`};
+async function dergi(L){const ids=[...new Set(L.map(x=>x.s0).filter(x=>/^S\d+$/.test(x||'')))].filter(x=>{const a=meta.dergi?.[x];return!a?.wd||!isD(a.at)||-days(a.at)>60});if(!ids.length)return;const D={};
+ for(let i=0;i<ids.length;i+=50){const r=await get(`sources?filter=openalex:${ids.slice(i,i+50).join('|')}&per-page=100&select=id,issn,listed_in,homepage_url`);for(const s of r.results)D[wid(s.id)]={at:today(),wd:0,is:arr(s.issn),u:web(s.homepage_url),...(arr(s.listed_in).includes('tr-dizin')?{tr:1}:{})}}
+ if(0)try{const E=Object.values(D),all=[...new Set(E.flatMap(x=>x.is))].filter(x=>ISS.test(x)),T=new Map();
+  for(let i=0;i<all.length;i+=80){const q=`SELECT ?i ?x WHERE{VALUES ?i{${all.slice(i,i+80).map(x=>`"${x}"`).join(' ')}} VALUES ?x{${Object.keys(WD).map(x=>'wd:'+x).join(' ')}} ?j wdt:P236 ?i;p:P8875 ?s. ?s ps:P8875 ?x. FILTER NOT EXISTS{?s pq:P582 ?e}}`,r=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q));if(!r.ok)throw r.status;
+   for(const b of (await r.json()).results.bindings){const k=b.i.value,v=WD[b.x.value.split('/').pop()];if(v)T.set(k,(T.get(k)||'')+v)}}
+  for(const e of E){e.wd=1;const f=[...new Set(e.is.map(x=>T.get(x)||'').join(''))].join('');if(f)e.x=f}}catch(e){}
+ await saveMeta('dergi',{...meta.dergi,...D})}
+let wdt=false;const wdFill=()=>{if(wdt||navigator.onLine===false||!Object.values(meta.dergi||{}).some(x=>!x.wd))return;wdt=true;dergi(Object.keys(meta.dergi).filter(k=>!meta.dergi[k].wd).map(s0=>({s0}))).catch(()=>{})};
+/* yenilikler: haftalık yenilemede bir önceki kayıtla karşılaştırılır; hepsi bu cihazda kalır */
+const news=()=>arr(meta.haber?.list),unread=()=>news().filter(x=>!x.ok).length;
+const addNews=L=>{if(!L.length)return;const h=new Set(news().map(x=>x.i)),N=L.filter(x=>!h.has(x.i)).map(x=>({...x,at:today()}));if(N.length)return saveMeta('haber',{...meta.haber,list:[...N,...news()].slice(0,200)})};
+function newPubs(o,v){if(!(o?.v>=2)||!arr(o.list).length)return[];const W=new Set(o.list.flatMap(p=>arr(p.w))),T=new Set(o.list.map(p=>nk(p.t))),L=v.list.filter(p=>pk(p)!=='diger'&&!p.w.some(w=>W.has(w))&&!T.has(nk(p.t))).map(p=>({i:'y'+p.w[0],k:'yayin',t:p.t,j:p.j,d:p.d||'',u:p.u||''}));
+ if(v.h>(o.h||0)&&o.h)L.push({i:'h'+v.h,k:'h',t:`Your h-index is now ${v.h}`});for(const n of[50,100,250,500,750,1000,1500,2000,3000,5000,10000])if(o.cites<n&&v.cites>=n&&o.cites)L.push({i:'c'+n,k:'h',t:`You passed ${n.toLocaleString('en-GB')} citations`});return L}
+const paintBell=()=>{const n=unread(),b=$('belln');b.hidden=!n;b.textContent=n>99?'99+':n;$('bell').setAttribute('aria-label',n?`What’s new, ${n} new`:'What’s new');for(const[i,k]of[['bell','yenilik'],['gear','ayarlar']])sec===k?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');try{n?navigator.setAppBadge?.(n)?.catch?.(()=>{}):navigator.clearAppBadge?.()?.catch?.(()=>{})}catch(e){}};
+const newsLi=x=>`<li style="padding:14px 16px">${x.k==='h'?`<strong>${esc(x.t)}</strong>`:`<small>${x.k==='atif'?'Citation':'Paper'}${x.ok?'':' <span class="tag yeni" style="margin:0 0 0 6px">New</span>'}</small><br><strong style="font-weight:500;overflow-wrap:anywhere">${lnk(x)}</strong>${x.j?`<br><small>${esc(x.j)}</small>`:''}${arr(x.of).length?`<br><small>Cites: ${x.of.map(esc).join('; ')}</small>`:''}`}<br><small>${fmt(x.at)}</small></li>`;
+const newsCard=()=>{const L=news().filter(x=>!x.ok),a=L.filter(x=>x.k==='atif').length,y=L.filter(x=>x.k==='yayin').length;return L.length?`<section class="card"><h2>${[a&&a+' new citation'+(a===1?'':'s'),y&&y+' new paper'+(y===1?'':'s')].filter(Boolean).join(', ')||'A new milestone'}</h2><ul class="list">${L.slice(0,3).map(newsLi).join('')}</ul><div class="acts" style="margin-top:4px"><button class="btn" data-v="news">${L.length>3?'See all':'Open what’s new'}</button><button class="line" data-v="seen">Got it</button></div></section>`:''};
+async function weekly(g=7){const N=new Date().getFullYear();for(const y of[N,N-1]){const c=TV().cit?.[y];if(pubs.openalex?.aid&&navigator.onLine!==false&&(!(c?.v>=2)||!isD(c.at)||-days(c.at)>=g))await cites(y,true)}}
+async function check(g=1){const o=S().orcid,at=pubs.openalex?.at,n0=pubs.openalex?.cites;if(o&&navigator.onLine!==false&&(!isD(at)||-days(at)>=g||!(pubs.openalex.v>=2)))await orcid(o,true);auto();await weekly(pubs.openalex?.cites!==n0?0:7)}
+/* telefona bildirim, uygulama kapalıyken günde bir denetim. Chrome ve Edge: telefonun kendi arka plan görevi, sunucu yok. iPhone: küçük bir sunucu (davet koduyla), sunucuda OpenAlex yazar numarası ve cihazın bildirim adresi durur. */
+const note=()=>{if(!meta.bildirim?.on||!window.caches)return;const o=pubs.openalex||{},id=S().orcid||'';caches.open('veri').then(async c=>{const e=await c.match('veri.json').then(r=>r?.json()).catch(()=>0),mx=(k,v)=>v==null?null:e?.orcid===id?Math.max(e[k]||0,v):v;return c.put('veri.json',new Response(JSON.stringify({lang:LANG,orcid:id,hafta:e?.hafta||'',c:mx('c',o.cites),y:mx('y',o.wc),d:[...all.values()].filter(p=>p.status==='devam'||p.status==='fikir').flatMap(dates).map(x=>({d:x.d,t:x.p.name+': '+x.t})).sort((a,b)=>a.d<b.d?-1:1).slice(0,60)})))}).catch(()=>{})};
+const PUSH='';
+const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const b64=x=>{const b=atob(x.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const srv=(u,b)=>fetch(PUSH+u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(async r=>{if(!r.ok)throw r.status;return r.json()});
+const canSync=()=>'serviceWorker'in navigator&&'PeriodicSyncManager'in window&&'Notification'in window;
+const saat9=pzt=>{const d=new Date(),n=Date.now();d.setHours(9,0,0,0);if(pzt)d.setDate(d.getDate()+(8-d.getDay())%7);if(+d<=n)d.setDate(d.getDate()+(pzt?7:1));return+d};
+async function pushOn(){const kod=$('davet')?.value.trim();if(!canSync()&&!kod)return toast('Enter the invite code.');
+ try{const izin=await Notification.requestPermission();if(izin!=='granted')return toast('Notifications were not allowed. You can allow them in your phone’s settings.');const g=await navigator.serviceWorker.ready;
+  if(canSync()){try{await g.periodicSync.register('gunluk',{minInterval:20*36e5})}catch(e){return toast('Add the app to your Home screen first, then open it from there and try again.')}}
+  else{const k=await srv('/anahtar'),a=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});await srv('/ac',{endpoint:a.endpoint,aid:pubs.openalex.aid,ilk:saat9(),pzt:saat9(true),kod})}
+  await saveMeta('bildirim',{on:true,at:today()});note();await g.showNotification('Notifications are on',{body:'We will let you know when a new citation or paper is found.',icon:'icon-192.png',tag:'yenilik'});toast('Notifications are on.')}
+ catch(e){toast(e===403?'The invite code is not valid.':'Could not turn on notifications. Check your connection and try again.')}}
+async function pushOff(){try{const g=await navigator.serviceWorker.ready,a=await g.pushManager?.getSubscription();if(g.periodicSync)await g.periodicSync.unregister('gunluk').catch(()=>{});if(a){await srv('/kapat',{endpoint:a.endpoint});await a.unsubscribe()}await saveMeta('bildirim',{on:false});caches.delete('veri').catch(()=>{});toast('Notifications are off.')}catch(e){toast('Could not turn off notifications. Check your connection and try again.')}}
+const remUrl=()=>{const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));const a=iso(d).replace(/-/g,'');return'https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text='+encodeURIComponent('Check new citations and papers')+'&amp;details='+encodeURIComponent('Argamak PYS: '+location.origin+location.pathname+'#yenilik')+`&amp;dates=${a}T090000/${a}T091000&amp;recur=`+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=MO')};
+const calCard=()=>`<section class="card"><h3>Weekly reminder</h3><p class="soft">Adds a reminder to your Google Calendar every Monday at 09:00, with a link to this page.</p><div><a class="line" style="display:inline-grid;place-items:center;text-decoration:none" href="${remUrl()}" target="_blank" rel="noopener">Add to Google Calendar</a></div></section>`;
+const pushCard=()=>{const T='<section class="card"><h3>Phone notifications</h3>',s=canSync(),on=meta.bildirim?.on;
+ if(on)return T+'<p class="soft">On. New citations and papers are checked once a day, even when the app is closed. You get a notification if there are any, plus a weekly reminder of that week’s dates.</p><div><button class="line" data-v="poff">Turn off notifications</button></div></section>';
+ if(s)return T+'<p>While the app is closed, your phone checks for new citations and papers once a day and shows a notification if there are any. Your phone does the check and nothing is stored on a server. The browser decides the time, so some days may be skipped.</p><div><button class="btn" data-v="pon">Turn on notifications</button></div></section>'+calCard();
+ if(!PUSH)return calCard();
+ return T+(!canPush()?`<p class="soft">${IOS&&!installed()?'On iPhone, add the app to your Home Screen and open it from there to get notifications (iOS 16.4 or later).':'This browser does not support notifications.'}</p>`:'<p>Notifications on iPhone are in testing and need an invite code. New citations and papers are checked once a day while the app is closed. For this, your OpenAlex author number and this device’s push address are stored on a server abroad (Cloudflare). Your projects and notes are not sent. Turning notifications off deletes your record.</p><label class="soft">Invite code<input id="davet" autocomplete="off" autocapitalize="none"></label><div><button class="btn" data-v="pon">Agree and turn on notifications</button></div>')+'</section>'+calCard()};
+/* akademik teşvik: Yönetmelik (RG 27/6/2018-30461; değişiklik 17/1/2020-31011), Tablo 1-4. Oran sırası A1, A2, A3, A4 */
+const GRP=[['Eğitim Bilimleri',0],['Fen Bilimleri ve Matematik',0],['Filoloji',1],['Güzel Sanatlar',3],['Hukuk',1],['İlahiyat',1],['Mimarlık, Planlama ve Tasarım',2],['Mühendislik',0],['Sağlık Bilimleri',0],['Sosyal, Beşerî ve İdari Bilimler',1],['Spor Bilimleri',1],['Ziraat, Orman ve Su Ürünleri',0]];
+const TYP={yayin:['Yayın',30],atif:['Atıf',30],teblig:['Tebliğ',20],proje:['Proje',20],arastirma:['Araştırma',15],patent:['Patent',30],odul:['Ödül',20],tasarim:['Tasarım',15],sergi:['Sergi',15]};
+const h4=a=>[a,a,a,a],o4=a=>[null,null,null,a];
+const RL={
+sci:['yayin','SCI-E, SSCI veya AHCI dergisinde araştırma makalesi',[60,80,60,80],'kp'],scid:['yayin','SCI-E, SSCI veya AHCI dergisinde derleme, editöre mektup, vaka takdimi veya kısa makale',[30,40,30,40],'kp'],
+alan:['yayin','Alan endeksindeki dergide makale',[20,25,20,25],'k','Alanınız için ÜAK’ın doçentlik ölçütlerinde sayılan endeksler geçerlidir. Alan endeksi tanımlanmamış temel alanlar bu satırı kullanamaz.'],ulus:['yayin','Diğer uluslararası hakemli dergide makale',[15,20,15,20],'k','Dergi en az beş yıldır yılda en az bir sayı çıkarıyor olmalı.'],tr:['yayin','TR Dizin dergisinde makale',[15,20,15,20],'k'],
+kint:['yayin','Tanınmış uluslararası yayınevinde özgün bilimsel kitap',h4(100),'k'],kintb:['yayin','Tanınmış uluslararası yayınevinde kitap bölümü',h4(25),'k','Aynı kitapta en çok iki bölüm sayılır.'],kinte:['yayin','Tanınmış uluslararası yayınevinde kitap editörlüğü',h4(60),'k'],kul:['yayin','Ulusal yayınevinde özgün bilimsel kitap',h4(50),'k'],kulb:['yayin','Ulusal yayınevinde kitap bölümü',h4(15),'k','Aynı kitapta en çok iki bölüm sayılır.'],
+esci:['yayin','Dergi editörlüğü: SCI-E, SSCI veya AHCI',h4(25),'e'],ealan:['yayin','Dergi editörlüğü: alan endeksi',h4(15),'e'],eulus:['yayin','Dergi editörlüğü: diğer uluslararası',h4(10),'e'],etr:['yayin','Dergi editörlüğü: TR Dizin',h4(10),'e'],
+s1:['yayin','Uluslararası, performansa dayalı kişisel ses veya görüntü kaydı',o4(20),''],s2:['yayin','Uluslararası, performansa dayalı karma ses veya görüntü kaydı',o4(10),''],s3:['yayin','Ulusal, performansa dayalı kişisel ses veya görüntü kaydı',o4(10),''],
+csci:['atif','SCI-E, SSCI veya AHCI dergisindeki makalede atıf',[4,6,4,6],'c'],calan:['atif','Alan endeksindeki dergide atıf',[1.5,3,1.5,3],'c'],culus:['atif','Diğer uluslararası hakemli dergide atıf',[1,2,1,2],'c'],ctr:['atif','TR Dizin dergisinde atıf',[1,2,1,2],'c'],ckint:['atif','Tanınmış uluslararası yayınevinin kitabında atıf',[4,8,4,8],'c'],ckul:['atif','Ulusal yayınevinin kitabında atıf',[2,4,2,4],'c'],cs1:['atif','Güzel sanat eserine uluslararası atıf',o4(8),'c'],cs2:['atif','Güzel sanat eserine ulusal atıf',o4(4),'c'],
+teblig:['teblig','Uluslararası hakemli kongrede sözlü sunulan, tam metni yayımlanan tebliğ',h4(15),'k','Özet bildiri sayılmaz. Kongrede Türkiye dışından en az beş ülkeden konuşmacı bulunmalı ve tebliğlerin yarısından fazlası yurt dışından olmalı.'],
+p1:['proje','TÜBİTAK 1001, 1003, 1004, 1007, 1505, 2244, 3501, SAYEM, COST, ikili iş birliği',h4(80),'r'],p2:['proje','TÜBİTAK 1005, 3001',h4(70),'r'],p3:['proje','H2020 projesi',h4(100),'r'],p4:['proje','Diğer uluslararası destekli Ar-Ge projesi (en az 9 ay)',h4(40),'r'],p5:['proje','Diğer ulusal destekli Ar-Ge projesi (en az 9 ay)',h4(20),'r','Üniversite destekli projeler (BAP) sayılmaz. TÜBİTAK 1002 yönetmelikte adıyla geçmez; kararı komisyon verir.'],
+a1:['arastirma','Yurt dışında araştırma',h4(15),'m'],a2:['arastirma','Yurt içinde, kurum dışında araştırma',h4(10),'m'],
+pt1:['patent','Uluslararası patent',h4(100),'k'],pt2:['patent','Ulusal patent (incelemeli)',h4(60),'k','İncelemesiz verilen patent sayılmaz. Faydalı model yönetmelikte yer almaz.'],
+o1:['odul','YÖK Yılın Doktora Tezi Ödülü',h4(100),'d'],o2:['odul','TÜBİTAK Bilim Ödülü',h4(100),'d'],o3:['odul','TÜBA Akademi Ödülü',h4(100),'d'],o4:['odul','Yurt dışında sürekli verilen bilim ödülü',h4(40),'d'],o5:['odul','Yurt içinde sürekli verilen bilim ödülü',h4(20),'d','Bildiri, hakemlik ve kendi üniversitenizin verdiği ödüller sayılmaz.'],o6:['odul','Uluslararası jürili güzel sanat derece ödülü',o4(40),'d'],o7:['odul','Ulusal jürili güzel sanat derece ödülü',o4(20),'d'],o8:['odul','Planlama, mimarlık veya tasarım yarışması derece ödülü',[null,null,20,null],'d'],
+t1:['tasarim','Uygulanmış veya ticarileşmiş tasarım (endüstriyel, çevresel, grafik, sahne, moda, çalgı)',h4(15),'d'],
+g1:['sergi','Yurt dışında kişisel etkinlik',o4(30),''],g2:['sergi','Yurt içinde kişisel etkinlik',o4(15),''],g3:['sergi','Yurt dışında karma etkinlik',o4(15),''],g4:['sergi','Yurt içinde karma etkinlik',o4(8),'']};
+const QS={1:['Q1',1],2:['Q2',.8],3:['Q3',.5],4:['Q4',.25],A:['AHCI dergisi',.5],0:['Q değeri belirlenmemiş',.25]};
+const IX=[['sci','SCI-E, SSCI, AHCI'],['alan','Alan endeksi'],['ulus','Diğer uluslararası hakemli'],['tr','TR Dizin'],['kint','Uluslararası yayınevi kitabı'],['kul','Ulusal yayınevi kitabı'],['yok','Hiçbiri, puana katma']];
+const opened=new Set(['cit']),wid=u=>String(u||'').split('/').pop();
+let tm='own',cbusy=false,ty=(d=>d.getMonth()<2?d.getFullYear()-1:d.getFullYear())(new Date());
+const TV=()=>meta.tesvik||{},setT=x=>saveMeta('tesvik',{...TV(),...x});
+const fi=b=>(b==='calc'?TV().cg??TV().g:TV().g)??-1,gi=b=>GRP[fi(b)]?.[1]??-1;
+const nf=(x,d=2)=>x.toLocaleString('en-GB',{minimumFractionDigits:d===2?2:0,maximumFractionDigits:d});
+const kf=n=>[0,1,.8,.6,.45][n]??1/n,int=(v,a,b)=>{const n=Math.floor(+v);return n>=a&&n<=b?n:0};
+/* bir faaliyetin oranı (%) ve puanı; eksik bilgi varsa miss */
+function score(x,g){const R=RL[x.r];if(!R)return{miss:'Faaliyet türünü seçin'};if(g<0)return{miss:'Önce bilim alanınızı seçin'};let o=R[2][g];if(o==null)return{miss:'Bu satır alanınızda geçerli değil'};
+ const f=R[3],h=['%'+nf(o,2).replace(/,00$/,'')],n=int(x.n,1,9999);
+ if(f.includes('k')||f==='d'){if(!n)return{miss:'Kişi sayısını yazın'};const k=f==='d'?1/n:kf(n);if(n>1){o*=k;h.push(`${nf(k,3)} (${n} kişi)`)}}
+ if(f.includes('p')){const q=QS[x.q];if(!q)return{miss:'Q değerini seçin'};o*=q[1];h.push(`${nf(q[1],2)} (${q[0]})`)}
+ if(f==='r'){const v=x.rol==='a'?.5:1;o*=v;h.push(v===1?'1 (yürütücü)':'0,5 (araştırmacı)')}
+ if(f==='m'){const m=int(x.ay,4,12);if(!m)return{miss:'Süreyi yazın (en az 4 ay)'};o*=m;h.push(m+' ay')}
+ if(f==='c'){const c=int(x.c,1,9999);if(!c)return{miss:'Atıf sayısını yazın'};o*=c;h.push(c+' atıf')}
+ const M=TYP[R[0]][1];return{ty:R[0],o,pt:o*M/100,how:`${h.join(' × ')} × ${M} puan`}}
+/* tür tavanları ve tek editörlük kuralıyla toplam */
+function total(L,g){const T={};let wait=0,ed=0,dup=0;for(const x of L){const s=score(x,g);if(s.miss){wait++;continue}if(RL[x.r][3]==='e'){if(ed)dup++;ed=Math.max(ed,s.pt);continue}T[s.ty]=(T[s.ty]||0)+s.pt}
+ if(ed)T.yayin=(T.yayin||0)+ed;const R=Object.keys(TYP).filter(k=>T[k]).map(k=>[k,T[k],Math.min(T[k],TYP[k][1])]);return{R,sum:Math.min(100,R.reduce((a,r)=>a+r[2],0)),wait,dup}}
+const jk=j=>nk(j).slice(0,120),JR=j=>obj(TV().jr)&&TV().jr[jk(j)]||null;
+const pkey=p=>p.d?low(p.d):nk(p.t).slice(0,160);
+const items=()=>arr(TV().items),calcL=()=>arr(TV().calc);
+const citOf=y=>arr(TV().cit?.[y]?.list);
+const citOn=c=>TV().cx?.[c.i]??(!c.s&&!!c.m&&/^(article|review|letter|book|book-chapter)$/.test(c.k)&&c.st!=='repository');
+const jkey=c=>c.j?jk(c.j):'i'+c.i;
+const citIx=c=>TV().jr?.[jkey(c)]?.x??(/^(article|review|letter)$/.test(c.k)?sug(c)?.x:'')??'';
+const citItems=y=>citOf(y).filter(c=>citOn(c)&&citIx(c)!=='yok').map(c=>({r:citIx(c)?'c'+citIx(c):'',c:c.m||c.n||1}));
+const mine=y=>[...items().filter(x=>+x.y===y),...citItems(y)];
+const inT=p=>items().find(x=>x.key===pkey(p));
+const tvBtn=p=>inT(p)?`<button class="line" id="tb-${esc(pkey(p))}" data-v="edit" data-x="${esc(inT(p).id)}">✓ Teşvikte (${esc(inT(p).y)})</button>`:`<button class="line" id="tb-${esc(pkey(p))}" data-v="pub" data-x="${esc(pkey(p))}">Teşvike ekle</button>`;
+const grpSel=b=>`<label class="soft">Bilim alanı<select id="tv-g" data-v="grp"><option value="">Seçin</option>${GRP.map((x,i)=>`<option value="${i}"${i===fi(b)?' selected':''}>${x[0]}</option>`).join('')}</select></label>`;
+const board=(T,g)=>`${figs([[nf(T.sum),'puan (en çok 100)']])}<p>${g<0?'Hesap için bilim alanınızı seçin.':T.sum>=30?'Ödeme için gereken 30 puan sınırının üzerinde.':`Ödeme için en az 30 puan gerekir, ${nf(30-T.sum)} puan eksik.`}</p>
+ ${T.R.length?`<div class="tv">${T.R.map(([k,a,c])=>`<span>${TYP[k][0]}</span><b>${nf(c)} / ${TYP[k][1]}</b><i><u style="width:${c/TYP[k][1]*100}%"></u></i>${a>c+.005?`<small style="grid-column:1/-1;margin:-6px 0 8px">Toplam ${nf(a)} puan, tavan ${TYP[k][1]}.</small>`:''}`).join('')}</div>`:''}${T.dup?'<small>Dergi editörlüğünden yalnızca en yükseği sayıldı.</small>':''}`;
+const tvItem=(x,g)=>{const s=score(x,g);return`<li><button class="row pt" data-v="edit" data-x="${esc(x.id)}"><span><strong>${esc(x.t||RL[x.r]?.[1]||'Faaliyet')}</strong><small>${esc([x.t&&RL[x.r]?.[1],x.j].filter(Boolean).join(' · '))}</small>${s.miss?`<span class="tag risk">${s.miss}</span>`:`<small>${s.how}</small>`}</span><b>${s.miss?'–':nf(s.pt)}</b></button></li>`};
+const tvList=(L,g)=>Object.keys(TYP).concat('').map(k=>{const M=L.filter(x=>(RL[x.r]?.[0]||'')===k);return M.length?`<h3>${k?TYP[k][0]:'Türü seçilmeyenler'}</h3><ul class="list">${M.map(x=>tvItem(x,g)).join('')}</ul>`:''}).join('');
+const RULES=`<section class="card"><details data-o="rul"><summary>Hesap hangi kurallara dayanıyor?</summary><div style="display:grid;gap:10px">
+<p>Akademik Teşvik Ödeneği Yönetmeliği, Tablo 1–4 (Resmî Gazete 27.06.2018, sayı 30461; değişiklik 17.01.2020, sayı 31011). Kurallar en son 28 Aralık 2026’da kontrol edildi.</p>
+<p>Faaliyetin oranı kişi sayısı, Q değeri veya proje rolüyle çarpılır, sonra türün puanına uygulanır. Hiçbir tür kendi tavanını, toplam da 100’ü geçemez.</p>
+<p>Q değeri: Makalenin yayımlandığı yıl için Web of Science’ın en son açıkladığı çeyreklik kullanılır. Bazı dergilerde değer, yayınevinin kendi sayfasından hazır gelir ve derginin en yüksek kategorisini gösterir. Diğerlerinde siz seçersiniz, uygulama o yıl için hatırlar.</p>
+<p>Atıf: Öz atıflar sayılmaz. Bir yayın aynı eserinize birkaç kez atıf yapsa da tek atıf sayılır. Yalnızca Devlet üniversitesinde ürettiğiniz eserlere yapılan atıflar geçerlidir.</p>
+<p>İndeks: SCI-E, SSCI ve AHCI bilgisi TÜBİTAK’ın 2026 UBYT dergi listesinden, TR Dizin bilgisi OpenAlex’ten, Scopus ve ESCI bilgisi Wikidata’dan kendiliğinden gelir. Scopus ve ESCI dergileri Spor, Eğitim, Sosyal Bilimler ve Mimarlık alanlarında alan endeksi, diğer alanlarda uluslararası hakemli sayılır. Clarivate listelerini yüklerseniz önce onlara bakılır. Boş kalan dergileri kontrol edin. Yanlışsa listeden değiştirin, seçiminizin üzerine yazılmaz. Kontrol için: <a href="https://mjl.clarivate.com/search-results" target="_blank" rel="noopener">Web of Science dergi listesi</a>, <a href="https://search.trdizin.gov.tr/" target="_blank" rel="noopener">TR Dizin</a>.</p>
+<p class="soft">Bu bir ön hesaptır. Kesin puanı YÖKSİS kayıtlarınız ve belgelerinizle üniversitenizin komisyonu belirler.</p></div></details></section>`;
+function tvView(){const seg=`<div class="seg" role="group" aria-label="Hesap türü"><button class="line" id="tm-own" data-v="mode" data-x="own" aria-pressed="${tm==='own'}">Benim puanım</button><button class="line" id="tm-calc" data-v="mode" data-x="calc" aria-pressed="${tm==='calc'}">Genel hesaplama</button></div>`,g=gi(tm);
+ if(tm==='calc'){const L=calcL(),T=total(L,g);return`${seg}<section class="card"><h2>Genel hesaplama</h2><p class="soft">İstediğiniz faaliyetleri ekleyip puanı deneyin. Buradakiler kendi puanınıza karışmaz.</p>${grpSel('calc')}${board(T,g)}<div class="acts"><button class="btn" data-v="new">Faaliyet ekle</button>${L.length?'<button class="line" data-v="clear">Temizle</button>':''}</div></section>${L.length?`<section class="card">${tvList(L,g)}</section>`:''}${RULES}`}
+ const N=new Date().getFullYear(),I=items().filter(x=>+x.y===ty),C=citOf(ty),T=total(mine(ty),g),cd=pubList().filter(p=>p.y===ty&&!inT(p)),A=cd.filter(p=>pk(p)!=='diger'),pj=by('basarili').filter(p=>p.kind==='destek'&&closedOf(p).startsWith(String(ty))&&!items().some(x=>x.key==='proje:'+p.id));
+ const J=new Map();for(const c of C.filter(c=>!c.s)){const k=jkey(c);J.has(k)||J.set(k,[]);J.get(k).push(c)}const G=[...J].sort((a,b)=>b[1].length-a[1].length||String(a[1][0].j).localeCompare(String(b[1][0].j),'en')),sel=C.filter(c=>!c.s&&citOn(c)),open=sel.filter(c=>!citIx(c)).length,self=C.filter(c=>c.s).length,o=pubs.openalex;
+ return`${seg}<section class="card"><h2>${ty} faaliyetleri</h2><p class="soft">${ty+1} yılı başvurusunda kullanılır.</p><div class="two"><label class="soft">Faaliyet yılı<select id="tv-y" data-v="year">${[N,N-1,N-2,N-3].map(y=>`<option${y===ty?' selected':''}>${y}</option>`).join('')}</select></label></div>${grpSel('own')}${board(T,g)}${T.wait&&g>=0?`<p class="soft">${T.wait} kaydın bilgisi eksik olduğu için puana katılmadı.</p>`:''}<div class="acts"><button class="btn" data-v="new">Elle ekle</button></div></section>
+ ${I.length?`<section class="card"><h2>Puana katılanlar</h2>${tvList(I,g)}</section>`:''}
+ <section class="card"><h2>Eklenebilecekler</h2>${A.length||pj.length?`<ul class="list" style="margin-inline:-16px">${A.map(p=>`<li style="padding:12px 16px"><strong style="font-weight:500">${lnk(p)}</strong><br><small>${[jl(p)||PKN[pk(p)],p.n?p.n+' yazar':''].filter(Boolean).join(' · ')}</small><div style="margin-top:8px">${tvBtn(p)}</div></li>`).join('')}${pj.map(p=>`<li style="padding:12px 16px"><strong style="font-weight:500">${esc(p.name)}</strong><br><small>Biten destekli proje</small><div style="margin-top:8px"><button class="line" data-v="proj" data-x="${esc(p.id)}">Teşvike ekle</button></div></li>`).join('')}</ul>`:`<p class="soft">${o?.at?`${ty} yılına ait, henüz eklenmemiş yayın yok.`:'Yayınlar sekmesinde ORCID numaranızı girerseniz yayınlarınız burada görünür.'}</p>`}<small>Listede olmayan bildiri, yayın veya projeleri Elle ekle ile girebilirsiniz.</small></section>
+ <section class="card"><h2>${ty} yılında aldığınız atıflar</h2>${TV().cit?.[ty]?`<p>${sel.length} atıf seçili${self?`, ${self} öz atıf çıkarıldı`:''}. ${open?`${open} atıf için dergi indeksi seçilmedi.`:sel.length?'Bütün indeksler seçildi.':''}</p><small>OpenAlex, ${fmt(TV().cit[ty].at)}. Her derginin indeksini bir kez seçmeniz yeterli, uygulama hatırlar. Yayın veya dergi adına dokunursanız sayfası açılır. Listede olmayan atıfları Elle ekle ile sayı olarak girin.</small>`:`<p class="soft">${o?.aid?'Eserlerinize bu yıl atıf yapan yayınlar OpenAlex’ten tek tek alınır, öz atıflar ayıklanır.':'Önce Yayınlar sekmesinde ORCID numaranızla yayınlarınızı alın.'}</p>`}
+ <div class="acts">${o?.aid?`<button class="${TV().cit?.[ty]?'line':'btn'}" data-v="cit"${cbusy?' disabled':''}>${cbusy?'Alınıyor…':TV().cit?.[ty]?'Atıfları yenile':'Atıfları al'}</button>`:''}<button class="line" data-v="newc">Atıf ekle</button></div>
+ ${G.length?`<details data-o="cit"><summary>Dergi dergi göster (${G.length})</summary><ul class="list" style="margin-inline:-16px">${G.map(([k,L])=>`<li style="padding:14px 16px;display:grid;gap:8px"><strong>${jl(L[0])||'Dergi adı yok'}</strong><select id="tj-${esc(k)}" data-v="ix" data-x="${esc(k)}" aria-label="İndeks: ${esc(L[0].j||L[0].t)}"><option value="">İndeksi seçin</option>${IX.map(([v,n])=>`<option value="${v}"${citIx(L[0])===v?' selected':''}>${n}</option>`).join('')}</select>${TV().jr?.[k]?.x==null&&citIx(L[0])?`<small>Kendiliğinden seçildi: ${sug(L[0]).src}</small>`:''}${L.map(c=>`<div class="tog"><input type="checkbox" id="tc-${esc(c.i)}" data-v="cx" data-x="${esc(c.i)}"${citOn(c)?' checked':''} aria-label="Puana kat: ${esc(c.t)}"><span style="overflow-wrap:anywhere">${lnk(c)}<br><small>${c.m>1?`${c.m} eserinize atıf`:'1 atıf'}${/^(article|review|letter)$/.test(c.k)&&c.st!=='repository'?'':` · ${{preprint:'ön baskı',dissertation:'tez',dataset:'veri',book:'kitap','book-chapter':'kitap bölümü'}[c.k]||'arşiv kaydı'}`}${c.m?'':' · makale veya kitap olmayan kaydınıza atıf'}</small></span></div>`).join('')}</li>`).join('')}</ul></details>`:''}</section>${listCard()}${RULES}`}
+/* faaliyet formu */
+const KAT={makale:['sci','scid','alan','ulus','tr'],kitap:['kint','kintb','kinte','kul','kulb'],bildiri:['teblig'],proje:['p1','p2','p3','p4','p5'],atif:['csci','calan','culus','ctr','ckint','ckul']};
+function tvOut(d){const s=score(d,gi(d.b));return s.miss?`<p class="soft">${s.miss}.</p>`:`<p><b style="font-size:26px">${nf(s.pt)} puan</b></p><small>${s.how}</small>`}
+function tvSheet(){const d=draft,pj=String(d.key||'').startsWith('proje:'),pub={...(pj?{}:pubList().find(p=>pkey(p)===d.key)),t:d.t,j:d.j},iz=SI(pub)?.is?.[0],sg=!pj&&sug(pub),qo=!pj&&d.key&&qOf(pub,d.y),g=gi(d.b),R=RL[d.r],f=R?.[3]||'',opt=k=>`<option value="${k}"${k===d.r?' selected':''}>${esc(RL[k][1])}</option>`,ok=k=>g<0||RL[k][2][g]!=null,pre=arr(KAT[d.cat]);
+ const fld=(k,l,v,x='')=>`<label>${l}<input id="tv-${k}" value="${esc(v??'')}" ${x}></label>`,num='type="number" inputmode="numeric" min="1"',isNew=!d.id;
+ $('sheet').innerHTML=`<div class="head"><h2>${isNew?(d.key?'Teşvike ekle':'Faaliyet ekle'):'Faaliyeti düzenle'}</h2><button data-a="close">Close</button></div>${d.key?`<p>${pj?esc(d.t):lnk(pub)}<br><small>${jl(pub)}</small></p>`:''}<form id="tvf">
+ <label>Faaliyet<select id="tv-r" required><option value="">Seçin</option>${pre.length?`<optgroup label="Önerilen">${pre.filter(ok).map(opt).join('')}</optgroup>`:''}${Object.keys(TYP).map(t=>{const L=Object.keys(RL).filter(k=>RL[k][0]===t&&ok(k)&&!pre.includes(k));return L.length?`<optgroup label="${TYP[t][0]}">${L.map(opt).join('')}</optgroup>`:''}).join('')}</select>${R?.[4]?`<small>${R[4]}</small>`:''}${sg&&!d.id?`<small>${sg.src}: ${IX.find(x=>x[0]===sg.x)[1]}</small>`:''}</label>${d.key&&iz&&R?.[0]!=='teblig'?`<p><small>Dergiyi kontrol edin: ${A('https://mjl.clarivate.com/search-results?issn='+iz,'Web of Science')}${sg?.x==='tr'?', '+A('https://search.trdizin.gov.tr/tr/dergi/ara?q='+iz,'TR Dizin'):''}</small></p>`:''}
+ ${d.key?'':fld('t',d.b==='calc'?'Açıklama (isteğe bağlı)':f==='c'?'Açıklama (hangi yayında, hangi esere)':'Adı',d.t,'maxlength="300"')}
+ ${d.key||d.b==='calc'||f==='c'?'':fld('j',/^[pt]/.test(d.r||'')?'Kurum veya kongre':'Dergi, yayınevi veya kurum',d.j,'maxlength="200"')}
+ ${f.includes('k')||f==='d'?fld('n',R[0]==='yayin'||R[0]==='teblig'?'Yazar sayısı':'Kişi sayısı',d.n,num+' max="9999"'):''}
+ ${f.includes('p')?`<label>Derginin Q değeri<select id="tv-q"><option value="">Seçin</option>${['1','2','3','4','A','0'].map(k=>`<option value="${k}"${String(d.q)===k?' selected':''}>${QS[k][0]}</option>`).join('')}</select><small>${d.qp?`<b>${d.qp} değeri geldi.</b> ${esc(d.y)} için değişmiş olabilir, kontrol edip onaylayın.`:qo?`Hazır değer Q${qo.q}: ${A(qo.u,qo.n)}. Yanlışsa değiştirin.`:`Bu dergi için hazır Q değeri yok. Bir kez seçin, uygulama ${esc(d.y||'bu')} yılı için hatırlar.`} ${A('https://jcr.clarivate.com/jcr/home','JCR sayfasından')} bakabilirsiniz, üniversite ağı gerekir.</small></label>`:''}
+ ${f==='r'?`<label>Projedeki rolünüz<select id="tv-rol"><option value="y">Yürütücü</option><option value="a"${d.rol==='a'?' selected':''}>Araştırmacı veya bursiyer</option></select></label>`:''}
+ ${f==='m'?fld('ay','Süre (ay)',d.ay,'type="number" inputmode="numeric" min="4" max="12"'):''}${f==='c'?fld('c','Atıf sayısı',d.c,num+' max="9999"'):''}
+ <div id="tv-out" role="status">${tvOut(d)}</div><div class="acts"><button class="btn">${isNew?'Ekle':'Kaydet'}</button>${isNew?'':'<button type="button" class="line del" data-a="tvdel">Puandan çıkar</button>'}</div></form>`}
+const tvPull=()=>{for(const k of['r','t','j','n','q','rol','ay','c'])if($('tv-'+k))draft[k]=$('tv-'+k).value};
+const tvOpen=d=>{draft={r:'',t:'',j:'',n:'',q:'',rol:'y',ay:'',c:1,...d};show(null,'tv')};
+function tvPut(d){const{b,cat,qp,...x}=d,k=b==='calc'?'calc':'items',L=arr(TV()[k]),n={...x,id:x.id||'t'+uid(),t:String(x.t||'').trim(),j:String(x.j||'').trim()},pt={[k]:x.id?L.map(i=>i.id===x.id?n:i):[...L,n]};
+ const ix={sci:'sci',scid:'sci',alan:'alan',ulus:'ulus',tr:'tr'}[n.r];if(b!=='calc'&&ix&&n.j)pt.jr={...TV().jr,[jk(n.j)]:{...JR(n.j),x:ix,...(ix==='sci'?{qs:{...qAll(n),[n.y]:n.q},q:'',qy:''}:{})}};
+ setT(pt);return n}
+function tvSave(){tvPull();const d=draft;if(!RL[d.r])return toast('Faaliyet türünü seçin.');const s=score(d,Math.max(0,gi(d.b)));if(s.miss)return toast(s.miss+'.');const b=d.b,isNew=!d.id;tvPut(d);shut();const g=gi(b);toast(`${isNew?`${b==='calc'?'Hesaba':d.y+' teşvik puanına'} eklendi`:'Kaydedildi'}${g<0?'. Puan için Teşvik sekmesinde bilim alanınızı seçin.':`: ${nf(score(d,g).pt)} puan.`}`)}
+function tvDel(d){const k=d.b==='calc'?'calc':'items',L=arr(TV()[k]);shut();setT({[k]:L.filter(x=>x.id!==d.id)});toast('Puandan çıkarıldı.',()=>setT({[k]:L}))}
+function tvPub(p){const c=pk(p),j=JR(p.j)||sug(p),dr=/review|letter/.test(p.k),r=c==='makale'&&j&&IX.slice(0,4).some(x=>x[0]===j.x)?(j.x==='sci'&&dr?'scid':j.x):'',d={b:'own',cat:c,key:pkey(p),y:p.y,t:p.t,j:p.j||'',n:p.n||'',q:qMem(p,p.y)||sug(p)?.q||qOf(p,p.y)?.q||'',r,d:p.d||'',u:p.u||'',s0:p.s0||''};
+ if(r&&!score({...d},0).miss){const n=tvPut(d),g=gi('own');return toast(`${p.y} teşvik puanına eklendi${g<0?'':`: ${nf(score(n,g).pt)} puan`}.`,()=>setT({items:items().filter(x=>x.id!==n.id)}))}
+ if(!d.q){const o=qPrev(p,p.y);if(o){d.q=o.q;d.qp=o.y}}
+ tvOpen(d)}
+function tvClick(v,x){
+ if(v==='news')go('yenilik');else if(v==='pon')pushOn();else if(v==='poff')pushOff();else if(v==='seen'){const L=news();saveMeta('haber',{...meta.haber,list:L.map(x=>({...x,ok:1}))});toast('Marked as seen.')}else if(v==='mode'){tm=x;draw()}else if(v==='new')tvOpen({b:tm,y:ty});else if(v==='newc')tvOpen({b:'own',y:ty,cat:'atif'});
+ else if(v==='clear'){const L=calcL();setT({calc:[]});toast('Hesap temizlendi.',()=>setT({calc:L}))}
+ else if(v==='edit'){const own=items().find(i=>i.id===x),i=own||calcL().find(i=>i.id===x);if(i)tvOpen({...i,b:own?'own':'calc'})}
+ else if(v==='pub'){const p=pubList().find(p=>pkey(p)===x);if(p)tvPub(p)}
+ else if(v==='proj'){const p=all.get(x);if(p)tvOpen({b:'own',y:ty,cat:'proje',key:'proje:'+x,t:p.name})}
+ else if(v==='cit')cites(ty);
+ else if(v==='listdel'){const L=meta.liste;saveMeta('liste',{});toast('Listeler kaldırıldı.',()=>saveMeta('liste',L))}}
+function tvChange(t){const v=t.dataset.v,x=t.dataset.x;if(v==='list')return t.files.length&&listImport([...t.files]);
+ if(v==='grp')setT({[tm==='calc'?'cg':'g']:t.value===''?null:+t.value});else if(v==='year'){ty=+t.value;draw();auto()}
+ else if(v==='ix')setT({jr:{...TV().jr,[x]:{...TV().jr?.[x],x:t.value}}});else if(v==='cx')setT({cx:{...TV().cx,[x]:t.checked}})}
+/* yıl içinde gelen atıflar: OpenAlex */
+async function cites(y,quiet){const o=pubs.openalex;if(cbusy||!o?.aid)return;const own=new Map();for(const p of arr(o.list))for(const w of arr(p.w))own.set(w,{k:nk(p.t),t:p.t,s:/^(makale|kitap)$/.test(pk(p))});
+ const ids=arr(o.list).filter(p=>p.c).flatMap(p=>arr(p.w)),me=S().orcid||'-';cbusy=true;bg();let msg='';
+ try{const W=new Map();for(let i=0;i<ids.length;i+=50)for(let p=1;p<=20;p++){const r=await get(`works?filter=cites:${ids.slice(i,i+50).join('|')},publication_year:${y}&per-page=100&page=${p}&select=id,title,doi,type,primary_location,authorships,referenced_works`);for(const w of arr(r.results))W.set(w.id,w);if(p*100>=r.meta.count||!r.results.length)break}
+  const seen=new Set(),L=[],of={};for(const w of W.values()){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(),h=arr(w.referenced_works).map(u=>own.get(wid(u))).filter(Boolean),k=nk(t)+(w.type==='preprint'?'p':'');if(!t||seen.has(k)||own.has(wid(w.id))&&!arr(w.authorships).length)continue;seen.add(k);const sr=w.primary_location?.source,e={i:wid(w.id),t:t.slice(0,300),j:String(sr?.display_name||'').replace(/ \(CERN.*$/,''),k:String(w.type||''),st:sr?.type||'',s0:wid(sr?.id),u:web(w.primary_location?.landing_page_url),n:new Set(h.map(x=>x.k)).size||1,m:new Set(h.filter(x=>x.s).map(x=>x.k)).size};
+   if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');if(arr(w.authorships).some(a=>String(a.author?.orcid||'').endsWith(me)||wid(a.author?.id)===o.aid))e.s=1;of[e.i]=[...new Set(h.map(x=>x.t))].slice(0,4);L.push(e)}
+  const o0=TV().cit?.[y],nw=o0?.v>=2?L.filter(c=>!c.s&&!arr(o0.list).some(x=>x.i===c.i||nk(x.t)===nk(c.t))).map(c=>({i:'a'+c.i,k:'atif',t:c.t,j:c.j,d:c.d||'',u:c.u||'',of:of[c.i]})):[];
+  cbusy=false;await setT({cit:{...TV().cit,[y]:{at:today(),v:2,list:L}}});if(nw.length)await addNews(nw);await dergi(L).catch(()=>{});const n=L.filter(c=>!c.s).length;msg=`${n} citations found in ${y}.`}
+ catch(e){msg=e===429?'OpenAlex daily limit reached. Try again tomorrow.':'Could not get your citations. Check your internet connection and try again.'}
+ cbusy=false;bg();if(!quiet)toast(msg)}
+function auto(){if(sec==='tesvik'&&tm==='own'&&navigator.onLine!==false&&!busy&&pubs.openalex?.aid&&!(TV().cit?.[ty]?.v>=2))cites(ty,true)}
+
+/* ilk açılış: kısa animasyonlu tanıtım, sonra ad ve ORCID. Bir kez kendiliğinden açılır. */
+const TSURE=[5200,6200,6200,5600],THIZ=matchMedia('(prefers-reduced-motion:reduce)');let tno=0,tnt=0,tnb=0,tnk=0;
+const TYAZI=[['Got an idea?','Write it down under In progress so it is not lost.'],['From idea to paper, step by step','Ethics, data, analysis, writing: you always see what comes next.'],['You do not add published papers','Your papers and citations arrive by themselves with your ORCID iD.'],['Do not miss new citations','The bell tells you. At the end of the year, your report is ready.']];
+const TSAHNE=[
+()=>`<div class="kt gl" style="left:9%;right:9%;top:52px;--d:.2s"><small class="soft">New project</small><b style="margin-top:6px;border-bottom:2px solid var(--fill);padding-bottom:6px;white-space:nowrap;overflow:hidden"><span style="display:inline-block;animation:yaz 1.9s .8s steps(28) both">Flexibility and jump height</span></b></div>
+ <div class="kt gl" style="left:9%;right:9%;top:176px;--d:3s"><b>Flexibility and jump height</b><span class="tag yeni">Idea</span></div>`,
+()=>`<div class="kt gl" style="left:9%;right:9%;top:84px"><b>Flexibility and jump height</b><div class="as" style="position:relative;height:22px;margin-top:4px;color:var(--hot);font-weight:500">${KINDS.arastirma[1].map((n,i)=>`<span style="position:absolute;inset:0;animation:${i<5?'adim .74s':'adson .4s'} ${(.5+i*.68).toFixed(2)}s both">${i+1}. ${n}</span>`).join('')}</div><div class="sb">${[0,1,2,3,4,5].map(i=>`<i style="--n:${i}"></i>`).join('')}</div></div>`,
+()=>`<div class="gl" style="left:5%;width:43%;top:22px"><b style="font-size:16px">In progress</b><br><span class="soft">you add these</span></div><div class="gl" style="right:5%;width:43%;top:22px;--d:.3s"><b style="font-size:16px">Papers</b><br><span class="soft">arrive via ORCID</span></div>
+ <div class="kt gl" style="left:5%;width:43%;top:84px;--d:.2s;padding:10px"><b style="font-size:14px">Flexibility and jump</b><small class="soft">Stage 4</small></div><div class="kt gl" style="left:5%;width:43%;top:166px;--d:.4s;padding:10px"><b style="font-size:14px">New thesis idea</b><small class="soft">Idea</small></div>
+ ${[['Article','12 citations'],['Article','7 citations'],['Book chapter','3 citations']].map(([a,b],i)=>`<div class="kt ds" style="right:5%;width:43%;top:${84+i*66}px;--d:${(1.4+i*.75).toFixed(2)}s;padding:9px 10px;background:var(--tint)"><b style="font-size:14px">${a}</b><small style="color:var(--hot);font-weight:700">${b}</small></div>`).join('')}`,
+()=>`<div style="left:12%;top:70px;width:84px;height:84px;color:var(--hot);transform-origin:50% 8%;animation:sal 1.3s .6s ease-in-out 2"><svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 2H4.2z"/><path d="M10 21.2h4"/></svg></div>
+ <b style="left:calc(12% + 54px);top:62px;min-width:34px;height:34px;border-radius:17px;background:var(--fill);color:var(--onfill);display:grid;place-items:center;font-size:18px;animation:pat .45s 1.1s both">3</b><div class="gl soft" style="left:8%;width:38%;top:172px;--d:1.4s;text-align:center">3 new citations</div>
+ <div class="kt gl" style="right:7%;width:44%;top:44px;height:206px;--d:2s"><b>Yearly report</b><div style="position:absolute;inset:58px 14px 14px;display:flex;align-items:end;gap:7px">${[34,48,62,100].map((h,i)=>`<i style="flex:1;height:${h}%;border-radius:4px 4px 0 0;background:${i<3?'color-mix(in srgb,var(--fill) 38%,var(--panel))':'var(--fill)'};transform-origin:bottom;animation:yuk .6s ${(2.5+i*.2).toFixed(1)}s ease-out both"></i>`).join('')}</div></div>`];
+const tnbit=()=>{clearTimeout(tnt);try{localStorage.setItem('pano-tanit','1')}catch(e){}if($('tn').open)$('tn').close()};
+function tnciz(){clearTimeout(tnt);$('tn').classList.remove('dur');const n=TSAHNE.length,son=tno>=n;
+ if(son)return tnform();const[a,b]=TYAZI[tno];
+ $('tni').innerHTML=`<div class="tb" aria-hidden="true">${TSAHNE.map((_,i)=>`<i class="${i<tno?'g':i===tno?'o':''}" style="--t:${TSURE[i]}ms"><u></u></i>`).join('')}</div><div class="tu"><button data-tn="dil">${LANG==='tr'?'English':'Türkçe'}</button><button data-tn="dur">Pause</button><button data-tn="gec">Skip</button></div><div class="sh" aria-hidden="true">${TSAHNE[tno]()}</div><div class="tn-y" role="status">${tno?'':'<div class="mk">Argamak <span>PYS · Project management for researchers</span></div>'}<h2>${a}</h2><p>${b}</p></div><div class="alt"><button class="btn" data-tn="ileri">${tno<n-1?'Next':'Let’s start'}</button></div>`;
+ $('tn').scrollTop=0;tnk=TSURE[tno];tnb=Date.now();if(!THIZ.matches)tnt=setTimeout(()=>{tno++;tnciz()},tnk)}
+function tnform(){const s=S();$('tni').innerHTML=`<form id="tnf" style="gap:16px;flex:1;align-content:start"><div class="tn-y" style="min-height:0;margin-top:12px"><h2>About you</h2><p>Used in your reports and greeting. You can leave anything blank.</p></div>
+ <label>Title<input id="tn-u" list="tn-l" maxlength="40" autocomplete="honorific-prefix" value="${esc(s.unvan||'')}"><datalist id="tn-l">${['Prof.','Assoc. Prof.','Asst. Prof.','Dr.','Lecturer','Postdoctoral researcher','Research assistant','PhD student','Master’s student'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
+ <label>Full name<input id="tn-a" maxlength="80" autocomplete="name" value="${esc(s.ad||(s.unvan?'':s.owner)||'')}"></label>
+ <label>ORCID iD<input id="tn-o" inputmode="text" placeholder="0000-0000-0000-0000" autocomplete="off" value="${esc(s.orcid||'')}"><span id="tn-h" role="alert" style="color:var(--warn)" hidden>This ORCID iD is not valid. Check the 16 digits.</span></label>
+ <p class="not">Your details stay on this device. If you enter an ORCID iD, only that number and the record numbers of your papers are sent to OpenAlex to get your papers.</p>
+ <div class="alt"><button class="btn">Start</button><button type="button" class="line" data-tn="bit">Not now</button></div></form>`;$('tn').scrollTop=0}
+function tanit(){tno=0;if(!$('tn').open)$('tn').showModal();tnciz()}
+$('tn').addEventListener('cancel',e=>{e.preventDefault();if(tno<TSAHNE.length){tno=TSAHNE.length;tnciz()}else tnbit()});
+$('tn').onclick=e=>{const b=e.target.closest('[data-tn]');if(!b)return;const k=b.dataset.tn;
+ if(k==='ileri'){tno++;tnciz()}else if(k==='gec'){tno=TSAHNE.length;tnciz()}else if(k==='bit')tnbit();else if(k==='dil')setLang(LANG==='tr'?'en':'tr');
+ else if(k==='dur'){const d=$('tn').classList.toggle('dur');b.textContent=d?'Resume':'Pause';if(d){clearTimeout(tnt);tnk-=Date.now()-tnb}else{tnb=Date.now();tnt=setTimeout(()=>{tno++;tnciz()},Math.max(300,tnk))}}};
+$('tn').addEventListener('submit',async e=>{e.preventDefault();const u=$('tn-u').value.trim(),a=$('tn-a').value.trim(),o=$('tn-o').value.trim(),c=o.toUpperCase().replace(/^.*ORCID\.ORG\//,'').replace(/[^\dX]/g,'');
+ if(o&&!okOrcid(c)){$('tn-o').setAttribute('aria-invalid','true');$('tn-o').focus();$('tn-h').hidden=false;return}
+ tnbit();const w=[u,a].filter(Boolean).join(' ');await saveMeta('settings',{...S(),unvan:u,ad:a,...(w?{owner:w}:{})});go('ozet');if(o)await orcid(c)});
+
+/* olaylar */
+$('nav').onclick=e=>{const b=e.target.closest('[data-n]');if(b)go(b.dataset.n)};
+$('gear').onclick=()=>go('ayarlar');$('bell').onclick=()=>go('yenilik');
+addEventListener('hashchange',()=>{hash();draw()});
+for(const e of['pointerdown','focusin'])$('main').addEventListener(e,x=>{hold=x.target.tagName==='SELECT'});$('main').addEventListener('focusout',()=>setTimeout(()=>{if(document.activeElement?.tagName!=='SELECT')rel()}));
+$('main').addEventListener('toggle',e=>{const o=e.target.dataset?.o;if(o)opened[e.target.open?'add':'delete'](o)},true);
+$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v)return tvClick(d.v,d.x);
+ if(d.id)show(d.id);else if(d.t){tab=d.t;q='';draw()}else if(d.y){year=+d.y;draw()}else if(d.pdf)pdf(d.pdf);else if(b.id==='more'){moreP=true;$('publ').innerHTML=publ()}else if(b.id==='csv')csv();else if(b.id==='bak')backup();else if(d.w==='new')$('add').click();else if(d.w==='demo')demo();else if(d.w==='yay')go('yayinlar');else if(d.w==='tanit')tanit();else if(d.w==='lang')setLang(LANG==='tr'?'en':'tr');
+ else if(b.id==='wipe'||b.id==='wipe0'){wipe=b.id==='wipe';draw();$(wipe?'wipe0':'wipe').focus()}
+ else if(b.id==='wipe2'){wipe=false;const old=store.raw();store.put({projects:{},pubs:{},meta:{}});reload();go('ozet');toast('All records deleted.',()=>{store.put(old);reload()})}};
+$('main').oninput=e=>{const i=e.target.id;if(i==='q'){q=e.target.value;$('plist').innerHTML=plist()}else if(i==='pq'){pq=e.target.value;$('publ').innerHTML=publ()}};
+$('main').onchange=e=>{const t=e.target,i=t.id;hold=false;if(t.dataset.v)return tvChange(t);
+ if(i==='lang')return setLang(t.value);if(i==='tema'){saveMeta('settings',{...S(),tema:t.value});return tema()}if(i==='sort'){sort=t.value;$('plist').innerHTML=plist()}else if(i==='kind'){kind=t.value;$('plist').innerHTML=plist()}else if(i==='pf'){pf=t.value;$('publ').innerHTML=publ()}else if(i==='year'){year=+t.value;draw()}
+ else if(i==='gsf'&&t.files[0])importFile(t.files[0]);else if(i==='rest'&&t.files[0])restore(t.files[0]);
+ else if(t.dataset.g){const s=S(),g=t.dataset.g,n={...s[g],[t.dataset.k]:t.checked};if(g==='tabs'&&!Object.values(n).some(Boolean)){t.checked=true;return toast('At least one project tab must stay on.')}saveMeta('settings',{...s,[g]:n})}};
+$('main').onsubmit=e=>{e.preventDefault();
+ if(e.target.id==='own')saveMeta('settings',{...S(),unvan:'',ad:'',owner:$('o-owner').value.trim(),inst:$('o-inst').value.trim()}).then(()=>toast('Details saved.'));
+ if(e.target.id==='orc')return orcid($('orcid').value);
+ if(e.target.id==='gs'){const v={};for(const k of['cites','h','i10']){const x=$('g-'+k).value.trim();if(x&&!/^\d{1,7}$/.test(x))return toast('Enter numbers only.');v[k]=x===''?'':+x}v.at=today();saveMeta('scholar',v).then(()=>toast('Google Scholar values saved.'))}};
+$('add').onclick=()=>{if(!ready)return toast('Projects are still loading.');draft={name:'',aim:'',note:'',people:'',start:today(),due:'',pri:2,kind:'arastirma',status:sec==='projeler'?tab:'devam'};show(null,'edit');$('f-name').focus()};
+$('dlg').onclick=e=>{if(e.target===$('dlg')){if(mode==='view')shut();return}
+ const b=e.target.closest('button');if(!b)return;const id=open,p=all.get(id),d=b.dataset;if(d.a==='tvdel')return tvDel(draft);
+ if(d.s){const n=+d.s,o=stageOf(p);if(n!==o){change(id,{stage:n},'',{k:n>o?'s':'g',t:`Stage ${n}: ${kindOf(p)[1][n-1]}`});re('s-'+n)}}
+ else if(d.h){const v=p.health===d.h?'':d.h;change(id,{health:v},'',{k:'h',t:v?`Progress: ${HEALTH[v]}`:'Progress cleared'});re('h-'+d.h)}
+ else if(d.kx){change(id,{tasks:arr(p.tasks).filter(t=>t.id!==d.kx)},'Task deleted.');re('n-task')}
+ else if(d.m){const m=d.m,n=TABS.find(t=>t[0]===m)[1],c=m[0]==='b'?{closed:today()}:{closed:''};shut();change(id,{status:m,...c},`${p.name}: moved to ${n}.${S().tabs[m]?'':' That tab is currently hidden in the settings.'}`,{k:'m',t:m[0]==='b'?MOVE[m]:`Moved to ${n}`})}
+ else switch(d.a){case'close':shut();break;case'yay':shut();go('yayinlar');break;case'cancel':id?show(id):shut();break;
+  case'edit':draft={name:p.name,aim:p.aim||'',note:p.note||'',people:p.people||'',start:p.start||'',due:p.due||'',pri:+p.pri||2,kind:KINDS[p.kind]?p.kind:'arastirma'};if(p.status[0]==='b')draft.closed=closedOf(p);show(id,'edit');break;
+  case'del':sure=true;re();$('sheet').querySelector('[data-a=nodel]').focus();break;case'nodel':sure=false;re();break;
+  case'del2':shut();all.delete(id);draw();save(id,()=>db.doc('projects/'+id).delete());toast(`${p.name} deleted.`,()=>{all.set(id,p);draw();const{id:_,...x}=p;save(id,()=>db.doc('projects/'+id).set(x))})}};
+$('dlg').onchange=e=>{if(mode==='tv'){tvPull();if(e.target.id==='tv-r'){tvSheet();if(!IOS)$('tv-r').focus({preventScroll:true})}else $('tv-out').innerHTML=tvOut(draft);return}const k=e.target.dataset.k;if(!k)return;const p=all.get(open),t=arr(p.tasks).find(t=>t.id===k),ok=e.target.checked;
+ change(open,{tasks:arr(p.tasks).map(x=>x.id===k?{...x,ok,okAt:ok?today():''}:x)},'',{k:'t',t:`${ok?'Task done':'Task reopened'}: ${t.t}`});re('k-'+k)};
+$('dlg').addEventListener('close',()=>{open=null;mode='view';draft=null});
+const pull=()=>{for(const k of['name','aim','note','people','start','due','pri','kind','status','closed'])if($('f-'+k))draft[k]=k==='pri'?+$('f-pri').value:$('f-'+k).value};
+$('sheet').oninput=()=>{if(mode==='edit')pull();if(mode==='tv'){tvPull();$('tv-out').innerHTML=tvOut(draft)}};
+$('sheet').onsubmit=e=>{e.preventDefault();if(e.target.id==='tvf')return tvSave();
+ if(e.target.id==='tf'){const p=all.get(open),t=$('n-task').value.trim();if(!t)return;const d=$('n-date').value;$('n-task').value='';change(open,{tasks:[...arr(p.tasks),{id:uid(),t,d,ok:false,okAt:''}]},'',{k:'n',t:'Task added: '+t});return re('n-task')}
+ pull();const d={...draft};for(const k of['name','aim','note','people'])d[k]=(d[k]||'').trim();if(!d.name)return;
+ if(!open&&!draft.dup&&nk(d.name).length>11&&pubList().some(p=>nk(p.t)===nk(d.name))){draft.dup=1;return toast('This work is already in Papers. Tap Save again to add it anyway.')}delete d.dup;
+ if(isD(d.start)&&isD(d.due)&&d.due<d.start)return toast('The due date cannot be before the start.');
+ if(open){const id=open,p=all.get(id);change(id,d,'',d.note&&d.note!==(p.note||'')?{k:'d',t:'Status: '+d.note}:null);show(id)}
+ else{const id='p'+uid();d.stage=1;d.at=new Date().toISOString();d.tasks=[];d.log=[{at:d.at,k:'y',t:'Project added'}];if(d.status[0]==='b')d.closed=today();
+  all.set(id,{...d,id});tab=d.status;q='';shut();go('projeler');save(id,()=>db.doc('projects/'+id).set(d));toast(`${d.name} added.${S().tabs[d.status]?'':' Its tab is hidden in the settings.'}`)}};
+$('undo').onclick=()=>{const u=undo;$('toast').hidden=true;u&&u()};
+
+const tema=()=>{const t=S().tema,e=document.documentElement;t==='sistem'?delete e.dataset.theme:e.dataset.theme=t==='koyu'?'dark':'light';document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.querySelector('header')).backgroundColor};
+const setLang=l=>saveMeta('settings',{...S(),lang:l}).then(()=>location.replace((l==='en'?'en.html':'index.html')+'#'+sec));
+
+/* dosyalar */
+async function put(filename,data){try{
+ if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename,data})}
+ else{const type=/pdf$/.test(filename)?'application/pdf':/json$/.test(filename)?'application/json':'text/csv',f=new File([data],filename,{type});
+  if(IOS&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return false;if(e.name!=='NotAllowedError')throw e;return new Promise(ok=>toast('File ready.',()=>navigator.share({files:[f]}).then(()=>ok(true),()=>ok(false)),'Save'))}}
+  else{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}}
+ toast('File ready: '+filename);return true}catch(e){if(e?.code!=='declined')toast('Could not download the file. Try again.');return false}}
+async function backup(){const ok=await put('argamak-pys-backup-'+today()+'.json',JSON.stringify({app:'proje-panosu',v:1,at:new Date().toISOString(),...store.raw()}));if(ok)saveMeta('settings',{...S(),backup:today()})}
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+async function restore(f){try{const x=JSON.parse(await f.text());if(x.app!=='proje-panosu'||!obj(x.projects)||!Object.values(x.projects).every(p=>obj(p)&&typeof p.name==='string'))throw 0;
+ const old=store.raw(),P={};for(const[k,v]of Object.entries(x.projects))P[/^[\w-]{1,60}$/.test(k)?k:'p'+uid()]=v;
+ store.put({projects:P,pubs:obj(x.pubs)?x.pubs:{},meta:obj(x.meta)?{...x.meta,settings:{...x.meta.settings,lang:LANG}}:{}});reload();go('ozet');toast(`${Object.keys(P).length} project${Object.keys(P).length===1?'':'s'} restored.`,()=>{store.put(old);reload()})}catch(e){toast('This file is not an Argamak PYS backup or is damaged. Your records did not change.')}}
+function demo(){const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},at=new Date().toISOString(),mk=(name,kind,status,stage,x)=>({name,kind,status,stage,aim:'',note:'',people:'',start:D(-200),due:'',pri:2,at,tasks:[],log:[{at,k:'y',t:'Sample project added'}],...x});
+ const P={ornek1:mk('Sample: Master’s thesis','arastirma','devam',3,{aim:'To test the effect of eight weeks of balance training.',note:'15 of 24 participants measured.',people:'A. Smith',due:D(90),pri:3,health:'iyi',tasks:[{id:'a',t:'Schedule the remaining measurements',d:D(9),ok:false,okAt:''},{id:'b',t:'Ethics approval',d:'',ok:true,okAt:D(-60)}]}),ornek2:mk('Sample: Grant project','destek','devam',4,{aim:'To establish the reliability of lab measurements.',note:'Writing the interim report.',due:D(-3)}),ornek3:mk('Sample: Systematic review','derleme','devam',2,{aim:'To synthesise the last ten years of studies.',health:'risk',note:'Waiting for the second screener.'}),ornek4:mk('Sample: Article','arastirma','devam',6,{aim:'To publish the thesis data.',note:'Under peer review.'}),ornek5:mk('Sample: New study idea','arastirma','fikir',1,{aim:'An idea for a pilot study.'}),ornek6:mk('Sample: Published article','arastirma','basarili',6,{closed:today()})};
+ store.put({...store.raw(),projects:P});reload();toast('Sample projects added. You can delete them all in the settings.')}
+/* OpenAlex */
+const okOrcid=o=>{if(!/^\d{15}[\dX]$/.test(o))return false;let t=0;for(const c of o.slice(0,15))t=(t+ +c)*2;const r=(12-t%11)%11;return(r===10?'X':String(r))===o[15]};
+async function get(u){const r=await fetch('https://api.openalex.org/'+u);if(!r.ok)throw r.status;return r.json()}
+async function orcid(v,quiet){const c=String(v).toUpperCase().replace(/^.*ORCID\.ORG\//,'').replace(/[^\dX]/g,'');if(!okOrcid(c))return quiet||toast('This ORCID iD is not valid. Check the 16 digits.');
+ const o=c.replace(/(.{4})(?=.)/g,'$1-');if(busy)return;busy=true;if(!quiet){draw();toast('Getting your papers…')}let msg='';
+ try{const a=await get('authors/orcid:'+o+'?select=id,display_name,works_count,cited_by_count,summary_stats,counts_by_year'),W=[];
+  for(let p=1;p<=20;p++){const w=await get(`works?filter=author.orcid:${o}&per-page=100&page=${p}&sort=publication_year:desc&select=id,title,doi,publication_year,type,cited_by_count,primary_location,authorships`);W.push(...w.results);if(W.length>=w.meta.count||!w.results.length)break}
+  const m=new Map();for(const w of W){const t=String(w.title||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();if(!t)continue;const j=String(w.primary_location?.source?.display_name||'').replace(/ \(CERN.*$/,''),e={t,y:+w.publication_year||0,k:String(w.type||'other'),j:/AVESIS/.test(j)?'':j,c:+w.cited_by_count||0,n:arr(w.authorships).length,w:[wid(w.id)],s0:wid(w.primary_location?.source?.id),u:web(w.primary_location?.landing_page_url)};if(w.doi)e.d=String(w.doi).replace(/^https?:\/\/doi\.org\//,'');const k=nk(t)+pk(e),q=m.get(k);if(!q||(e.d&&!q.d)||e.c>q.c)m.set(k,{...e,c:Math.max(e.c,q?.c||0),w:[...e.w,...arr(q?.w)]});else q.w.push(...e.w)}
+  const old=pubs.openalex,same=S().orcid===o,v={at:today(),v:2,aid:wid(a.id),name:a.display_name||'',wc:a.works_count||0,cites:a.cited_by_count||0,h:a.summary_stats?.h_index??0,i10:a.summary_stats?.i10_index??0,years:arr(a.counts_by_year).map(r=>({y:r.year,c:r.cited_by_count})).sort((x,y)=>x.y-y.y),list:[...m.values()]};
+  if(same&&old?.at)v.prev=old.at===v.at?old.prev||null:{cites:old.cites,at:old.at};
+  const nw=same?newPubs(old,v):[];if(!same&&news().length)await saveMeta('haber',{...meta.haber,list:[]});await db.doc('pubs/openalex').set(v);pubs={...pubs,openalex:v};if(nw.length)await addNews(nw);await dergi(v.list.filter(p=>p.y>=new Date().getFullYear()-3)).catch(()=>{});busy=false;await saveMeta('settings',{...S(),orcid:o,owner:S().owner||v.name});msg=`${v.name}: ${v.list.length} papers and records, ${v.cites} citations.`}
+ catch(e){msg=e===404?'OpenAlex has no record for this ORCID iD.':e===429?'OpenAlex daily limit reached. Try again tomorrow.':'Could not get your papers. Check your internet connection and try again.'}
+ busy=false;draw();if(!quiet)toast(msg)}
+function csv(){const c=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},H=['Name','Tab','Type','Stage','Stage name','Progress','Priority','Team','Start','Due','Closed','Aim','Current status','Open tasks'];
+ const R=[...all.values()].map(p=>[p.name,TABS.find(t=>t[0]===p.status)[1],kindOf(p)[0],stageOf(p),kindOf(p)[1][stageOf(p)-1],HEALTH[healthOf(p)]||'',PRI[+p.pri||2],p.people,p.start,p.due,p.closed,p.aim,p.note,arr(p.tasks).filter(t=>!t.ok).map(t=>t.t).join('; ')]);
+ put('projects-'+today()+'.csv','\ufeff'+[H,...R].map(r=>r.map(c).join(';')).join('\r\n'))}
+function parseCsv(s){const R=[];let r=[],f='',Q=false;for(let i=0;i<s.length;i++){const c=s[i];if(Q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else Q=false}else f+=c}else if(c==='"')Q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);R.push(r)}return R}
+function parseBib(s){return s.split(/^\s*@/m).slice(1).map(e=>{const g=k=>{const m=e.match(new RegExp('\\b'+k+'\\s*=\\s*(?:\\{((?:[^{}]|\\{[^{}]*\\})*)\\}|"([^"]*)"|(\\d+))','i'));return m?(m[1]??m[2]??m[3]).replace(/[{}]/g,'').replace(/\s+/g,' ').trim():''};const k=(e.match(/^\w+/)||[''])[0].toLowerCase();return{t:g('title'),y:+g('year')||0,j:g('journal')||g('booktitle')||g('publisher'),k:/^inproc|^conf/.test(k)?'conference-paper':k==='book'?'book':/^inb|^inc/.test(k)?'book-chapter':/thesis/.test(k)?'dissertation':'article',c:0,n:g('author')?g('author').split(/\s+and\s+/i).length:0}})}
+async function importFile(f){try{const s=(await f.text()).replace(/^\ufeff/,'');let L;
+ if(/^\s*@\w+\s*\{/m.test(s))L=parseBib(s);else{const R=parseCsv(s),H=R[0].map(h=>h.trim().toLowerCase()),i=k=>H.indexOf(k);if(i('title')<0)throw 0;L=R.slice(1).map(r=>({t:(r[i('title')]||'').trim(),y:+r[i('year')]||0,j:(r[i('publication')]||r[i('publisher')]||'').trim(),k:/kongre|congress|conference|sempozyum|symposium/i.test(r[i('publication')]||'')?'conference-paper':'article',c:0,n:(r[i('authors')]||'').split(';').filter(x=>x.trim()).length}))}
+ L=L.filter(p=>p.t&&p.y>1900).slice(0,1000);if(!L.length)throw 0;const h=new Set(arr(pubs.openalex?.list).map(p=>nk(p.t))),n=L.filter(p=>!h.has(nk(p.t))).length;
+ await db.doc('pubs/scholar').set({at:today(),list:L});pubs={...pubs,scholar:{at:today(),list:L}};draw();toast(`${L.length} papers read, ${n} added to the list.`)}catch(e){toast('Could not read the file. Choose the CSV or BibTeX file from Google Scholar.')}}
+
+/* PDF */
+let fonts;
+async function lib(){if(!window.jspdf)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='jspdf.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+ if(!fonts)fonts=await Promise.all(['r.ttf','b.ttf'].map(async u=>{const r=await fetch(u);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}))}
+async function pdf(type){if(busy)return;busy=true;draw();toast('Preparing the report…');
+ try{await lib();const f=build(type);await put(f.name,f.doc.output('blob'))}catch(e){toast('Could not create the report. Check your connection and try again.')}busy=false;draw()}
+function build(type){const D=new jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=18,CW=W-2*M,RED=[32,178,166],INK=[29,54,52],SOFT=[84,112,109],LN=[213,231,229];let y=0;
+ D.addFileToVFS('r.ttf',fonts[0]);D.addFont('r.ttf','S','normal');D.addFileToVFS('b.ttf',fonts[1]);D.addFont('b.ttf','S','bold');
+ const font=(z,b,c)=>{D.setFont('S',b?'bold':'normal');D.setFontSize(z);D.setTextColor(...(c||INK))};
+ const need=h=>{if(y+h>278){D.addPage();y=20}};
+ const text=(s,z=10,b,c,x=M,w=CW)=>{font(z,b,c);const lh=z*.3528*1.38;for(const l of D.splitTextToSize(String(s),w)){need(lh);font(z,b,c);D.text(l,x,y+z*.3);y+=lh}};
+ const h2=(s,keep=26)=>{need(keep);y+=5;text(s,14,true);D.setDrawColor(...INK);D.setLineWidth(.4);D.line(M,y+.6,W-M,y+.6);y+=4.5};
+ const nums=a=>{need(20);const w=CW/a.length;a.forEach(([n,l],i)=>{font(22,true);D.text(String(n),M+i*w,y+7);font(8.5,false,SOFT);D.text(D.splitTextToSize(l,w-3),M+i*w,y+12)});y+=21};
+ const cols=(Y,f,hot)=>{need(46);const m=Math.max(1,...Y.map(f)),w=CW/Y.length;Y.forEach((v,i)=>{const n=f(v),h=n/m*28,x=M+i*w;D.setFillColor(...(v===hot?RED:[176,221,216]));if(h)D.rect(x+1,y+34-h,w-2,h,'F');font(8.5,v===hot);D.text(String(n),x+w/2,y+32.5-h,{align:'center'});font(8.5,v===hot,v===hot?INK:SOFT);D.text(String(v),x+w/2,y+38.5,{align:'center'})});y+=44};
+ const s=S(),T=type==='durum'?'Project status report':`${year} performance report`,now=new Date().getFullYear();
+ D.setFillColor(223,245,242);D.rect(0,0,W,42,'F');font(24,true);D.text(T,M,20);font(10,false,SOFT);D.text([s.owner,s.inst].filter(Boolean).join(', '),M,28,{maxWidth:CW});D.text('Report date: '+toD(today()).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),M,34.5);y=52;
+ const proj=(p,full)=>{const k=kindOf(p),g=stageOf(p),h=HEALTH[healthOf(p)],op=arr(p.tasks).filter(t=>!t.ok);need(full?28:14);text(p.name,11,true);
+  if(full){text([`${g}/6 ${k[1][g-1]}`,h,isD(p.due)&&`Due ${fmt(p.due)}`,+p.pri===3&&'Priority',p.people].filter(Boolean).join('  |  '),9,false,SOFT);need(4);for(let i=0;i<6;i++){D.setFillColor(...(i<g?RED:LN));D.rect(M+i*16,y+.6,15,1.6,'F')}y+=4.2}
+  if(p.aim)text(p.aim,9.5,false,full?INK:SOFT);if(full&&p.note)text('Current status: '+p.note,9.5);if(full&&op.length)text('Open tasks: '+op.map(t=>t.t+(isD(t.d)?` (${fmt(t.d)})`:'')).join('; '),9.5);y+=3.5};
+ if(type==='durum'){const L=by('devam').sort((a,b)=>stageOf(b)-stageOf(a)||String(a.name).localeCompare(b.name,'en')),A=attention();
+  nums([[L.length,'active projects'],[by('fikir').length,'ideas'],[by('basarili').length,'completed'],[by('basarisiz').length,'not successful']]);
+  h2('Active projects by stage',60);cols([1,2,3,4,5,6],g=>L.filter(p=>stageOf(p)===g).length,0);
+  if(A.length){h2('Needs attention');for(const a of A)text(`${a[1].name}: ${a[2]}`,10);y+=2}
+  if(L.length){h2('Active projects',40);L.forEach(p=>proj(p,true))}
+  for(const[k,n]of[['fikir','Ideas'],['basarili','Completed'],['basarisiz','Not successful']]){const P=by(k);if(P.length){h2(n);P.forEach(p=>proj(p,false))}}}
+ else{const a=stats(year),b=stats(year-1),Y=years().slice(-11);
+  nums([[pn(year,a.ok.length),'completed projects'],[a.mak,'articles'],[a.kit+a.bil,'books, chapters and conference papers'],[a.cit,'citations']]);
+  h2('Compared with the previous year',60);[['Completed projects',pn(year,a.ok.length),pn(year-1,b.ok.length)],['Projects not successful',pn(year,a.no.length),pn(year-1,b.no.length)],['Articles',a.mak,b.mak],['Books and chapters',a.kit,b.kit],['Conference papers',a.bil,b.bil],['Citations',a.cit,b.cit],['Stage advances',pn(year,a.up),pn(year-1,b.up)],['Tasks done',pn(year,a.tasks),pn(year-1,b.tasks)]].reduce((_,r,i)=>{if(!i){font(9,true,SOFT);D.text(String(year-1),150,y+3,{align:'right'});D.text(String(year),W-M,y+3,{align:'right'});y+=5.5}font(10);D.text(r[0],M,y+3.5);D.text(String(r[2]),150,y+3.5,{align:'right'});font(10,true);D.text(String(r[1]),W-M,y+3.5,{align:'right'});D.setDrawColor(...LN);D.setLineWidth(.2);D.line(M,y+5.4,W-M,y+5.4);y+=6.6},0);
+  y+=2;text(`Papers are from OpenAlex (${fmt(pubs.openalex?.at)}), yearly citations from ${SRC()} (${fmt(gs()?meta.scholar.at:pubs.openalex?.at)}). Project, stage and task counts come from the records entered in the app, in use since ${fmt(meta.settings?.since)}.${year===now?' Values may change as the year is not over.':''}`,8.5,false,SOFT);
+  h2('Papers and records by year',62);cols(Y,v=>pYear(v).length,year);h2('Citations by year',62);cols(Y,cYear,year);
+  for(const[P,n]of[[a.ok,'Completed projects'],[a.no,'Projects not successful']])if(P.length){h2(n);P.forEach(p=>proj(p,false))}
+  for(const k in PKN){const P=pYear(year,k);if(P.length){h2(`${PKN[k]} (${P.length})`);for(const p of P){need(12);text(p.t,10);text([p.j,p.c?p.c+' citation'+(p.c===1?'':'s')+' (OpenAlex)':'',p.d?'doi.org/'+p.d:''].filter(Boolean).join('  |  '),8.5,false,SOFT);y+=2}}}
+  }
+ const n=D.getNumberOfPages();for(let i=1;i<=n;i++){D.setPage(i);font(8.5,false,SOFT);D.text(T+'  |  Argamak PYS',M,289);D.text(`${i} / ${n}`,W-M,289,{align:'right'})}
+ return{doc:D,name:type==='durum'?`status-report-${today()}.pdf`:`performance-report-${year}.pdf`}}
+
+const map=s=>Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+function reload(){const r=store.raw();meta=r.meta;pubs=r.pubs;if(!meta.settings?.since)saveMeta('settings',{...S(),since:today(),lang:LANG});all=new Map(Object.entries(r.projects).map(([id,p])=>[id,{...p,id}]));for(const p of all.values())if(!known(p.status))p.status='fikir';ready=true;draw()}
+function start(){hash();if(!store.works()){$('msg').textContent='This browser does not allow saving data. If you are in a private tab, open the app in a normal one.';return}
+ db=store;reload();tema();db.collection('meta').onSnapshot(s=>{meta=map(s);bg()});db.collection('pubs').onSnapshot(s=>{pubs=map(s);bg()});db.collection('projects').onSnapshot(take);
+ navigator.storage?.persist?.().catch(()=>{});
+ check(location.hash==='#yenilik'&&meta.bildirim?.on?0:1);navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='yenilik'){go('yenilik');check(0)}});
+ let gor=1;try{gor=localStorage.getItem('pano-tanit')}catch(e){}if(!gor&&!all.size&&!pubs.openalex&&!window.claude)tanit();
+ if(!window.claude&&isSecureContext)navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+start();
+}
+</script></body></html>
