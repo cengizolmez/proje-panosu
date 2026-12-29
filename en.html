@@ -131,7 +131,10 @@ const fmt=s=>isD(s)?toD(s).toLocaleDateString('en-GB',{day:'numeric',month:'shor
 const atD=s=>{const d=new Date(s);return isNaN(d)?'':iso(d)};
 const days=s=>Math.round((toD(s)-toD(today()))/864e5);
 const left=s=>{const n=days(s);return n<0?`${-n} day${n===-1?'':'s'} overdue`:n?`${n} day${n===1?'':'s'} left`:'Today'};
-const asamaOf=p=>(KINDS[p.kind]||KINDS.diger)[1],turOf=p=>(!KINDS[p.kind]||p.kind==='diger')&&p.tur||(KINDS[p.kind]||KINDS.diger)[0];
+const asamaOf=p=>(KINDS[p.kind]||KINDS.diger)[1],turOf=p=>p.tur||(KINDS[p.kind]&&p.kind!=='diger'?KINDS[p.kind][0]:'');
+/* tür serbest yazılır; içindeki sözcük yalnızca aşama adlarını seçer */
+const TK=[['derleme',/meta.?analys|review/],['bildiri',/abstract/],['arastirma',/thesis|dissertation|paper|article|study|research/],['destek',/grant|fund/],['kitap',/book|chapter/],['dergi',/journal|publishing/],['etkinlik',/congress|conference|course|event|workshop|symposium/],['urun',/patent|product|\bapp\b|software|device/]];
+const kindIn=t=>(TK.find(k=>k[1].test(low(t)))||['diger'])[0],turler=()=>[...new Set([...all.values()].map(turOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en'));
 const stageOf=p=>Math.min(6,Math.max(1,Math.round(+p.stage)||1));
 const known=s=>TABS.some(t=>t[0]===s);
 const arr=x=>Array.isArray(x)?x:[];
@@ -170,7 +173,7 @@ const years=()=>{const n=new Date().getFullYear(),a=Math.min(n,...pubList().map(
 const hTag=p=>{const h=healthOf(p);return h?`<span class="tag ${h}">${HEALTH[h]}</span>`:''};
 const item=(p,extra)=>{const s=stageOf(p),k=asamaOf(p),T=arr(p.tasks),live=p.status==='devam';
  const tags=hTag(p)+(+p.pri===3?'<span class="tag">Priority</span>':'')+(live&&isD(p.due)?`<span class="tag">${left(p.due)}</span>`:'')+(T.length?`<span class="tag">Tasks ${T.filter(t=>t.ok).length}/${T.length}</span>`:'');
- return`<li><button class="row${live&&!extra?'':' plain'}" data-id="${esc(p.id)}">${live&&!extra?`<span class="num" aria-hidden="true">${s}</span>`:''}<span><strong>${esc(p.name)}</strong><small>${extra?esc(extra):live?`Stage ${s}: ${k[s-1]}`:p.status==='fikir'?esc(turOf(p)):`${fmt(closedOf(p))}${p.status==='basarisiz'?`, stopped at stage ${s}`:''}`}</small>${extra?'':tags}${live&&!extra?`<span class="bar" aria-hidden="true">${k.map((_,i)=>`<i class="${i<s?'on':''}"></i>`).join('')}</span>`:''}</span></button></li>`};
+ return`<li><button class="row${live&&!extra?'':' plain'}" data-id="${esc(p.id)}">${live&&!extra?`<span class="num" aria-hidden="true">${s}</span>`:''}<span><strong>${esc(p.name)}</strong><small>${extra?esc(extra):live?`Stage ${s}: ${k[s-1]}`:p.status==='fikir'?esc(turOf(p)||(isD(p.start)?fmt(p.start):'')):`${fmt(closedOf(p))}${p.status==='basarisiz'?`, stopped at stage ${s}`:''}`}</small>${extra?'':tags}${live&&!extra?`<span class="bar" aria-hidden="true">${k.map((_,i)=>`<i class="${i<s?'on':''}"></i>`).join('')}</span>`:''}</span></button></li>`};
 const figs=a=>`<div class="figs">${a.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
 function attention(){const o=[];for(const p of by('devam')){const h=healthOf(p),d=dates(p).sort((a,b)=>a.d<b.d?-1:1)[0],st=atD(p.at),age=st?-days(st):0;
  if(h==='gec')o.push([0,p,isD(p.due)&&p.due<today()?`Past due: ${fmt(p.due)}`:'Marked as overdue']);
@@ -191,7 +194,7 @@ projeler(){const s=S(),T=TABS.filter(t=>s.tabs[t[0]]);if(!T.some(t=>t[0]===tab))
  return`<p class="soft">Your ideas and ongoing work live here. Do not add published papers; they arrive by themselves in <button data-w="yay" class="lk">Papers</button> through ORCID.</p><div class="sub" role="group" aria-label="Tabs">${T.map(([k,n])=>`<button id="t-${k}" data-t="${k}" aria-pressed="${k===tab}"><b>${by(k).length}</b>${n}</button>`).join('')}</div>
  <input id="q" type="search" placeholder="Search name, aim, note or person" aria-label="Search projects" autocomplete="off" value="${esc(q)}">
  <div class="two"><select id="sort" aria-label="Sort">${[['asama','By stage'],['tarih','By due date'],['oncelik','By priority'],['guncel','By last update'],['ad','By name']].map(([k,n])=>`<option value="${k}"${k===sort?' selected':''}>${n}</option>`).join('')}</select>
- <select id="kind" aria-label="Type"><option value="">All types</option>${Object.entries(KINDS).map(([k,v])=>`<option value="${k}"${k===kind?' selected':''}>${v[0]}</option>`).join('')}</select></div><div id="plist">${plist()}</div>${tab==='fikir'?fikirCard():''}`},
+ ${turler().length?`<select id="kind" aria-label="Type"><option value="">All types</option>${turler().map(v=>`<option${v===kind?' selected':''}>${esc(v)}</option>`).join('')}</select>`:''}</div><div id="plist">${plist()}</div>${tab==='fikir'?fikirCard():''}`},
 takvim(){const L=[...all.values()].filter(p=>p.status==='devam'||p.status==='fikir').flatMap(dates).sort((a,b)=>a.d<b.d?-1:1);
  if(!L.length)return'<section class="card"><h2>No dates yet</h2><p class="soft">Open a project and add a due date or a dated task to see them here in order. You can add each date to Google Calendar with one tap.</p></section>';
  const g=new Map();for(const x of L){const k=x.d<today()?'Past due':toD(x.d).toLocaleDateString('en-GB',{month:'long',year:'numeric'});g.has(k)||g.set(k,[]);g.get(k).push(x)}
@@ -233,7 +236,7 @@ const welcome=()=>{const n=pubList().length;return`<section class="card"><h2>${S
 const nudge=()=>{const b=S().backup||S().since;return all.size>2&&isD(b)&&-days(b)>=30?`<section class="card"><h3>Time for a backup</h3><p class="soft">${S().backup?`Your last backup is from ${fmt(b)}.`:'You have no backup yet.'} Your projects exist only on this device.</p><div><button class="btn" id="bak">Download backup</button></div></section>`:''};
 function plist(){const z=low(q.trim());
  const cmp={asama:(a,b)=>tab==='devam'?stageOf(b)-stageOf(a):0,tarih:(a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0,oncelik:(a,b)=>(+b.pri||2)-(+a.pri||2),guncel:(a,b)=>String(b.at||'').localeCompare(String(a.at||'')),ad:()=>0}[sort];
- const R=by(tab).filter(p=>(!kind||(KINDS[p.kind]?p.kind:'diger')===kind)&&(!z||low([p.name,p.aim,p.note,p.people,p.tur].join(' ')).includes(z))).sort((a,b)=>cmp(a,b)||String(a.name).localeCompare(String(b.name),'en'));
+ const R=by(tab).filter(p=>(!kind||turOf(p)===kind)&&(!z||low([p.name,p.aim,p.note,p.people,p.tur].join(' ')).includes(z))).sort((a,b)=>cmp(a,b)||String(a.name).localeCompare(String(b.name),'en'));
  return R.length?`<ul class="list">${R.map(p=>item(p)).join('')}</ul>`:`<p class="soft">${z||kind?'No project in this tab matches your search.':'No projects in this tab.'}</p>`}
 function publ(){const z=low(pq.trim()),R=pubList().filter(p=>(!pf||pk(p)===pf)&&(!z||low(p.t+' '+p.j+' '+p.y).includes(z))),M=moreP||z?R:R.slice(0,25);
  return R.length?`<ul class="list">${M.map(p=>`<li style="padding:12px 14px"><strong style="font-weight:500;overflow-wrap:anywhere">${lnk(p)}</strong><br><small>${esc(p.y)} · ${jl(p)||PKN[pk(p)]}${p.c?` · ${esc(p.c)} citation${+p.c===1?'':'s'}`:''}</small>${secOn('tesvik')&&pk(p)!=='diger'&&p.y>=new Date().getFullYear()-1?`<div style="margin-top:8px">${tvBtn(p)}</div>`:''}</li>`).join('')}</ul>${M.length<R.length?`<p style="margin-top:12px"><button class="line" id="more">Show ${R.length-M.length} more</button></p>`:''}`:'<p class="soft">No matching papers.</p>'}
@@ -261,12 +264,12 @@ function sheet(){if(mode==='tv')return tvSheet();const p=open&&all.get(open);
   <label>Short name of the work<input id="f-name" placeholder="For example: Flexibility and jump thesis" required maxlength="120" value="${esc(d.name)}"></label><label>Aim<textarea id="f-aim" rows="3" maxlength="1500">${esc(d.aim)}</textarea></label>
   <label>Current status and next step<textarea id="f-note" rows="2" maxlength="1500">${esc(d.note)}</textarea></label><label>Team<input id="f-people" maxlength="300" value="${esc(d.people)}"></label>
   <div class="two"><label>Start<input id="f-start" type="date" value="${esc(d.start)}"></label><label>Due<input id="f-due" type="date" value="${esc(d.due)}"></label>
-  <label>Type<select id="f-kind">${o(Object.entries(KINDS).map(([k,v])=>[k,v[0]]),d.kind)}</select><small>Sets the stage names.</small></label><label id="turl"${d.kind==='diger'?'':' hidden'}>Name of the type<input id="f-tur" maxlength="40" placeholder="Optional" value="${esc(d.tur)}"></label><label>Priority<select id="f-pri">${o([[3,PRI[3]],[2,PRI[2]],[1,PRI[1]]],d.pri||2)}</select></label>
+  <label>Type<input id="f-tur" list="turl" maxlength="40" autocomplete="off" placeholder="In your own words" value="${esc(d.tur)}"><datalist id="turl">${turler().map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label><label>Priority<select id="f-pri">${o([[3,PRI[3]],[2,PRI[2]],[1,PRI[1]]],d.pri||2)}</select></label>
   ${open?(d.closed!=null?`<label>Date closed<input id="f-closed" type="date" value="${esc(d.closed)}"></label>`:''):`<label>Tab<select id="f-status">${o(TABS,d.status)}</select></label>`}</div>
   <div class="acts"><button class="btn">Save</button><button type="button" class="line" data-a="cancel">Cancel</button></div></form>`;return}
  if(!p){shut();return}
  const s=stageOf(p),k=asamaOf(p),live=p.status==='devam',T=arr(p.tasks),G=arr(p.log);
- const info=[['Type',turOf(p)],p.people&&['Team',p.people],isD(p.start)&&['Start',fmt(p.start)],isD(p.due)&&['Due',fmt(p.due)+(live?`, ${left(p.due).toLowerCase()}`:'')],+p.pri&&+p.pri!==2&&['Priority',PRI[p.pri]]].filter(Boolean);
+ const info=[turOf(p)&&['Type',turOf(p)],p.people&&['Team',p.people],isD(p.start)&&['Start',fmt(p.start)],isD(p.due)&&['Due',fmt(p.due)+(live?`, ${left(p.due).toLowerCase()}`:'')],+p.pri&&+p.pri!==2&&['Priority',PRI[p.pri]]].filter(Boolean);
  $('sheet').innerHTML=`<div class="head"><h2>${esc(p.name)}</h2><button data-a="close">Close</button></div>
  <div><p class="lab">Aim</p><p class="txt">${esc(p.aim)||'Not written yet.'}</p></div>
  ${p.note?`<div><p class="lab">Current status</p><p class="txt">${esc(p.note)}</p></div>`:''}
@@ -568,7 +571,7 @@ $('main').onsubmit=e=>{e.preventDefault();
  if(e.target.id==='own')saveMeta('settings',{...S(),unvan:'',ad:'',owner:$('o-owner').value.trim(),inst:$('o-inst').value.trim()}).then(()=>toast('Details saved.'));
  if(e.target.id==='orc')return orcid($('orcid').value);
  if(e.target.id==='gs'){const v={};for(const k of['cites','h','i10']){const x=$('g-'+k).value.trim();if(x&&!/^\d{1,7}$/.test(x))return toast('Enter numbers only.');v[k]=x===''?'':+x}v.at=today();saveMeta('scholar',v).then(()=>toast('Google Scholar values saved.'))}};
-$('add').onclick=()=>{if(!ready)return toast('Projects are still loading.');draft={name:'',aim:'',note:'',people:'',start:today(),due:'',pri:2,kind:'arastirma',tur:'',status:sec==='projeler'?tab:'devam'};show(null,'edit');$('f-name').focus()};
+$('add').onclick=()=>{if(!ready)return toast('Projects are still loading.');draft={name:'',aim:'',note:'',people:'',start:today(),due:'',pri:2,tur:'',status:sec==='projeler'?tab:'devam'};show(null,'edit');$('f-name').focus()};
 $('dlg').onclick=e=>{if(e.target===$('dlg')){if(mode==='view')shut();return}
  const b=e.target.closest('button');if(!b)return;const id=open,p=all.get(id),d=b.dataset;if(d.a==='tvdel')return tvDel(draft);
  if(d.s){const n=+d.s,o=stageOf(p);if(n!==o){change(id,{stage:n},'',{k:n>o?'s':'g',t:`Stage ${n}: ${asamaOf(p)[n-1]}`});re('s-'+n)}}
@@ -576,17 +579,17 @@ $('dlg').onclick=e=>{if(e.target===$('dlg')){if(mode==='view')shut();return}
  else if(d.kx){change(id,{tasks:arr(p.tasks).filter(t=>t.id!==d.kx)},'Task deleted.');re('n-task')}
  else if(d.m){const m=d.m,n=TABS.find(t=>t[0]===m)[1],c=m[0]==='b'?{closed:today()}:{closed:''};shut();change(id,{status:m,...c},`${p.name}: moved to ${n}.${S().tabs[m]?'':' That tab is currently hidden in the settings.'}`,{k:'m',t:m[0]==='b'?MOVE[m]:`Moved to ${n}`})}
  else switch(d.a){case'close':shut();break;case'yay':shut();go('yayinlar');break;case'cancel':id?show(id):shut();break;
-  case'edit':draft={name:p.name,aim:p.aim||'',note:p.note||'',people:p.people||'',start:p.start||'',due:p.due||'',pri:+p.pri||2,kind:KINDS[p.kind]?p.kind:'diger',tur:p.tur||''};if(p.status[0]==='b')draft.closed=closedOf(p);show(id,'edit');break;
+  case'edit':draft={name:p.name,aim:p.aim||'',note:p.note||'',people:p.people||'',start:p.start||'',due:p.due||'',pri:+p.pri||2,tur:turOf(p)};if(p.status[0]==='b')draft.closed=closedOf(p);show(id,'edit');break;
   case'del':sure=true;re();$('sheet').querySelector('[data-a=nodel]').focus();break;case'nodel':sure=false;re();break;
   case'del2':shut();all.delete(id);draw();save(id,()=>db.doc('projects/'+id).delete());toast(`${p.name} deleted.`,()=>{all.set(id,p);draw();const{id:_,...x}=p;save(id,()=>db.doc('projects/'+id).set(x))})}};
-$('dlg').onchange=e=>{if(e.target.id==='f-kind'){$('turl').hidden=e.target.value!=='diger';return}if(mode==='tv'){tvPull();if(e.target.id==='tv-r'){tvSheet();if(!IOS)$('tv-r').focus({preventScroll:true})}else $('tv-out').innerHTML=tvOut(draft);return}const k=e.target.dataset.k;if(!k)return;const p=all.get(open),t=arr(p.tasks).find(t=>t.id===k),ok=e.target.checked;
+$('dlg').onchange=e=>{if(mode==='tv'){tvPull();if(e.target.id==='tv-r'){tvSheet();if(!IOS)$('tv-r').focus({preventScroll:true})}else $('tv-out').innerHTML=tvOut(draft);return}const k=e.target.dataset.k;if(!k)return;const p=all.get(open),t=arr(p.tasks).find(t=>t.id===k),ok=e.target.checked;
  change(open,{tasks:arr(p.tasks).map(x=>x.id===k?{...x,ok,okAt:ok?today():''}:x)},'',{k:'t',t:`${ok?'Task done':'Task reopened'}: ${t.t}`});re('k-'+k)};
 $('dlg').addEventListener('close',()=>{open=null;mode='view';draft=null});
-const pull=()=>{for(const k of['name','aim','note','people','start','due','pri','kind','tur','status','closed'])if($('f-'+k))draft[k]=k==='pri'?+$('f-pri').value:$('f-'+k).value};
+const pull=()=>{for(const k of['name','aim','note','people','start','due','pri','tur','status','closed'])if($('f-'+k))draft[k]=k==='pri'?+$('f-pri').value:$('f-'+k).value};
 $('sheet').oninput=()=>{if(mode==='edit')pull();if(mode==='tv'){tvPull();$('tv-out').innerHTML=tvOut(draft)}};
 $('sheet').onsubmit=e=>{e.preventDefault();if(e.target.id==='tvf')return tvSave();
  if(e.target.id==='tf'){const p=all.get(open),t=$('n-task').value.trim();if(!t)return;const d=$('n-date').value;$('n-task').value='';change(open,{tasks:[...arr(p.tasks),{id:uid(),t,d,ok:false,okAt:''}]},'',{k:'n',t:'Task added: '+t});return re('n-task')}
- pull();const d={...draft};for(const k of['name','aim','note','people'])d[k]=(d[k]||'').trim();if(!d.name)return;
+ pull();const d={...draft};for(const k of['name','aim','note','people','tur'])d[k]=(d[k]||'').trim();{const p=open&&all.get(open);if(!p||d.tur!==turOf(p))d.kind=kindIn(d.tur)}if(!d.name)return;
  if(!open&&!draft.dup&&nk(d.name).length>11&&pubList().some(p=>nk(p.t)===nk(d.name))){draft.dup=1;return toast('This work is already in Papers. Tap Save again to add it anyway.')}delete d.dup;
  if(isD(d.start)&&isD(d.due)&&d.due<d.start)return toast('The due date cannot be before the start.');
  if(open){const id=open,p=all.get(id);change(id,d,'',d.note&&d.note!==(p.note||'')?{k:'d',t:'Status: '+d.note}:null);show(id)}
